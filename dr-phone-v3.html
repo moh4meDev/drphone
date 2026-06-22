@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Dr. Phone — Réparation téléphone Nice</title>
+<meta name="description" content="Réparation iPhone, Samsung et toutes marques à Nice. Devis gratuit, intervention rapide, pièces de qualité."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ─────────────────────────────────────────────── */
+:root{
+  --bg:#080808; --surface:#101010; --surface-2:#181818; --surface-3:#202020;
+  --border:rgba(255,255,255,.07); --divider:rgba(255,255,255,.05);
+  --text:#f0e8e8; --muted:#9a8888; --faint:#5a4e4e; --inverse:#fff;
+  --red:#e8001a; --red-hover:#ff1f3d; --red-soft:rgba(232,0,26,.1);
+  --red-glow:rgba(232,0,26,.22);
+  --font-display:'Orbitron',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --r-sm:.5rem; --r-md:.9rem; --r-lg:1.2rem; --r-xl:1.6rem; --r-full:9999px;
+  --s-sm:0 2px 8px rgba(0,0,0,.3);
+  --s-md:0 12px 36px rgba(0,0,0,.45);
+  --s-lg:0 0 60px rgba(232,0,26,.18),0 24px 60px rgba(0,0,0,.5);
+  --c:1240px;
+  --t:.2s cubic-bezier(.16,1,.3,1);
+}
+/* ── RESET ───────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;-webkit-text-size-adjust:none;text-size-adjust:none}
+body{min-height:100dvh;font-family:var(--font-body);font-size:clamp(1rem,.95rem + .25vw,1.125rem);
+  line-height:1.65;color:var(--text);background:var(--bg);overflow-x:hidden}
+img,svg{display:block;max-width:100%;height:auto}
+a{text-decoration:none;color:inherit}
+button{border:none;background:none;cursor:pointer;font:inherit;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:var(--r-sm)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ── LAYOUT ──────────────────────────────────────────────── */
+.wrap{width:min(calc(100% - 2rem),var(--c));margin-inline:auto}
+.sec{padding-block:clamp(4rem,8vw,7rem)}
+
+/* ── BG GRAIN + GLOW ─────────────────────────────────────── */
+body::before{content:"";position:fixed;inset:0;z-index:-2;
+  background:radial-gradient(ellipse 80% 50% at 80% -10%,var(--red-glow),transparent),
+             radial-gradient(ellipse 60% 40% at 10% 90%,rgba(232,0,26,.1),transparent);
+  pointer-events:none}
+
+/* ── SKIP LINK ───────────────────────────────────────────── */
+.skip{position:absolute;left:-999px;top:0;background:var(--red);color:#fff;padding:.75rem 1rem;z-index:200}
+.skip:focus{left:1rem;top:1rem}
+
+/* ── HEADER ──────────────────────────────────────────────── */
+.header{position:sticky;top:0;z-index:100;
+  border-bottom:1px solid var(--divider);
+  backdrop-filter:blur(24px);background:rgba(8,8,8,.78)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
+.logo{display:flex;align-items:center;gap:.75rem}
+.logo-icon{width:2.6rem;height:2.6rem;border-radius:.75rem;display:grid;place-items:center;
+  border:1px solid rgba(232,0,26,.35);background:var(--red-soft);color:var(--red)}
+.logo-text{display:flex;flex-direction:column;line-height:1.1}
+.logo-text strong{font-family:var(--font-display);font-size:.9rem;letter-spacing:.06em}
+.logo-text span{font-size:.7rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted)}
+.nav-links{display:flex;align-items:center;gap:1.75rem;font-size:.9rem}
+.nav-links a{color:var(--muted);transition:color var(--t)}
+.nav-links a:hover{color:var(--text)}
+.nav-right{display:flex;align-items:center;gap:.75rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;
+  padding:.75rem 1.35rem;border-radius:var(--r-full);font-size:.9rem;font-weight:600;
+  border:1px solid transparent;transition:transform var(--t),filter var(--t),background var(--t),box-shadow var(--t)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 8px 28px rgba(232,0,26,.3)}
+.btn-red:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 14px 36px rgba(232,0,26,.42)}
+.btn-outline{border-color:var(--border);background:var(--surface)}
+.btn-outline:hover{border-color:rgba(232,0,26,.4);background:var(--red-soft)}
+.burger{display:none;width:2.5rem;height:2.5rem;border:1px solid var(--border);border-radius:var(--r-full);align-items:center;justify-content:center}
+
+/* ── HERO ─────────────────────────────────────────────────── */
+.hero{min-height:88vh;display:grid;align-items:center;position:relative;isolation:isolate}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(2rem,5vw,5rem);align-items:center;padding-block:clamp(3rem,6vw,6rem)}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .85rem;
+  border:1px solid var(--border);border-radius:var(--r-full);background:var(--red-soft);
+  font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text);margin-bottom:1.5rem}
+.hero-eyebrow::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--red);
+  box-shadow:0 0 12px var(--red)}
+.hero h1{font-family:var(--font-display);font-size:clamp(2.4rem,.5rem + 5vw,5.5rem);
+  line-height:.9;text-transform:uppercase;margin-bottom:1.5rem}
+.hero h1 span{color:var(--red);text-shadow:0 0 40px rgba(232,0,26,.4)}
+.hero p{max-width:56ch;color:var(--muted);margin-bottom:2rem;font-size:clamp(1rem,1rem + .15vw,1.1rem)}
+.hero-btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:2rem}
+.hero-trust{display:flex;flex-wrap:wrap;gap:.65rem}
+.trust-pill{padding:.4rem .9rem;border:1px solid var(--border);border-radius:var(--r-full);
+  background:var(--surface);font-size:.8rem;color:var(--muted)}
+.hero-panel{background:linear-gradient(160deg,rgba(232,0,26,.12),rgba(232,0,26,.02)),var(--surface);
+  border:1px solid rgba(232,0,26,.22);border-radius:1.8rem;padding:1.75rem;
+  box-shadow:var(--s-lg);position:relative;overflow:hidden}
+.hero-panel::after{content:"";position:absolute;bottom:-20%;right:-15%;width:12rem;height:12rem;
+  border-radius:50%;background:radial-gradient(circle,rgba(232,0,26,.28),transparent 60%);
+  filter:blur(12px);pointer-events:none}
+.panel-bar{height:.6rem;border-radius:var(--r-full);background:rgba(255,255,255,.07);
+  overflow:hidden;margin-bottom:.6rem}
+.panel-fill{height:100%;width:84%;background:linear-gradient(90deg,var(--red),#ff8898);
+  box-shadow:0 0 16px rgba(232,0,26,.5);border-radius:var(--r-full);
+  animation:fillup 2s ease forwards}
+@keyframes fillup{from{width:0}to{width:84%}}
+.panel-label{display:flex;justify-content:space-between;font-size:.75rem;color:#ffb9c1;
+  text-transform:uppercase;letter-spacing:.12em;margin-bottom:1.25rem}
+.panel-checks{display:grid;gap:.65rem;margin-bottom:1.25rem}
+.check{display:flex;align-items:center;justify-content:space-between;padding:.7rem 1rem;
+  border-radius:var(--r-lg);background:rgba(255,255,255,.04);font-size:.88rem}
+.ok{padding:.22rem .6rem;border-radius:var(--r-full);background:rgba(58,208,143,.18);
+  color:#6ef0b5;font-size:.72rem;font-weight:600}
+.warn{background:rgba(232,0,26,.2);color:#ff7a8a}
+.panel-price{padding:1rem 1.25rem;border-radius:var(--r-lg);
+  border:1px solid rgba(232,0,26,.28);background:rgba(232,0,26,.07);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.panel-price strong{font-family:var(--font-display);color:var(--red);font-size:1.1rem}
+
+/* ── SECTION SHARED ─────────────────────────────────────── */
+.sec-eyebrow{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .85rem;
+  border:1px solid var(--border);border-radius:var(--r-full);background:var(--red-soft);
+  font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text);margin-bottom:1rem}
+.sec-eyebrow::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--red);
+  box-shadow:0 0 10px var(--red)}
+.sec-title{font-family:var(--font-display);font-size:clamp(1.6rem,1.2rem + 1.8vw,3rem);
+  text-transform:uppercase;line-height:.95;margin-bottom:1rem}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin-bottom:3rem;flex-wrap:wrap}
+.sec-head p{max-width:56ch;color:var(--muted)}
+
+/* ── SERVICES ─────────────────────────────────────────────── */
+.services-bg{background:linear-gradient(180deg,rgba(232,0,26,.04),transparent)}
+.service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.service-card{padding:1.75rem;border:1px solid var(--border);border-radius:var(--r-xl);
+  background:var(--surface);transition:border-color var(--t),box-shadow var(--t),transform var(--t)}
+.service-card:hover{border-color:rgba(232,0,26,.38);box-shadow:var(--s-lg);transform:translateY(-3px)}
+.s-icon{width:2.8rem;height:2.8rem;border-radius:.9rem;display:grid;place-items:center;
+  background:var(--red-soft);color:var(--red);margin-bottom:1.25rem}
+.service-card h3{font-size:1.1rem;font-weight:600;margin-bottom:.6rem}
+.service-card p{color:var(--muted);font-size:.93rem}
+.service-card .price-from{margin-top:1rem;font-family:var(--font-display);font-size:1rem;color:var(--red)}
+
+/* ── TARIFS ──────────────────────────────────────────────── */
+.brand-tabs{display:flex;flex-wrap:wrap;gap:.65rem;margin-bottom:2.5rem}
+.brand-tab{padding:.55rem 1.1rem;border-radius:var(--r-full);border:1px solid var(--border);
+  background:var(--surface);font-size:.88rem;font-weight:500;
+  transition:background var(--t),border-color var(--t),color var(--t)}
+.brand-tab:hover{border-color:rgba(232,0,26,.4)}
+.brand-tab.active{background:var(--red);border-color:var(--red);color:#fff;
+  box-shadow:0 8px 24px rgba(232,0,26,.3)}
+.prices-panel{display:none;animation:fadeIn .35s ease}
+.prices-panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.price-rows{display:grid;gap:.75rem}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:1.1rem 1.4rem;border-radius:var(--r-lg);background:var(--surface);
+  border:1px solid var(--border);transition:border-color var(--t),background var(--t)}
+.price-row:hover{border-color:rgba(232,0,26,.3);background:var(--surface-2)}
+.price-row-left{display:flex;align-items:center;gap:1rem}
+.pr-icon{width:2.4rem;height:2.4rem;border-radius:.65rem;background:var(--red-soft);
+  color:var(--red);display:grid;place-items:center;flex-shrink:0}
+.pr-name{font-weight:600;font-size:.95rem}
+.pr-desc{font-size:.8rem;color:var(--muted);margin-top:.1rem}
+.pr-price{font-family:var(--font-display);color:var(--red);font-size:1.05rem;white-space:nowrap}
+.pr-badge{padding:.25rem .65rem;border-radius:var(--r-full);background:rgba(58,208,143,.15);
+  color:#6ef0b5;font-size:.7rem;font-weight:600;text-transform:uppercase}
+
+/* ── WHY US ──────────────────────────────────────────────── */
+.why-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
+.why-card{padding:1.5rem;border:1px solid var(--border);border-radius:var(--r-xl);
+  background:var(--surface);text-align:center}
+.why-card .w-num{font-family:var(--font-display);font-size:2.2rem;color:var(--red);
+  line-height:1;margin-bottom:.5rem}
+.why-card h3{font-size:.95rem;font-weight:600;margin-bottom:.4rem}
+.why-card p{font-size:.85rem;color:var(--muted)}
+
+/* ── MARQUES ─────────────────────────────────────────────── */
+.brands-layout{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.brands-box,.steps-box{padding:2rem;border:1px solid var(--border);border-radius:var(--r-xl);background:var(--surface)}
+.brands-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:1.5rem}
+.brand-chip{padding:1rem;text-align:center;border-radius:var(--r-lg);border:1px solid var(--border);
+  background:var(--surface-2);font-weight:600;font-size:.88rem;
+  transition:border-color var(--t),background var(--t)}
+.brand-chip:hover{border-color:rgba(232,0,26,.4);background:var(--red-soft)}
+.steps-list{display:grid;gap:1.25rem;margin-top:1.5rem}
+.step{display:flex;gap:1rem;align-items:flex-start}
+.step-num{width:2.5rem;height:2.5rem;border-radius:50%;background:var(--red);color:#fff;
+  display:grid;place-items:center;font-weight:700;flex-shrink:0;box-shadow:0 6px 20px rgba(232,0,26,.3)}
+.step-body strong{display:block;margin-bottom:.2rem;font-size:.95rem}
+.step-body p{color:var(--muted);font-size:.88rem}
+
+/* ── CONTACT ─────────────────────────────────────────────── */
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:2rem}
+.contact-info{padding:2rem;border:1px solid var(--border);border-radius:var(--r-xl);background:var(--surface);display:grid;gap:1.25rem;align-content:start}
+.info-item{display:flex;gap:.9rem;align-items:flex-start;padding-bottom:1.25rem;border-bottom:1px solid var(--divider)}
+.info-item:last-child{padding-bottom:0;border-bottom:none}
+.info-icon{width:2.6rem;height:2.6rem;border-radius:.8rem;background:var(--red-soft);
+  color:var(--red);display:grid;place-items:center;flex-shrink:0}
+.info-item strong{display:block;margin-bottom:.15rem;font-size:.95rem}
+.info-item p{color:var(--muted);font-size:.9rem}
+.contact-form{padding:2rem;border:1px solid rgba(232,0,26,.25);border-radius:var(--r-xl);
+  background:linear-gradient(180deg,rgba(232,0,26,.07),transparent),var(--surface)}
+.contact-form h3{font-size:1.1rem;font-weight:700;margin-bottom:.4rem}
+.contact-form > p{color:var(--muted);font-size:.9rem;margin-bottom:1.5rem}
+.form-grid{display:grid;gap:1rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:grid;gap:.4rem;font-size:.88rem;font-weight:600}
+input,select,textarea{width:100%;padding:.85rem 1rem;border-radius:var(--r-lg);
+  border:1px solid var(--border);background:var(--surface-2);
+  transition:border-color var(--t),box-shadow var(--t)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);
+  box-shadow:0 0 0 3px rgba(232,0,26,.15)}
+textarea{min-height:120px;resize:vertical}
+.success-msg{display:none;padding:1rem;border-radius:var(--r-lg);
+  background:rgba(58,208,143,.15);border:1px solid rgba(58,208,143,.3);
+  color:#6ef0b5;font-size:.9rem;margin-top:.75rem}
+.success-msg.show{display:block}
+
+/* ── FOOTER ──────────────────────────────────────────────── */
+footer{padding:2rem 0 3rem;border-top:1px solid var(--divider)}
+.footer-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-row p{color:var(--muted);font-size:.88rem}
+
+
+/* ── PRICE CATEGORIES ────────────────────────────────────── */
+.price-cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.price-cat-card{padding:1.75rem;border:1px solid var(--border);border-radius:var(--r-xl);
+  background:var(--surface);transition:border-color var(--t),transform var(--t),box-shadow var(--t)}
+.price-cat-card:hover{border-color:rgba(232,0,26,.35);transform:translateY(-3px);box-shadow:var(--s-lg)}
+.pc-head{display:flex;align-items:center;gap:.9rem;margin-bottom:1.25rem;padding-bottom:1rem;
+  border-bottom:1px solid var(--divider)}
+.pc-head .pc-icon{width:2.6rem;height:2.6rem;border-radius:.85rem;background:var(--red-soft);
+  color:var(--red);display:grid;place-items:center;flex-shrink:0}
+.pc-head h3{font-size:1rem;font-weight:700}
+.pc-rows{display:grid;gap:.55rem}
+.pc-row{display:flex;justify-content:space-between;align-items:center;gap:.75rem;
+  padding:.55rem .75rem;border-radius:.55rem;background:rgba(255,255,255,.03);font-size:.87rem}
+.pc-row span:first-child{color:var(--muted)}
+.pc-price{font-family:var(--font-display);color:var(--red);font-size:.88rem;white-space:nowrap}
+.pc-row-note{background:rgba(232,0,26,.06);border:1px solid rgba(232,0,26,.12)}
+.pc-price-note{font-size:.8rem;color:var(--muted);white-space:nowrap}
+@media(max-width:1024px){.price-cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.price-cat-grid{grid-template-columns:1fr}}
+
+
+.finder{display:grid;gap:1.5rem;padding:2rem;border:1px solid rgba(232,0,26,.2);
+  border-radius:1.6rem;background:linear-gradient(160deg,rgba(232,0,26,.07),rgba(232,0,26,.01)),var(--surface);
+  box-shadow:var(--s-lg)}
+.finder-step{display:grid;gap:1rem}
+.finder-label{font-size:.8rem;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);
+  display:flex;align-items:center;gap:.5rem}
+.finder-label::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:var(--red);
+  box-shadow:0 0 8px var(--red)}
+.finder-chips{display:flex;flex-wrap:wrap;gap:.65rem}
+.fchip{padding:.6rem 1.2rem;border-radius:var(--r-full);border:1px solid var(--border);
+  background:var(--surface-2);font-size:.9rem;font-weight:500;
+  transition:background var(--t),border-color var(--t),color var(--t),box-shadow var(--t)}
+.fchip:hover{border-color:rgba(232,0,26,.5);background:var(--red-soft)}
+.fchip.active{background:var(--red);border-color:var(--red);color:#fff;
+  box-shadow:0 6px 20px rgba(232,0,26,.35)}
+.hidden{display:none!important}
+.finder-result{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;padding:1.5rem 1.75rem;
+  border-radius:var(--r-xl);background:rgba(232,0,26,.08);border:1px solid rgba(232,0,26,.3);
+  animation:fadeIn .4s ease}
+.result-icon{font-size:2rem;line-height:1}
+.result-body{flex:1;min-width:0}
+.result-label{font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:.35rem}
+.result-price{font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.2rem);color:var(--red);line-height:1}
+.result-note{font-size:.83rem;color:var(--muted);margin-top:.35rem}
+.result-cta{flex-shrink:0}
+.finder-reset{align-self:start;padding:.5rem 1rem;border-radius:var(--r-full);border:1px solid var(--border);
+  background:var(--surface);font-size:.83rem;color:var(--muted);
+  transition:color var(--t),border-color var(--t)}
+.finder-reset:hover{color:var(--text);border-color:rgba(232,0,26,.4)}
+
+/* ── REVEAL ──────────────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.on{opacity:1;transform:none}
+
+/* ── WA FLOAT ────────────────────────────────────────────── */
+.wa-btn{position:fixed;bottom:1.5rem;right:1.5rem;z-index:90;
+  width:56px;height:56px;border-radius:50%;background:#25d366;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 28px rgba(37,211,102,.4);transition:transform var(--t),box-shadow var(--t)}
+.wa-btn:hover{transform:scale(1.08);box-shadow:0 12px 36px rgba(37,211,102,.5)}
+
+/* ── RESPONSIVE ──────────────────────────────────────────── */
+@media(max-width:1024px){.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .brands-layout{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}}
+@media(max-width:820px){
+  .hero-grid{grid-template-columns:1fr}
+  .nav-links{position:absolute;top:calc(100% + .5rem);left:1rem;right:1rem;padding:1.25rem;
+    border:1px solid var(--border);border-radius:var(--r-xl);background:var(--surface);
+    display:none;flex-direction:column;gap:1rem;box-shadow:var(--s-md);z-index:99}
+  .nav-links.open{display:flex}
+  .burger{display:flex}
+  .service-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}}
+@media(max-width:480px){
+  .brands-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .why-grid{grid-template-columns:1fr}
+  .brand-tabs{gap:.4rem}}
+
+/* ── WIZARD ──────────────────────────────────────────────── */
+.wizard{border:1px solid rgba(232,0,26,.2);border-radius:1.6rem;
+  background:linear-gradient(160deg,rgba(232,0,26,.06),rgba(232,0,26,.01)),var(--surface);
+  box-shadow:var(--s-lg);overflow:hidden}
+
+/* stepper */
+.wiz-stepper{display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 1.75rem;border-bottom:1px solid var(--divider);position:relative;gap:.5rem}
+.wiz-step-item{display:flex;align-items:center;gap:.55rem;font-size:.82rem;font-weight:600;
+  color:var(--muted);transition:color var(--t);position:relative;z-index:1;flex:1;justify-content:center}
+.wiz-step-item.active,.wiz-step-item.done{color:var(--text)}
+.wstep-num{width:1.9rem;height:1.9rem;border-radius:50%;border:2px solid var(--border);
+  display:grid;place-items:center;font-size:.78rem;font-weight:700;
+  transition:background var(--t),border-color var(--t),color var(--t);flex-shrink:0}
+.wiz-step-item.active .wstep-num{background:var(--red);border-color:var(--red);color:#fff;
+  box-shadow:0 4px 14px rgba(232,0,26,.4)}
+.wiz-step-item.done .wstep-num{background:rgba(58,208,143,.2);border-color:#3ad08f;color:#3ad08f}
+.wiz-progress-bar{position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,.06)}
+.wiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--red),#ff6b81);
+  border-radius:0 var(--r-full) var(--r-full) 0;transition:width .4s ease;width:0%}
+.wstep-label{font-size:.78rem}
+@media(max-width:500px){.wstep-label{display:none}}
+
+/* panels */
+.wiz-panel{display:none;padding:2rem 1.75rem;animation:fadeIn .3s ease}
+.wiz-panel.active{display:block}
+.wiz-panel-head{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.75rem}
+.wiz-eyebrow{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;
+  color:var(--red);margin-bottom:.35rem}
+.wiz-title{font-family:var(--font-display);font-size:clamp(1.4rem,3vw,2rem);line-height:1;
+  text-transform:uppercase;margin-bottom:.5rem}
+.wiz-sub{color:var(--muted);font-size:.9rem}
+.wiz-back{width:2.6rem;height:2.6rem;border-radius:var(--r-full);border:1px solid var(--border);
+  background:var(--surface-2);flex-shrink:0;display:grid;place-items:center;
+  transition:border-color var(--t),background var(--t)}
+.wiz-back:hover{border-color:rgba(232,0,26,.5);background:var(--red-soft)}
+
+/* brand list */
+.brand-list-wiz{display:grid;gap:.65rem}
+.brand-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;
+  border-radius:var(--r-lg);border:1px solid var(--border);background:var(--surface-2);
+  transition:border-color var(--t),background var(--t),transform var(--t);cursor:pointer}
+.brand-item:hover{border-color:rgba(232,0,26,.45);background:var(--red-soft);transform:translateX(3px)}
+.brand-item-icon{width:2.4rem;height:2.4rem;border-radius:.65rem;background:var(--red-soft);
+  color:var(--red);display:grid;place-items:center;flex-shrink:0}
+.brand-item-name{font-weight:600;font-size:1rem;flex:1}
+.brand-item-arrow{color:var(--muted);font-size:1.1rem}
+
+/* model grid */
+.wiz-search{width:100%;padding:.85rem 1rem;border-radius:var(--r-lg);border:1px solid var(--border);
+  background:var(--surface-2);margin-bottom:1.25rem;font-size:.9rem}
+.wiz-search:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(232,0,26,.15)}
+.model-grid-wiz{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.65rem;
+  max-height:420px;overflow-y:auto;padding-right:.25rem}
+.model-grid-wiz::-webkit-scrollbar{width:4px}
+.model-grid-wiz::-webkit-scrollbar-track{background:transparent}
+.model-grid-wiz::-webkit-scrollbar-thumb{background:rgba(232,0,26,.3);border-radius:4px}
+.model-item{display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+  padding:.9rem 1rem;border-radius:var(--r-lg);border:1px solid var(--border);background:var(--surface-2);
+  cursor:pointer;transition:border-color var(--t),background var(--t),transform var(--t);font-size:.88rem;font-weight:600}
+.model-item:hover{border-color:rgba(232,0,26,.45);background:var(--red-soft);transform:translateY(-2px)}
+.model-item svg{flex-shrink:0;color:var(--red)}
+.model-item-arrow{color:var(--muted);font-size:.85rem}
+
+/* repair grid */
+.repair-grid-wiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-bottom:1.5rem}
+.repair-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.1rem;
+  border-radius:var(--r-lg);border:1px solid var(--border);background:var(--surface-2);
+  transition:border-color var(--t),background var(--t);cursor:pointer}
+.repair-item.selected{border-color:var(--red);background:rgba(232,0,26,.1)}
+.repair-item-icon{width:2.5rem;height:2.5rem;border-radius:.7rem;background:var(--red-soft);
+  color:var(--red);display:grid;place-items:center;flex-shrink:0}
+.repair-item-info{flex:1;min-width:0}
+.repair-item-name{font-weight:700;font-size:.93rem}
+.repair-item-time{font-size:.76rem;color:var(--muted);margin-top:.1rem}
+.repair-item-price{font-family:var(--font-display);color:var(--red);font-size:.95rem;white-space:nowrap;font-weight:700}
+.repair-item-btn{width:2rem;height:2rem;border-radius:50%;background:var(--text);color:var(--bg);
+  display:grid;place-items:center;font-size:1.1rem;font-weight:700;flex-shrink:0;
+  transition:background var(--t),transform var(--t)}
+.repair-item.selected .repair-item-btn{background:var(--red);color:#fff;transform:rotate(45deg)}
+@media(max-width:600px){.repair-grid-wiz{grid-template-columns:1fr}}
+
+/* total */
+.wiz-total{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;padding:1.25rem 1.5rem;
+  border-radius:var(--r-xl);border:1px solid rgba(232,0,26,.25);background:rgba(232,0,26,.07)}
+.wiz-total-label{font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);flex-shrink:0}
+.wiz-total-price{font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2rem);color:var(--red);flex:1}
+.wiz-total button:disabled{opacity:.45;cursor:not-allowed}
+
+/* recap */
+.wiz-recap{padding:1.1rem 1.35rem;border-radius:var(--r-lg);background:var(--surface-2);
+  border:1px solid var(--border);margin-bottom:1.5rem;display:grid;gap:.75rem}
+.recap-row{display:flex;justify-content:space-between;gap:1rem;font-size:.9rem;
+  padding-bottom:.65rem;border-bottom:1px solid var(--divider)}
+.recap-row:last-child{border-bottom:none;padding-bottom:0;font-weight:700;color:var(--red)}
+.recap-row span:first-child{color:var(--muted)}
+.wiz-form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+@media(max-width:500px){.wiz-form-row{grid-template-columns:1fr}}
+.wiz-success{padding:1rem 1.25rem;border-radius:var(--r-lg);
+  background:rgba(58,208,143,.15);border:1px solid rgba(58,208,143,.3);
+  color:#6ef0b5;margin-top:.75rem;font-size:.95rem}
+
+</style>
+</head>
+<body>
+<a href="#contenu" class="skip">Aller au contenu principal</a>
+
+<!-- HEADER -->
+<header class="header">
+<div class="wrap nav">
+  <a href="#accueil" class="logo" aria-label="Dr. Phone accueil">
+    <div class="logo-icon">
+      <svg width="22" height="22" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="14" y="5" width="36" height="54" rx="9"/>
+        <path d="M22 17h20M26 47h12"/>
+        <path d="M22 33l7-7 5 5 8-8"/>
+      </svg>
+    </div>
+    <div class="logo-text"><strong>Dr. Phone</strong><span>Nice · Côte d'Azur</span></div>
+  </a>
+  <nav id="navLinks" class="nav-links" aria-label="Navigation">
+    <a href="#services">Services</a>
+    <a href="#tarifs">Tarifs</a>
+    <a href="#marques">Marques</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-right">
+    <a href="tel:0600000000" class="btn btn-outline" aria-label="Appeler">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 11.19 18.9a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.8 12.8 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.8 12.8 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Appeler
+    </a>
+    <a href="#contact" class="btn btn-red">Devis gratuit</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</div>
+</header>
+
+<main id="contenu">
+
+<!-- HERO -->
+<section class="hero sec" id="accueil">
+<div class="wrap hero-grid">
+  <div class="reveal on">
+    <div class="hero-eyebrow">Réparation rapide & professionnelle</div>
+    <h1>Répare ton <span>Mobile</span> en quelques heures</h1>
+    <p>Écran cassé, batterie morte, connecteur HS ? Dr. Phone intervient à Nice sur toutes les marques. Diagnostic gratuit, devis transparent, pièces de qualité.</p>
+    <div class="hero-btns">
+      <a href="#tarifs" class="btn btn-red">Voir les tarifs</a>
+      <a href="#contact" class="btn btn-outline">Prendre rendez-vous</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-pill">⚡ Intervention le jour même</div>
+      <div class="trust-pill">🔒 Garantie pièces</div>
+      <div class="trust-pill">📍 Nice &amp; environs</div>
+    </div>
+  </div>
+  <div class="hero-panel reveal">
+    <div class="panel-label"><span>Diagnostic live</span><span>84%</span></div>
+    <div class="panel-bar"><div class="panel-fill"></div></div>
+    <div class="panel-checks">
+      <div class="check"><span>Écran OLED</span><span class="ok">Remplacé ✓</span></div>
+      <div class="check"><span>Batterie</span><span class="ok">98% ✓</span></div>
+      <div class="check"><span>Connecteur charge</span><span class="ok">OK ✓</span></div>
+      <div class="check"><span>Face ID</span><span class="warn">Test...</span></div>
+    </div>
+    <div class="panel-price">
+      <div><span style="font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em">iPhone 14 Pro — Écran</span></div>
+      <strong>179€</strong>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec services-bg" id="services">
+<div class="wrap">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-eyebrow">Ce qu'on répare</div>
+      <h2 class="sec-title">Services</h2>
+    </div>
+    <p>Du simple remplacement d'écran à la micro-soudure, Dr. Phone prend en charge toutes les pannes courantes. Modifie les cartes avec tes vrais services.</p>
+  </div>
+  <div class="service-grid">
+    <article class="service-card reveal">
+      <div class="s-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></svg>
+      </div>
+      <h3>Écran cassé ou HS</h3>
+      <p>Changement d'écran LCD ou OLED, vitre fissurée, tactile mort, affichage noir ou lignes verticales.</p>
+      <div class="price-from">À partir de 49€</div>
+    </article>
+    <article class="service-card reveal">
+      <div class="s-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="7" width="12" height="10" rx="2"/><path d="M18 10h1a2 2 0 1 1 0 4h-1"/></svg>
+      </div>
+      <h3>Batterie usée</h3>
+      <p>Remplacement batterie, téléphone qui chauffe ou s'éteint seul, baisse d'autonomie rapide.</p>
+      <div class="price-from">À partir de 39€</div>
+    </article>
+    <article class="service-card reveal">
+      <div class="s-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+      <h3>Connecteur de charge</h3>
+      <p>Port USB-C, Lightning qui ne charge plus, prise en charge des dommages par humidité.</p>
+      <div class="price-from">À partir de 35€</div>
+    </article>
+    <article class="service-card reveal">
+      <div class="s-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+      </div>
+      <h3>Caméra avant / arrière</h3>
+      <p>Photos floues, caméra noire, remplacement module photo ou vitre de protection caméra.</p>
+      <div class="price-from">À partir de 29€</div>
+    </article>
+    <article class="service-card reveal">
+      <div class="s-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      </div>
+      <h3>Micro, haut-parleur</h3>
+      <p>Interlocuteur qui ne t'entend plus, oreillette grillée, son distordu ou coupé.</p>
+      <div class="price-from">À partir de 29€</div>
+    </article>
+    <article class="service-card reveal">
+      <div class="s-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>Diagnostic &amp; micro-soudure</h3>
+      <p>Panne inconnue, dégât des eaux, récupération de données, soudure composant niveau carte mère.</p>
+      <div class="price-from">Devis sur place</div>
+    </article>
+  </div>
+</div>
+</section>
+
+<!-- TARIFS -->
+<section class="sec" id="tarifs">
+<div class="wrap">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-eyebrow">Estimation réparation</div>
+      <h2 class="sec-title">Tarifs</h2>
+    </div>
+    <p>Choisis ta marque, ton modèle, puis tes pannes pour obtenir une estimation instantanée.</p>
+  </div>
+
+  <div class="wizard reveal" id="wizard">
+
+    <!-- STEPPER -->
+    <div class="wiz-stepper" id="wizStepper">
+      <div class="wiz-step-item active" data-wstep="1"><span class="wstep-num">1</span><span class="wstep-label">Marque</span></div>
+      <div class="wiz-step-item" data-wstep="2"><span class="wstep-num">2</span><span class="wstep-label">Modèle</span></div>
+      <div class="wiz-step-item" data-wstep="3"><span class="wstep-num">3</span><span class="wstep-label">Pannes</span></div>
+      <div class="wiz-step-item" data-wstep="4"><span class="wstep-num">4</span><span class="wstep-label">Contact</span></div>
+      <div class="wiz-progress-bar"><div class="wiz-progress-fill" id="wizProgress"></div></div>
+    </div>
+
+    <!-- STEP 1 : MARQUE -->
+    <div class="wiz-panel active" id="wizStep1">
+      <div class="wiz-panel-head">
+        <span class="wiz-eyebrow">Estimation réparation</span>
+        <h3 class="wiz-title">Choisissez votre marque</h3>
+        <p class="wiz-sub">Sélectionnez la marque de votre téléphone pour afficher les modèles disponibles.</p>
+      </div>
+      <div class="brand-list-wiz" id="brandListWiz"></div>
+    </div>
+
+    <!-- STEP 2 : MODELE -->
+    <div class="wiz-panel" id="wizStep2">
+      <div class="wiz-panel-head">
+        <button class="wiz-back" id="backToStep1">&#8592;</button>
+        <div>
+          <span class="wiz-eyebrow">Estimation réparation</span>
+          <h3 class="wiz-title" id="step2Title">Modèle</h3>
+          <p class="wiz-sub">Sélectionnez votre modèle spécifique.</p>
+        </div>
+      </div>
+      <input class="wiz-search" type="text" id="modelSearch" placeholder="&#128269; Rechercher un modèle…" autocomplete="off"/>
+      <div class="model-grid-wiz" id="modelGridWiz"></div>
+    </div>
+
+    <!-- STEP 3 : PANNES -->
+    <div class="wiz-panel" id="wizStep3">
+      <div class="wiz-panel-head">
+        <button class="wiz-back" id="backToStep2">&#8592;</button>
+        <div>
+          <span class="wiz-eyebrow">Estimation réparation</span>
+          <h3 class="wiz-title" id="step3Title">Pannes</h3>
+          <p class="wiz-sub">Ajoutez une ou plusieurs pannes. Le total se calcule automatiquement.</p>
+        </div>
+      </div>
+      <div class="repair-grid-wiz" id="repairGridWiz"></div>
+      <div class="wiz-total" id="wizTotal">
+        <div class="wiz-total-label">Total estimé</div>
+        <div class="wiz-total-price" id="wizTotalPrice">0€</div>
+        <button class="btn btn-red" id="goToContact" disabled>Continuer vers la prise de contact →</button>
+      </div>
+    </div>
+
+    <!-- STEP 4 : CONTACT -->
+    <div class="wiz-panel" id="wizStep4">
+      <div class="wiz-panel-head">
+        <button class="wiz-back" id="backToStep3">&#8592;</button>
+        <div>
+          <span class="wiz-eyebrow">Estimation réparation</span>
+          <h3 class="wiz-title">Récapitulatif &amp; Contact</h3>
+          <p class="wiz-sub">Votre devis est prêt. Remplissez vos coordonnées pour confirmer.</p>
+        </div>
+      </div>
+      <div class="wiz-recap" id="wizRecap"></div>
+      <form class="wiz-form" id="wizForm">
+        <div class="wiz-form-row">
+          <label>Prénom <input type="text" name="prenom" placeholder="Ton prénom" required/></label>
+          <label>Téléphone <input type="tel" name="tel" placeholder="06 …" required/></label>
+        </div>
+        <button type="submit" class="btn btn-red" style="width:100%;justify-content:center;margin-top:.5rem">
+          ✅ Confirmer la demande
+        </button>
+        <div class="wiz-success hidden" id="wizSuccess">
+          🎉 Demande envoyée ! On te recontacte très rapidement.
+        </div>
+      </form>
+    </div>
+
+  </div>
+</div>
+</section>
+
+
+<!-- CHIFFRES -->
+<section class="sec" style="background:linear-gradient(180deg,rgba(232,0,26,.05),transparent)">
+<div class="wrap">
+  <div class="why-grid">
+    <div class="why-card reveal"><div class="w-num">500+</div><h3>Réparations réalisées</h3><p>Expérience sur toutes les pannes courantes.</p></div>
+    <div class="why-card reveal"><div class="w-num">1h</div><h3>Délai moyen</h3><p>La plupart des réparations se font en moins d'une heure.</p></div>
+    <div class="why-card reveal"><div class="w-num">100%</div><h3>Devis gratuit</h3><p>Prix annoncé avant toute intervention, sans surprise.</p></div>
+    <div class="why-card reveal"><div class="w-num">3 mois</div><h3>Garantie pièces</h3><p>Toutes les pièces posées sont garanties 3 mois minimum.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- MARQUES + PROCESS -->
+<section class="sec" id="marques">
+<div class="wrap">
+  <div class="sec-eyebrow reveal">Compatibilité &amp; méthode</div>
+  <h2 class="sec-title reveal" style="margin-bottom:2.5rem">Marques &amp; processus</h2>
+  <div class="brands-layout">
+    <div class="brands-box reveal">
+      <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:.5rem">Marques prises en charge</h3>
+      <p style="color:var(--muted);font-size:.9rem">Ajoute ou retire les marques selon ton activité.</p>
+      <div class="brands-list">
+        <div class="brand-chip">Apple</div>
+        <div class="brand-chip">Samsung</div>
+        <div class="brand-chip">Xiaomi</div>
+        <div class="brand-chip">Huawei</div>
+        <div class="brand-chip">Oppo</div>
+        <div class="brand-chip">OnePlus</div>
+        <div class="brand-chip">Google</div>
+        <div class="brand-chip">Realme</div>
+        <div class="brand-chip">Motorola</div>
+      </div>
+    </div>
+    <div class="steps-box reveal">
+      <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:.5rem">Comment ça se passe</h3>
+      <p style="color:var(--muted);font-size:.9rem">Du dépôt à la remise, en toute transparence.</p>
+      <div class="steps-list">
+        <div class="step"><div class="step-num">1</div><div class="step-body"><strong>Diagnostic gratuit</strong><p>Tu identifies la panne et annonces le prix exact avant tout travail.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Réparation</strong><p>Remplacement avec des pièces sélectionnées — LCD, OLED, batterie certifiée.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-body"><strong>Contrôle qualité</strong><p>Test complet de l'écran, tactile, charge, caméra et boutons avant remise.</p></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-body"><strong>Remise avec garantie</strong><p>Fiche d'intervention fournie, garantie 3 mois sur les pièces posées.</p></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+<div class="wrap">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-eyebrow">Nous contacter</div>
+      <h2 class="sec-title">Rendez-vous &amp; devis</h2>
+    </div>
+    <p>Remplis le formulaire ou appelle directement. Tu peux relier le formulaire à ton email ou WhatsApp Business.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="info-item">
+        <div class="info-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 11.19 18.9a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.8 12.8 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.8 12.8 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div><strong>Téléphone</strong><p><a href="tel:0600000000">06 00 00 00 00</a></p></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><strong>Email</strong><p><a href="mailto:contact@dr-phone.fr">contact@dr-phone.fr</a></p></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><strong>Adresse</strong><p>Nice, Côte d'Azur (06)<br>Modifie avec ta vraie adresse</p></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg></div>
+        <div><strong>Horaires</strong><p>Lundi – Samedi : 9h00 – 19h00<br>Dimanche : sur RDV</p></div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <h3>Formulaire de devis</h3>
+      <p>Décris ta panne et reçois une réponse rapide.</p>
+      <form id="devisForm" class="form-grid">
+        <div class="form-row">
+          <label>Prénom <input type="text" name="prenom" placeholder="Ton prénom" required /></label>
+          <label>Téléphone <input type="tel" name="tel" placeholder="06 …" /></label>
+        </div>
+        <label>Modèle du téléphone <input type="text" name="modele" placeholder="Ex: iPhone 14 Pro / Samsung S23" required /></label>
+        <label>Type de réparation
+          <select name="type">
+            <option value="">-- Choisir --</option>
+            <option>Écran cassé / HS</option>
+            <option>Batterie usée</option>
+            <option>Connecteur de charge</option>
+            <option>Caméra avant / arrière</option>
+            <option>Micro / Haut-parleur</option>
+            <option>Dégât des eaux</option>
+            <option>Diagnostic complet</option>
+            <option>Autre</option>
+          </select>
+        </label>
+        <label>Description de la panne
+          <textarea name="desc" placeholder="Explique rapidement le problème (ex: écran fissuré après chute, téléphone ne charge plus…)"></textarea>
+        </label>
+        <button type="submit" class="btn btn-red" style="width:100%;justify-content:center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Envoyer la demande
+        </button>
+        <div class="success-msg" id="successMsg">✅ Demande envoyée ! Je te recontacte au plus vite.</div>
+      </form>
+    </div>
+  </div>
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+<div class="wrap footer-row">
+  <div class="logo">
+    <div class="logo-icon" style="width:2rem;height:2rem;border-radius:.55rem">
+      <svg width="14" height="14" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><rect x="14" y="5" width="36" height="54" rx="9"/><path d="M22 33l7-7 5 5 8-8"/></svg>
+    </div>
+    <span style="font-family:var(--font-display);font-size:.85rem;letter-spacing:.06em">Dr. Phone</span>
+  </div>
+  <p>© 2026 Dr. Phone — Nice, Côte d'Azur</p>
+  <p>Site prêt à personnaliser — remplace tes coordonnées &amp; tarifs</p>
+</div>
+</footer>
+
+<!-- WhatsApp float -->
+<a href="https://wa.me/33600000000?text=Bonjour%2C%20je%20voudrais%20un%20devis%20pour%20une%20r%C3%A9paration" class="wa-btn" target="_blank" rel="noopener noreferrer" aria-label="Contacter sur WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+(function(){
+  // burger
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('navLinks');
+  burger?.addEventListener('click',()=>{
+    const open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger?.setAttribute('aria-expanded','false')}));
+
+  // tabs
+  document.querySelectorAll('.brand-tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      document.querySelectorAll('.brand-tab').forEach(t=>{t.classList.remove('active');t.setAttribute('aria-selected','false')});
+      document.querySelectorAll('.prices-panel').forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected','true');
+      const panel = document.getElementById('panel-'+tab.dataset.tab);
+      if(panel) panel.classList.add('active');
+    });
+  });
+
+  // form
+  document.getElementById('devisForm')?.addEventListener('submit',function(e){
+    e.preventDefault();
+    document.getElementById('successMsg').classList.add('show');
+    this.querySelectorAll('input,select,textarea').forEach(f=>f.value='');
+    setTimeout(()=>document.getElementById('successMsg').classList.remove('show'),5000);
+  });
+
+  // reveal on scroll
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('on')});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>{
+    if(!el.classList.contains('on')) obs.observe(el);
+  });
+})();
+</script>
+
+
+
+
+<script id="wizardScript">
+(function(){
+const DB = {
+  apple:{label:"Apple",emoji:"🍎",models:{
+    "iPhone SE (2022)":{ecran:{p:69,t:"20min-1h"},batterie:{p:49,t:"20min-1h"},connecteur:{p:49,t:"1h-2h"},camera_ar:{p:45,t:"20min-1h"},camera_av:{p:35,t:"20min-1h"},vitre_cam:{p:25,t:"30min"},micro:{p:29,t:"1h"},haut_parleur:{p:29,t:"1h"},dos:{p:49,t:"1h-3h"},bouton:{p:35,t:"1h-2h"}},
+    "iPhone XR":{ecran:{p:79,t:"20min-1h"},batterie:{p:49,t:"20min-1h"},connecteur:{p:49,t:"1h30-2h"},camera_ar:{p:49,t:"20min-1h"},camera_av:{p:39,t:"20min-1h"},vitre_cam:{p:25,t:"30min"},micro:{p:29,t:"1h"},haut_parleur:{p:29,t:"1h"},dos:{p:55,t:"1h-3h"},bouton:{p:35,t:"1h-2h"}},
+    "iPhone X / XS":{ecran:{p:89,t:"20min-1h"},batterie:{p:49,t:"20min-1h"},connecteur:{p:49,t:"1h30-2h"},camera_ar:{p:55,t:"20min-1h"},camera_av:{p:39,t:"20min-1h"},vitre_cam:{p:29,t:"30min"},micro:{p:29,t:"1h"},haut_parleur:{p:29,t:"1h"},dos:{p:59,t:"1h-3h"},bouton:{p:35,t:"1h-2h"}},
+    "iPhone XS Max":{ecran:{p:99,t:"20min-1h"},batterie:{p:49,t:"20min-1h"},connecteur:{p:49,t:"1h30-2h"},camera_ar:{p:59,t:"20min-1h"},camera_av:{p:39,t:"20min-1h"},vitre_cam:{p:29,t:"30min"},micro:{p:29,t:"1h"},haut_parleur:{p:29,t:"1h"},dos:{p:65,t:"1h-3h"},bouton:{p:35,t:"1h-2h"}},
+    "iPhone 11":{ecran:{p:99,t:"20min-1h"},batterie:{p:49,t:"20min-1h"},connecteur:{p:49,t:"1h30-2h"},camera_ar:{p:59,t:"20min-1h"},camera_av:{p:39,t:"20min-1h"},vitre_cam:{p:29,t:"30min"},micro:{p:29,t:"1h"},haut_parleur:{p:29,t:"1h"},dos:{p:65,t:"1h-3h"},bouton:{p:35,t:"1h-2h"}},
+    "iPhone 11 Pro":{ecran:{p:119,t:"20min-1h"},batterie:{p:49,t:"20min-1h"},connecteur:{p:55,t:"1h30-2h"},camera_ar:{p:69,t:"20min-1h"},camera_av:{p:45,t:"20min-1h"},vitre_cam:{p:29,t:"30min"},micro:{p:35,t:"1h"},haut_parleur:{p:29,t:"1h"},dos:{p:75,t:"1h-3h"},bouton:{p:35,t:"1h-2h"}},
+    "iPhone 11 Pro Max":{ecran:{p:129,t:"20min-1h"},batterie:{p:49,t:"20min-1h"},connecteur:{p:55,t:"1h30-2h"},camera_ar:{p:69,t:"20min-1h"},camera_av:{p:45,t:"20min-1h"},vitre_cam:{p:29,t:"30min"},micro:{p:35,t:"1h"},haut_parleur:{p:29,t:"1h"},dos:{p:79,t:"1h-3h"},bouton:{p:35,t:"1h-2h"}},
+    "iPhone 12":{ecran:{p:109,t:"20min-1h"},batterie:{p:59,t:"20min-1h"},connecteur:{p:55,t:"1h30-2h"},camera_ar:{p:65,t:"20min-1h"},camera_av:{p:45,t:"20min-1h"},vitre_cam:{p:29,t:"30min"},micro:{p:35,t:"1h"},haut_parleur:{p:29,t:"1h"},dos:{p:69,t:"1h-3h"},bouton:{p:35,t:"1h-2h"}},
+    "iPhone 12 Mini":{ecran:{p:99,t:"20min-1h"},batterie:{p:55,t:"20min-1h"},connecteur:{p:55,t:"1h30-2h"},camera_ar:{p:59,t:"20min-1h"},camera_av:{p:45,t:"20min-1h"},vitre_cam:{p:25,t:"30min"},micro:{p:35,t:"1h"},haut_parleur:{p:29,t:"1h"},dos:{p:65,t:"1h-3h"},bouton:{p:35,t:"1h-2h"}},
+    "iPhone 12 Pro":{ecran:{p:139,t:"20min-1h"},batterie:{p:59,t:"20min-1h"},connecteur:{p:59,t:"1h30-2h"},camera_ar:{p:75,t:"20min-1h"},camera_av:{p:49,t:"20min-1h"},vitre_cam:{p:29,t:"30min"},micro:{p:35,t:"1h"},haut_parleur:{p:29,t:"1h"},dos:{p:79,t:"1h-3h"},bouton:{p:35,t:"1h-2h"}},
+    "iPhone 12 Pro Max":{ecran:{p:149,t:"20min-1h"},batterie:{p:59,t:"20min-1h"},connecteur:{p:59,t:"1h30-2h"},camera_ar:{p:79,t:"20min-1h"},camera_av:{p:49,t:"20min-1h"},vitre_cam:{p:29,t:"30min"},micro:{p:35,t:"1h"},haut_parleur:{p:29,t:"1h"},dos:{p:89,t:"1h-3h"},bouton:{p:35,t:"1h-2h"}},
+    "iPhone 13":{ecran:{p:149,t:"20min-1h"},batterie:{p:59,t:"20min-1h"},connecteur:{p:59,t:"1h30-2h"},camera_ar:{p:69,t:"20min-1h"},camera_av:{p:49,t:"20min-1h"},vitre_cam:{p:29,t:"30min"},micro:{p:35,t:"1h"},haut_parleur:{p:29,t:"1h"},dos:{p:79,t:"1h-3h"},bouton:{p:35,t:"1h-2h"}},
+    "iPhone 13 Mini":{ecran:{p:139,t:"20min-1h"},batterie:{p:59,t:"20min-1h"},connecteur:{p:59,t:"1h30-2h"},camera_ar:{p:65,t:"20min-1h"},camera_av:{p:49,t:"20min-1h"},vitre_cam:{p:25,t:"30min"},micro:{p:35,t:"1h"},haut_parleur:{p:29,t:"1h"},dos:{p:75,t:"1h-3h"},bouton:{p:35,t:"1h-2h"}},
+    "iPhone 13 Pro":{ecran:{p:169,t:"20min-1h"},batterie:{p:69,t:"20min-1h"},connecteur:{p:65,t:"1h30-2h"},camera_ar:{p:79,t:"20min-1h"},camera_av:{p:55,t:"20min-1h"},vitre_cam:{p:29,t:"30min"},micro:{p:39,t:"1h"},haut_parleur:{p:35,t:"1h"},dos:{p:89,t:"1h-3h"},bouton:{p:39,t:"1h-2h"}},
+    "iPhone 13 Pro Max":{ecran:{p:179,t:"20min-1h"},batterie:{p:69,t:"20min-1h"},connecteur:{p:65,t:"1h30-2h"},camera_ar:{p:85,t:"20min-1h"},camera_av:{p:55,t:"20min-1h"},vitre_cam:{p:29,t:"30min"},micro:{p:39,t:"1h"},haut_parleur:{p:35,t:"1h"},dos:{p:95,t:"1h-3h"},bouton:{p:39,t:"1h-2h"}},
+    "iPhone 14":{ecran:{p:169,t:"20min-1h"},batterie:{p:69,t:"20min-1h"},connecteur:{p:65,t:"1h30-2h"},camera_ar:{p:79,t:"20min-1h"},camera_av:{p:55,t:"20min-1h"},vitre_cam:{p:29,t:"30min"},micro:{p:39,t:"1h"},haut_parleur:{p:35,t:"1h"},dos:{p:89,t:"1h-3h"},bouton:{p:39,t:"1h-2h"}},
+    "iPhone 14 Plus":{ecran:{p:179,t:"20min-1h"},batterie:{p:79,t:"20min-1h"},connecteur:{p:65,t:"1h30-2h"},camera_ar:{p:79,t:"20min-1h"},camera_av:{p:55,t:"20min-1h"},vitre_cam:{p:29,t:"30min"},micro:{p:39,t:"1h"},haut_parleur:{p:35,t:"1h"},dos:{p:95,t:"1h-3h"},bouton:{p:39,t:"1h-2h"}},
+    "iPhone 14 Pro":{ecran:{p:189,t:"20min-1h"},batterie:{p:79,t:"20min-1h"},connecteur:{p:65,t:"1h30-2h"},camera_ar:{p:89,t:"20min-1h"},camera_av:{p:59,t:"20min-1h"},vitre_cam:{p:29,t:"30min"},micro:{p:39,t:"1h"},haut_parleur:{p:35,t:"1h"},dos:{p:99,t:"1h-3h"},bouton:{p:39,t:"1h-2h"}},
+    "iPhone 14 Pro Max":{ecran:{p:199,t:"20min-1h"},batterie:{p:79,t:"20min-1h"},connecteur:{p:65,t:"1h30-2h"},camera_ar:{p:99,t:"20min-1h"},camera_av:{p:59,t:"20min-1h"},vitre_cam:{p:29,t:"30min"},micro:{p:39,t:"1h"},haut_parleur:{p:35,t:"1h"},dos:{p:109,t:"1h-3h"},bouton:{p:39,t:"1h-2h"}},
+    "iPhone 15":{ecran:{p:179,t:"20min-1h"},batterie:{p:79,t:"20min-1h"},connecteur:{p:69,t:"1h30-2h"},camera_ar:{p:89,t:"20min-1h"},camera_av:{p:59,t:"20min-1h"},vitre_cam:{p:29,t:"30min"},micro:{p:39,t:"1h"},haut_parleur:{p:35,t:"1h"},dos:{p:99,t:"1h-3h"},bouton:{p:39,t:"1h-2h"}},
+    "iPhone 15 Plus":{ecran:{p:189,t:"20min-1h"},batterie:{p:79,t:"20min-1h"},connecteur:{p:69,t:"1h30-2h"},camera_ar:{p:89,t:"20min-1h"},camera_av:{p:59,t:"20min-1h"},vitre_cam:{p:29,t:"30min"},micro:{p:39,t:"1h"},haut_parleur:{p:35,t:"1h"},dos:{p:109,t:"1h-3h"},bouton:{p:39,t:"1h-2h"}},
+    "iPhone 15 Pro":{ecran:{p:199,t:"20min-1h"},batterie:{p:89,t:"20min-1h"},connecteur:{p:69,t:"1h30-2h"},camera_ar:{p:99,t:"20min-1h"},camera_av:{p:65,t:"20min-1h"},vitre_cam:{p:29,t:"30min"},micro:{p:39,t:"1h"},haut_parleur:{p:35,t:"1h"},dos:{p:119,t:"1h-3h"},bouton:{p:39,t:"1h-2h"}},
+    "iPhone 15 Pro Max":{ecran:{p:219,t:"20min-1h"},batterie:{p:89,t:"20min-1h"},connecteur:{p:69,t:"1h30-2h"},camera_ar:{p:109,t:"20min-1h"},camera_av:{p:65,t:"20min-1h"},vitre_cam:{p:29,t:"30min"},micro:{p:39,t:"1h"},haut_parleur:{p:35,t:"1h"},dos:{p:129,t:"1h-3h"},bouton:{p:39,t:"1h-2h"}},
+    "iPhone 16":{ecran:{p:199,t:"20min-1h"},batterie:{p:89,t:"20min-1h"},connecteur:{p:69,t:"1h30-2h"},camera_ar:{p:99,t:"20min-1h"},camera_av:{p:69,t:"20min-1h"},vitre_cam:{p:29,t:"30min"},micro:{p:39,t:"1h"},haut_parleur:{p:35,t:"1h"},dos:{p:109,t:"1h-3h"},bouton:{p:39,t:"1h-2h"}},
+    "iPhone 16 Plus":{ecran:{p:209,t:"20min-1h"},batterie:{p:89,t:"20min-1h"},connecteur:{p:69,t:"1h30-2h"},camera_ar:{p:99,t:"20min-1h"},camera_av:{p:69,t:"20min-1h"},vitre_cam:{p:29,t:"30min"},micro:{p:39,t:"1h"},haut_parleur:{p:35,t:"1h"},dos:{p:119,t:"1h-3h"},bouton:{p:39,t:"1h-2h"}},
+    "iPhone 16 Pro":{ecran:{p:229,t:"20min-1h"},batterie:{p:99,t:"20min-1h"},connecteur:{p:69,t:"1h30-2h"},camera_ar:{p:119,t:"20min-1h"},camera_av:{p:75,t:"20min-1h"},vitre_cam:{p:35,t:"30min"},micro:{p:45,t:"1h"},haut_parleur:{p:39,t:"1h"},dos:{p:129,t:"1h-3h"},bouton:{p:45,t:"1h-2h"}},
+    "iPhone 16 Pro Max":{ecran:{p:249,t:"20min-1h"},batterie:{p:99,t:"20min-1h"},connecteur:{p:69,t:"1h30-2h"},camera_ar:{p:129,t:"20min-1h"},camera_av:{p:75,t:"20min-1h"},vitre_cam:{p:35,t:"30min"},micro:{p:45,t:"1h"},haut_parleur:{p:39,t:"1h"},dos:{p:139,t:"1h-3h"},bouton:{p:45,t:"1h-2h"}},
+  }},
+  samsung:{label:"Samsung",emoji:"📱",models:{
+    "Galaxy A15":{ecran:{p:59,t:"30min-1h"},batterie:{p:35,t:"30min"},connecteur:{p:29,t:"1h"},camera_ar:{p:39,t:"30min"},camera_av:{p:29,t:"30min"},vitre_cam:{p:19,t:"20min"},micro:{p:25,t:"1h"},haut_parleur:{p:25,t:"1h"},dos:{p:35,t:"1h"}},
+    "Galaxy A25":{ecran:{p:69,t:"30min-1h"},batterie:{p:35,t:"30min"},connecteur:{p:29,t:"1h"},camera_ar:{p:45,t:"30min"},camera_av:{p:29,t:"30min"},vitre_cam:{p:19,t:"20min"},micro:{p:25,t:"1h"},haut_parleur:{p:25,t:"1h"},dos:{p:39,t:"1h"}},
+    "Galaxy A35":{ecran:{p:79,t:"30min-1h"},batterie:{p:35,t:"30min"},connecteur:{p:35,t:"1h"},camera_ar:{p:49,t:"30min"},camera_av:{p:29,t:"30min"},vitre_cam:{p:19,t:"20min"},micro:{p:25,t:"1h"},haut_parleur:{p:25,t:"1h"},dos:{p:45,t:"1h"}},
+    "Galaxy A54":{ecran:{p:89,t:"30min-1h"},batterie:{p:39,t:"30min"},connecteur:{p:35,t:"1h"},camera_ar:{p:55,t:"30min"},camera_av:{p:35,t:"30min"},vitre_cam:{p:25,t:"20min"},micro:{p:29,t:"1h"},haut_parleur:{p:29,t:"1h"},dos:{p:49,t:"1h"}},
+    "Galaxy A55":{ecran:{p:99,t:"30min-1h"},batterie:{p:39,t:"30min"},connecteur:{p:35,t:"1h"},camera_ar:{p:59,t:"30min"},camera_av:{p:35,t:"30min"},vitre_cam:{p:25,t:"20min"},micro:{p:29,t:"1h"},haut_parleur:{p:29,t:"1h"},dos:{p:55,t:"1h"}},
+    "Galaxy S22":{ecran:{p:129,t:"30min-1h"},batterie:{p:55,t:"30min"},connecteur:{p:39,t:"1h"},camera_ar:{p:65,t:"30min"},camera_av:{p:39,t:"30min"},vitre_cam:{p:25,t:"20min"},micro:{p:29,t:"1h"},haut_parleur:{p:29,t:"1h"},dos:{p:65,t:"1h-2h"}},
+    "Galaxy S22+":{ecran:{p:139,t:"30min-1h"},batterie:{p:59,t:"30min"},connecteur:{p:39,t:"1h"},camera_ar:{p:69,t:"30min"},camera_av:{p:39,t:"30min"},vitre_cam:{p:25,t:"20min"},micro:{p:29,t:"1h"},haut_parleur:{p:29,t:"1h"},dos:{p:69,t:"1h-2h"}},
+    "Galaxy S22 Ultra":{ecran:{p:159,t:"30min-1h"},batterie:{p:59,t:"30min"},connecteur:{p:45,t:"1h"},camera_ar:{p:79,t:"30min"},camera_av:{p:45,t:"30min"},vitre_cam:{p:29,t:"20min"},micro:{p:35,t:"1h"},haut_parleur:{p:35,t:"1h"},dos:{p:79,t:"1h-2h"}},
+    "Galaxy S23":{ecran:{p:149,t:"30min-1h"},batterie:{p:59,t:"30min"},connecteur:{p:39,t:"1h"},camera_ar:{p:69,t:"30min"},camera_av:{p:39,t:"30min"},vitre_cam:{p:25,t:"20min"},micro:{p:29,t:"1h"},haut_parleur:{p:29,t:"1h"},dos:{p:69,t:"1h-2h"}},
+    "Galaxy S23+":{ecran:{p:159,t:"30min-1h"},batterie:{p:59,t:"30min"},connecteur:{p:39,t:"1h"},camera_ar:{p:75,t:"30min"},camera_av:{p:45,t:"30min"},vitre_cam:{p:25,t:"20min"},micro:{p:35,t:"1h"},haut_parleur:{p:35,t:"1h"},dos:{p:75,t:"1h-2h"}},
+    "Galaxy S23 Ultra":{ecran:{p:179,t:"30min-1h"},batterie:{p:69,t:"30min"},connecteur:{p:45,t:"1h"},camera_ar:{p:89,t:"30min"},camera_av:{p:49,t:"30min"},vitre_cam:{p:29,t:"20min"},micro:{p:35,t:"1h"},haut_parleur:{p:35,t:"1h"},dos:{p:89,t:"1h-2h"}},
+    "Galaxy S24":{ecran:{p:169,t:"30min-1h"},batterie:{p:69,t:"30min"},connecteur:{p:45,t:"1h"},camera_ar:{p:79,t:"30min"},camera_av:{p:45,t:"30min"},vitre_cam:{p:29,t:"20min"},micro:{p:35,t:"1h"},haut_parleur:{p:35,t:"1h"},dos:{p:79,t:"1h-2h"}},
+    "Galaxy S24+":{ecran:{p:179,t:"30min-1h"},batterie:{p:69,t:"30min"},connecteur:{p:45,t:"1h"},camera_ar:{p:89,t:"30min"},camera_av:{p:49,t:"30min"},vitre_cam:{p:29,t:"20min"},micro:{p:35,t:"1h"},haut_parleur:{p:35,t:"1h"},dos:{p:89,t:"1h-2h"}},
+    "Galaxy S24 Ultra":{ecran:{p:199,t:"30min-1h"},batterie:{p:79,t:"30min"},connecteur:{p:49,t:"1h"},camera_ar:{p:99,t:"30min"},camera_av:{p:55,t:"30min"},vitre_cam:{p:35,t:"20min"},micro:{p:39,t:"1h"},haut_parleur:{p:39,t:"1h"},dos:{p:99,t:"1h-2h"}},
+    "Galaxy S25":{ecran:{p:179,t:"30min-1h"},batterie:{p:79,t:"30min"},connecteur:{p:45,t:"1h"},camera_ar:{p:89,t:"30min"},camera_av:{p:49,t:"30min"},vitre_cam:{p:29,t:"20min"},micro:{p:35,t:"1h"},haut_parleur:{p:35,t:"1h"},dos:{p:89,t:"1h-2h"}},
+    "Galaxy S25 Ultra":{ecran:{p:219,t:"30min-1h"},batterie:{p:89,t:"30min"},connecteur:{p:49,t:"1h"},camera_ar:{p:109,t:"30min"},camera_av:{p:59,t:"30min"},vitre_cam:{p:35,t:"20min"},micro:{p:39,t:"1h"},haut_parleur:{p:39,t:"1h"},dos:{p:109,t:"1h-2h"}},
+    "Galaxy Z Flip 6":{ecran:{p:199,t:"1h-2h"},batterie:{p:89,t:"1h"},connecteur:{p:55,t:"1h30"},camera_ar:{p:79,t:"1h"},camera_av:{p:59,t:"1h"},vitre_cam:{p:45,t:"30min"},micro:{p:39,t:"1h"},haut_parleur:{p:39,t:"1h"},dos:{p:119,t:"2h-3h"}},
+  }},
+  xiaomi:{label:"Xiaomi",emoji:"📲",models:{
+    "Redmi 12C":{ecran:{p:49,t:"30min"},batterie:{p:29,t:"20min"},connecteur:{p:25,t:"45min"},camera_ar:{p:35,t:"30min"},camera_av:{p:25,t:"30min"},vitre_cam:{p:15,t:"20min"},micro:{p:25,t:"45min"},haut_parleur:{p:25,t:"45min"},dos:{p:29,t:"1h"}},
+    "Redmi Note 12":{ecran:{p:69,t:"30min"},batterie:{p:35,t:"20min"},connecteur:{p:29,t:"45min"},camera_ar:{p:45,t:"30min"},camera_av:{p:29,t:"30min"},vitre_cam:{p:19,t:"20min"},micro:{p:25,t:"45min"},haut_parleur:{p:25,t:"45min"},dos:{p:39,t:"1h"}},
+    "Redmi Note 13":{ecran:{p:79,t:"30min"},batterie:{p:39,t:"20min"},connecteur:{p:35,t:"45min"},camera_ar:{p:55,t:"30min"},camera_av:{p:35,t:"30min"},vitre_cam:{p:19,t:"20min"},micro:{p:29,t:"45min"},haut_parleur:{p:29,t:"45min"},dos:{p:45,t:"1h"}},
+    "Redmi Note 13 Pro":{ecran:{p:89,t:"30min"},batterie:{p:39,t:"20min"},connecteur:{p:35,t:"45min"},camera_ar:{p:59,t:"30min"},camera_av:{p:35,t:"30min"},vitre_cam:{p:25,t:"20min"},micro:{p:29,t:"45min"},haut_parleur:{p:29,t:"45min"},dos:{p:49,t:"1h"}},
+    "POCO X6 Pro":{ecran:{p:99,t:"30min"},batterie:{p:39,t:"20min"},connecteur:{p:35,t:"45min"},camera_ar:{p:59,t:"30min"},camera_av:{p:39,t:"30min"},vitre_cam:{p:25,t:"20min"},micro:{p:29,t:"45min"},haut_parleur:{p:29,t:"45min"},dos:{p:55,t:"1h"}},
+    "Xiaomi 12":{ecran:{p:109,t:"30min-1h"},batterie:{p:49,t:"20min"},connecteur:{p:39,t:"45min"},camera_ar:{p:65,t:"30min"},camera_av:{p:39,t:"30min"},vitre_cam:{p:25,t:"20min"},micro:{p:29,t:"45min"},haut_parleur:{p:29,t:"45min"},dos:{p:59,t:"1h"}},
+    "Xiaomi 13":{ecran:{p:129,t:"30min-1h"},batterie:{p:55,t:"20min"},connecteur:{p:39,t:"45min"},camera_ar:{p:69,t:"30min"},camera_av:{p:45,t:"30min"},vitre_cam:{p:29,t:"20min"},micro:{p:35,t:"45min"},haut_parleur:{p:29,t:"45min"},dos:{p:65,t:"1h"}},
+    "Xiaomi 14":{ecran:{p:149,t:"30min-1h"},batterie:{p:59,t:"20min"},connecteur:{p:45,t:"45min"},camera_ar:{p:79,t:"30min"},camera_av:{p:49,t:"30min"},vitre_cam:{p:29,t:"20min"},micro:{p:35,t:"45min"},haut_parleur:{p:35,t:"45min"},dos:{p:75,t:"1h"}},
+    "Xiaomi 14 Ultra":{ecran:{p:179,t:"30min-1h"},batterie:{p:69,t:"20min"},connecteur:{p:49,t:"45min"},camera_ar:{p:99,t:"30min"},camera_av:{p:55,t:"30min"},vitre_cam:{p:35,t:"20min"},micro:{p:39,t:"45min"},haut_parleur:{p:35,t:"45min"},dos:{p:89,t:"1h"}},
+  }},
+  samsung_autre:{label:"Huawei / Oppo",emoji:"🔷",models:{
+    "Huawei P50 Pro":{ecran:{p:129,t:"1h"},batterie:{p:55,t:"30min"},connecteur:{p:39,t:"1h"},camera_ar:{p:75,t:"30min"},camera_av:{p:45,t:"30min"},vitre_cam:{p:29,t:"20min"},micro:{p:35,t:"1h"},haut_parleur:{p:29,t:"1h"},dos:{p:65,t:"1h-2h"}},
+    "Huawei P60 Pro":{ecran:{p:149,t:"1h"},batterie:{p:59,t:"30min"},connecteur:{p:45,t:"1h"},camera_ar:{p:89,t:"30min"},camera_av:{p:49,t:"30min"},vitre_cam:{p:29,t:"20min"},micro:{p:35,t:"1h"},haut_parleur:{p:29,t:"1h"},dos:{p:75,t:"1h-2h"}},
+    "Oppo Reno 10":{ecran:{p:79,t:"30min-1h"},batterie:{p:35,t:"20min"},connecteur:{p:35,t:"45min"},camera_ar:{p:55,t:"30min"},camera_av:{p:35,t:"30min"},vitre_cam:{p:25,t:"20min"},micro:{p:29,t:"45min"},haut_parleur:{p:29,t:"45min"},dos:{p:45,t:"1h"}},
+    "Oppo Reno 11 Pro":{ecran:{p:99,t:"30min-1h"},batterie:{p:39,t:"20min"},connecteur:{p:39,t:"45min"},camera_ar:{p:65,t:"30min"},camera_av:{p:39,t:"30min"},vitre_cam:{p:25,t:"20min"},micro:{p:29,t:"45min"},haut_parleur:{p:29,t:"45min"},dos:{p:55,t:"1h"}},
+    "OnePlus Nord 4":{ecran:{p:89,t:"30min-1h"},batterie:{p:39,t:"20min"},connecteur:{p:35,t:"45min"},camera_ar:{p:59,t:"30min"},camera_av:{p:35,t:"30min"},vitre_cam:{p:25,t:"20min"},micro:{p:29,t:"45min"},haut_parleur:{p:29,t:"45min"},dos:{p:49,t:"1h"}},
+    "OnePlus 12":{ecran:{p:149,t:"30min-1h"},batterie:{p:59,t:"20min"},connecteur:{p:45,t:"45min"},camera_ar:{p:79,t:"30min"},camera_av:{p:49,t:"30min"},vitre_cam:{p:29,t:"20min"},micro:{p:35,t:"45min"},haut_parleur:{p:35,t:"45min"},dos:{p:69,t:"1h"}},
+    "Google Pixel 7a":{ecran:{p:99,t:"30min-1h"},batterie:{p:49,t:"20min"},connecteur:{p:45,t:"45min"},camera_ar:{p:65,t:"30min"},camera_av:{p:39,t:"30min"},vitre_cam:{p:25,t:"20min"},micro:{p:35,t:"45min"},haut_parleur:{p:29,t:"45min"},dos:{p:55,t:"1h"}},
+    "Google Pixel 8":{ecran:{p:129,t:"30min-1h"},batterie:{p:59,t:"20min"},connecteur:{p:49,t:"45min"},camera_ar:{p:75,t:"30min"},camera_av:{p:45,t:"30min"},vitre_cam:{p:29,t:"20min"},micro:{p:35,t:"45min"},haut_parleur:{p:29,t:"45min"},dos:{p:69,t:"1h"}},
+    "Google Pixel 9 Pro":{ecran:{p:179,t:"30min-1h"},batterie:{p:79,t:"20min"},connecteur:{p:55,t:"45min"},camera_ar:{p:99,t:"30min"},camera_av:{p:55,t:"30min"},vitre_cam:{p:35,t:"20min"},micro:{p:39,t:"45min"},haut_parleur:{p:35,t:"45min"},dos:{p:89,t:"1h"}},
+  }}
+};
+
+const REPAIR_META = {
+  ecran:{label:"Écran",icon:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"/></svg>'},
+  batterie:{label:"Batterie",icon:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="7" width="12" height="10" rx="2"/><path d="M18 10h1a2 2 0 1 1 0 4h-1"/></svg>'},
+  connecteur:{label:"Connecteur de charge",icon:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M17 8l4 4-4 4"/></svg>'},
+  camera_ar:{label:"Caméra arrière",icon:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>'},
+  camera_av:{label:"Caméra frontale",icon:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>'},
+  vitre_cam:{label:"Lentille caméra",icon:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="2"/></svg>'},
+  micro:{label:"Micro",icon:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3M8 22h8"/></svg>'},
+  haut_parleur:{label:"Haut-parleur",icon:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>'},
+  dos:{label:"Vitre arrière",icon:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 7h6M9 12h6"/></svg>'},
+  bouton:{label:"Bouton power / volume",icon:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'},
+};
+
+let sel = {brand:null, model:null};
+let cart = {};
+
+function goStep(n){
+  document.querySelectorAll('.wiz-panel').forEach((p,i)=>p.classList.toggle('active',i===n-1));
+  document.querySelectorAll('.wiz-step-item').forEach((s,i)=>{
+    s.classList.toggle('active',i===n-1);
+    s.classList.toggle('done',i<n-1);
+  });
+  const fills = ['0%','33%','66%','100%'];
+  document.getElementById('wizProgress').style.width = fills[n-1];
+}
+
+// Build brand list
+const brandListWiz = document.getElementById('brandListWiz');
+Object.entries(DB).forEach(([key,brand])=>{
+  const el = document.createElement('button');
+  el.className='brand-item';
+  el.innerHTML=`<div class="brand-item-icon">${brand.emoji}</div><span class="brand-item-name">${brand.label}</span><span class="brand-item-arrow">›</span>`;
+  el.addEventListener('click',()=>{
+    sel.brand=key; sel.model=null; cart={};
+    document.getElementById('step2Title').textContent='Modèle '+brand.label;
+    buildModels(key);
+    goStep(2);
+  });
+  brandListWiz.appendChild(el);
+});
+
+function buildModels(brandKey){
+  const grid = document.getElementById('modelGridWiz');
+  const search = document.getElementById('modelSearch');
+  search.value='';
+  const models = Object.keys(DB[brandKey].models);
+  function render(filter){
+    grid.innerHTML='';
+    models.filter(m=>m.toLowerCase().includes(filter.toLowerCase())).forEach(m=>{
+      const btn = document.createElement('button');
+      btn.className='model-item';
+      btn.innerHTML=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"/></svg>${m}<span class="model-item-arrow">›</span>`;
+      btn.addEventListener('click',()=>{
+        sel.model=m; cart={};
+        document.getElementById('step3Title').textContent='Pannes '+m;
+        buildRepairs(brandKey,m);
+        goStep(3);
+      });
+      grid.appendChild(btn);
+    });
+  }
+  render('');
+  search.oninput = ()=>render(search.value);
+}
+
+function buildRepairs(brandKey,model){
+  const grid = document.getElementById('repairGridWiz');
+  grid.innerHTML='';
+  const repairs = DB[brandKey].models[model];
+  Object.entries(repairs).forEach(([key,val])=>{
+    if(!(key in REPAIR_META)) return;
+    const meta = REPAIR_META[key];
+    const el = document.createElement('div');
+    el.className='repair-item';
+    el.dataset.key=key;
+    el.dataset.price=val.p;
+    el.innerHTML=`
+      <div class="repair-item-icon">${meta.icon}</div>
+      <div class="repair-item-info">
+        <div class="repair-item-name">${meta.label}</div>
+        <div class="repair-item-time">${val.t}</div>
+      </div>
+      <div class="repair-item-price">${val.p}€</div>
+      <div class="repair-item-btn">+</div>`;
+    el.addEventListener('click',()=>{
+      if(cart[key]){delete cart[key];el.classList.remove('selected');}
+      else{cart[key]={label:meta.label,price:val.p};el.classList.add('selected');}
+      updateTotal();
+    });
+    grid.appendChild(el);
+  });
+}
+
+function updateTotal(){
+  const total = Object.values(cart).reduce((s,v)=>s+v.price,0);
+  document.getElementById('wizTotalPrice').textContent = total+'€';
+  document.getElementById('goToContact').disabled = total===0;
+}
+
+document.getElementById('goToContact').addEventListener('click',()=>{
+  buildRecap();
+  goStep(4);
+});
+
+function buildRecap(){
+  const r = document.getElementById('wizRecap');
+  r.innerHTML='';
+  const brand = DB[sel.brand].label;
+  const header = document.createElement('div');
+  header.className='recap-row';
+  header.innerHTML=`<span>Appareil</span><span>${brand} — ${sel.model}</span>`;
+  r.appendChild(header);
+  let total=0;
+  Object.values(cart).forEach(v=>{
+    const row=document.createElement('div');row.className='recap-row';
+    row.innerHTML=`<span>${v.label}</span><span>${v.price}€</span>`;
+    r.appendChild(row);total+=v.price;
+  });
+  const tot=document.createElement('div');tot.className='recap-row';
+  tot.innerHTML=`<span>Total estimé</span><span>${total}€</span>`;
+  r.appendChild(tot);
+}
+
+document.getElementById('backToStep1').addEventListener('click',()=>goStep(1));
+document.getElementById('backToStep2').addEventListener('click',()=>goStep(2));
+document.getElementById('backToStep3').addEventListener('click',()=>goStep(3));
+
+document.getElementById('wizForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('wizSuccess').classList.remove('hidden');
+  this.querySelectorAll('input').forEach(i=>i.value='');
+});
+
+goStep(1);
+})();
+</script>
+
+</body>
+</html>
