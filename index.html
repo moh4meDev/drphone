@@ -44,11 +44,83 @@
       }
     };
   </script>
+  <style>
+    @keyframes shimmerMove {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(260%); }
+    }
+    .maintenance-shimmer {
+      animation: shimmerMove 2.6s ease-in-out infinite;
+    }
+  </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 antialiased selection:bg-rose-500/30 selection:text-rose-200">
 
+  <!-- ==================== PAGE EN COURS DE DÉVELOPPEMENT ==================== -->
+  <div id="maintenance-screen" class="relative hidden min-h-screen overflow-hidden bg-zinc-950 px-4 py-12 flex items-center justify-center">
+    <div class="pointer-events-none absolute -top-28 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-rose-600/20 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 right-1/4 h-72 w-72 rounded-full bg-red-600/15 blur-3xl"></div>
+
+    <div class="relative w-full max-w-2xl rounded-3xl border border-zinc-800/90 bg-zinc-900/85 p-7 text-center shadow-2xl shadow-black/60 backdrop-blur-xl sm:p-10">
+      <div class="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-1.5 text-xs font-medium text-rose-300">
+        <span class="h-2 w-2 animate-pulse rounded-full bg-rose-500"></span>
+        Nice et alentours • Mise à jour en cours
+      </div>
+
+      <div class="mx-auto mb-4 flex items-center justify-center gap-3">
+        <img src="./logo.jpg" alt="Logo DrPhone" class="h-14 w-14 rounded-full object-cover ring-2 ring-rose-500/70 shadow-lg shadow-rose-500/25" />
+        <span class="text-3xl font-extrabold tracking-tight text-white">Dr<span class="text-rose-500">Phone</span></span>
+      </div>
+
+      <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+        Site en cours de
+        <span class="bg-gradient-to-r from-rose-400 via-rose-500 to-red-500 bg-clip-text text-transparent">développement</span>
+      </h1>
+
+      <p id="maintenance-message" class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+        Nous améliorons nos tarifs et nos services pour vous offrir une expérience encore plus rapide. Les réparations restent assurées sur rendez-vous.
+      </p>
+
+      <div class="mx-auto mt-7 max-w-md text-left">
+        <div class="mb-2 flex items-center justify-between text-xs font-medium text-zinc-400">
+          <span>Avancement de la mise à jour</span>
+          <span id="maintenance-progress-label" class="font-semibold text-rose-400">75%</span>
+        </div>
+        <div class="relative h-3 w-full overflow-hidden rounded-full border border-zinc-800 bg-zinc-950">
+          <div id="maintenance-progress-bar" class="h-full rounded-full bg-gradient-to-r from-rose-600 to-red-500 transition-all duration-700" style="width: 75%;"></div>
+          <div class="maintenance-shimmer pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent"></div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a id="maintenance-whatsapp"
+           href="https://wa.me/33767912601?text=Bonjour%20DrPhone%2C%20je%20vois%20que%20le%20site%20est%20en%20maintenance%2C%20je%20souhaite%20un%20devis%20ou%20un%20RDV."
+           target="_blank" rel="noopener"
+           class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-rose-900/40 transition hover:opacity-95 sm:w-auto">
+          Contacter sur WhatsApp
+        </a>
+        <a href="tel:+33767912601"
+           class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-950/90 px-6 py-3 text-sm font-semibold text-zinc-200 transition hover:border-rose-500/50 hover:text-white sm:w-auto">
+          Appeler le 07 67 91 26 01
+        </a>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4 border-t border-zinc-800/80 pt-5 text-xs text-zinc-500">
+        <span>drphone.nice@gmail.com</span>
+        <a href="#administrateur" class="text-zinc-400 transition hover:text-rose-400">Accès admin</a>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== SITE PUBLIC ==================== -->
   <div id="public-site">
+    <div id="preview-ribbon" class="hidden border-b border-amber-500/30 bg-amber-500/15 px-4 py-2 text-center text-xs font-medium text-amber-200">
+      <span>Mode aperçu actif (le site est masqué aux visiteurs).</span>
+      <button id="preview-exit-btn" type="button" class="ml-3 rounded-md border border-amber-400/40 bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-white transition hover:bg-amber-500/30">
+        Retour admin
+      </button>
+    </div>
+
     <div id="promo-banner" class="hidden relative border-b px-4 py-2.5 text-center text-xs font-medium text-white sm:text-sm"></div>
 
     <header class="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur">
@@ -347,6 +419,7 @@
           <p class="mt-1 text-sm text-zinc-400">Modifiez vos prix par modèle puis cliquez sur <strong class="text-emerald-400">Enregistrer (Firebase)</strong>.</p>
         </div>
         <div class="flex flex-wrap gap-2">
+          <button id="admin-preview-site" type="button" class="rounded-xl border border-rose-500/40 bg-rose-500/15 px-4 py-2 text-sm font-semibold text-rose-200 transition hover:bg-rose-500/25">Aperçu site public</button>
           <button id="admin-save-firebase" type="button" class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500">Enregistrer (Firebase)</button>
           <button id="admin-download-json" type="button" class="rounded-xl border border-zinc-700 bg-zinc-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-zinc-700">Sauvegarde JSON</button>
           <button id="admin-logout" type="button" class="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-sm font-semibold text-amber-300 transition hover:bg-amber-500/20">Déconnexion</button>
@@ -355,6 +428,35 @@
       </div>
 
       <div id="admin-status" class="mt-4 hidden rounded-xl border px-4 py-3 text-sm"></div>
+
+      <!-- Mode maintenance -->
+      <div class="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-white">Mode maintenance / En développement</h2>
+            <p class="text-xs text-zinc-400">Masque le site pour tous les visiteurs. Vous restez prioritaire si vous êtes connecté en admin.</p>
+          </div>
+          <label class="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-zinc-200">
+            <input id="maint-active" type="checkbox" class="h-4 w-4 rounded border-zinc-600 bg-zinc-950 text-rose-500 focus:ring-rose-500" />
+            <span>Activer la page en développement</span>
+          </label>
+        </div>
+
+        <div class="mt-4 grid gap-4 sm:grid-cols-3">
+          <div class="sm:col-span-2">
+            <label for="maint-message" class="mb-1 block text-xs font-medium text-zinc-400">Message affiché aux visiteurs</label>
+            <input id="maint-message" type="text" maxlength="200" placeholder="Mise à jour en cours..." class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white outline-none focus:border-rose-500" />
+          </div>
+          <div>
+            <label for="maint-progress" class="mb-1 block text-xs font-medium text-zinc-400">Progression (%)</label>
+            <input id="maint-progress" type="number" min="0" max="100" step="1" placeholder="75" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white outline-none focus:border-rose-500" />
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <button id="admin-save-maint" type="button" class="rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-rose-500">Enregistrer le mode maintenance (Firebase)</button>
+        </div>
+      </div>
 
       <div class="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -458,6 +560,7 @@
     const WEB3FORMS_KEY = '6880248f-8399-4bd5-aa7e-27cfd677fde2';
 
     let currentUser = null;
+    let previewMode = false;
 
     const PROMO_THEMES = {
       rose: 'border-rose-500/30 bg-gradient-to-r from-rose-600/95 via-red-600/95 to-rose-600/95',
@@ -467,6 +570,11 @@
     };
 
     let promoData = { active: false, percent: 10, code: 'NOEL27', color: 'rose', label: '🎄 Offre de Noël' };
+    let maintenanceData = {
+      active: false,
+      message: 'Nous améliorons nos tarifs et nos services pour vous offrir une expérience encore plus rapide. Les réparations restent assurées sur rendez-vous.',
+      progress: 75
+    };
 
     let tarifsData = {
       'iPhone 18 Pro Max': { ecranStandard: '290 €', ecranPremium: '420 €', batterie: '120 €', vitreArriere: '210 €', petitePiece: '140 €' },
@@ -526,6 +634,63 @@
       { q: 'Quels moyens de paiement acceptez-vous ?', a: 'Le règlement de l’acompte et du solde peut se faire en espèces ou par virement instantané / solution de paiement convenu ensemble lors de la prise de rendez-vous.' }
     ];
 
+    function sanitizeMaintenance(raw = {}) {
+      const progress = Math.min(100, Math.max(0, Number(raw.progress) || 75));
+      const message = String(raw.message || maintenanceData.message).trim() || maintenanceData.message;
+      return { active: Boolean(raw.active), message, progress };
+    }
+
+    function syncMaintenanceAdminInputs() {
+      const activeEl = document.getElementById('maint-active');
+      if (!activeEl) return;
+      activeEl.checked = maintenanceData.active;
+      document.getElementById('maint-message').value = maintenanceData.message;
+      document.getElementById('maint-progress').value = maintenanceData.progress;
+    }
+
+    function applyMaintenanceUI() {
+      const maintScreen = document.getElementById('maintenance-screen');
+      const publicSite = document.getElementById('public-site');
+      const ribbon = document.getElementById('preview-ribbon');
+      const isAdminRoute = window.location.hash === '#administrateur';
+
+      if (isAdminRoute) {
+        maintScreen.classList.add('hidden');
+        ribbon.classList.add('hidden');
+        return;
+      }
+
+      const canBypass = Boolean(currentUser) && previewMode;
+      if (maintenanceData.active && !canBypass) {
+        document.getElementById('maintenance-message').textContent = maintenanceData.message;
+        document.getElementById('maintenance-progress-label').textContent = `${maintenanceData.progress}%`;
+        document.getElementById('maintenance-progress-bar').style.width = `${maintenanceData.progress}%`;
+        publicSite.classList.add('hidden');
+        maintScreen.classList.remove('hidden');
+        ribbon.classList.add('hidden');
+      } else {
+        maintScreen.classList.add('hidden');
+        publicSite.classList.remove('hidden');
+        ribbon.classList.toggle('hidden', !(maintenanceData.active && Boolean(currentUser) && previewMode));
+      }
+    }
+
+    function watchMaintenanceRealtime() {
+      onValue(
+        ref(db, 'maintenance'),
+        (snapshot) => {
+          maintenanceData = snapshot.exists() ? sanitizeMaintenance(snapshot.val()) : { ...maintenanceData, active: false };
+          syncMaintenanceAdminInputs();
+          applyMaintenanceUI();
+        },
+        () => {
+          maintenanceData.active = false;
+          syncMaintenanceAdminInputs();
+          applyMaintenanceUI();
+        }
+      );
+    }
+
     function getModelGroup(name) {
       const n = name.trim();
       const iphoneMatch = n.match(/^iPhone\s+(\d+|X)/i);
@@ -543,13 +708,13 @@
 
     function getGroupOrder(label) {
       const m = label.match(/^Série iPhone (\d+)/);
-      if (m) return 100 - Number(m[1]); // 18 en premier, puis 17, 16, ..., 11
+      if (m) return 100 - Number(m[1]);
       if (label === 'Série iPhone X / XS / XR') return 99;
       if (label === 'Samsung') return 200;
       if (label === 'Honor') return 201;
       if (label === 'iPad') return 202;
       if (label === 'Xiaomi / Redmi') return 203;
-      return 999; // Autres modèles tout en bas
+      return 999;
     }
 
     function getModelOrder(name) {
@@ -558,7 +723,7 @@
       if (n.includes('pro')) return 2;
       if (n.includes('plus')) return 3;
       if (n.includes('mini')) return 5;
-      return 4; // modèle standard
+      return 4;
     }
 
     function sortModelsList(models) {
@@ -807,7 +972,6 @@
       icon.textContent = isHidden ? '−' : '+';
     };
 
-    // Menu mobile réactif avec animation burger -> croix et fermeture au clic extérieur
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     const burgerLine1 = document.getElementById('burger-line-1');
@@ -945,11 +1109,13 @@
 
     function showAdminView() {
       document.getElementById('public-site').classList.add('hidden');
+      document.getElementById('maintenance-screen').classList.add('hidden');
       const loginView = document.getElementById('admin-login');
       const panelView = document.getElementById('admin-panel');
       if (currentUser) {
         loginView.classList.add('hidden'); loginView.classList.remove('flex');
         panelView.classList.remove('hidden');
+        syncMaintenanceAdminInputs();
         syncPromoAdminInputs();
         renderAdminTable();
       } else {
@@ -961,14 +1127,16 @@
     function showPublicSite() {
       document.getElementById('admin-login').classList.add('hidden'); document.getElementById('admin-login').classList.remove('flex');
       document.getElementById('admin-panel').classList.add('hidden');
-      document.getElementById('public-site').classList.remove('hidden');
       renderPromoBanner();
       renderTarifs();
+      applyMaintenanceUI();
     }
 
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
+      if (!user) previewMode = false;
       if (window.location.hash === '#administrateur') showAdminView();
+      else applyMaintenanceUI();
     });
 
     document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
@@ -990,7 +1158,18 @@
     });
 
     document.getElementById('admin-login-cancel').addEventListener('click', () => { window.location.hash = ''; showPublicSite(); });
-    document.getElementById('admin-logout').addEventListener('click', async () => { await signOut(auth); document.getElementById('admin-pass').value = ''; showAdminView(); });
+    document.getElementById('admin-logout').addEventListener('click', async () => { previewMode = false; await signOut(auth); document.getElementById('admin-pass').value = ''; showAdminView(); });
+
+    document.getElementById('admin-preview-site').addEventListener('click', () => {
+      previewMode = true;
+      window.location.hash = 'apercu';
+      showPublicSite();
+    });
+
+    document.getElementById('preview-exit-btn').addEventListener('click', () => {
+      window.location.hash = '#administrateur';
+      showAdminView();
+    });
 
     function renderAdminTable() {
       const tbody = document.getElementById('admin-tbody');
@@ -1042,6 +1221,29 @@
       el.className = `mt-4 rounded-xl border px-4 py-3 text-sm ${ok ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300' : 'border-red-500/40 bg-red-500/10 text-red-300'}`;
       el.classList.remove('hidden');
     }
+
+    document.getElementById('admin-save-maint').addEventListener('click', async () => {
+      if (!currentUser) return showAdminView();
+      const nextMaint = sanitizeMaintenance({
+        active: document.getElementById('maint-active').checked,
+        message: document.getElementById('maint-message').value,
+        progress: document.getElementById('maint-progress').value
+      });
+      try {
+        await set(ref(db, 'maintenance'), nextMaint);
+        maintenanceData = nextMaint;
+        syncMaintenanceAdminInputs();
+        applyMaintenanceUI();
+        setAdminStatus(
+          nextMaint.active
+            ? '🚧 Mode maintenance activé pour tous les visiteurs (utilisez « Aperçu site public » pour naviguer).'
+            : '✅ Mode maintenance désactivé : le site public est de nouveau visible.',
+          true
+        );
+      } catch (e) {
+        setAdminStatus('❌ Erreur Firebase (maintenance) : ' + e.message, false);
+      }
+    });
 
     document.getElementById('admin-save-promo').addEventListener('click', async () => {
       if (!currentUser) return showAdminView();
@@ -1118,6 +1320,7 @@
     renderFaq();
     loadTarifs();
     watchPromoRealtime();
+    watchMaintenanceRealtime();
     checkHash();
   </script>
 </body>
