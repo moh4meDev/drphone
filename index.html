@@ -99,7 +99,7 @@
         <div class="mx-auto mt-8 max-w-md">
           <label for="model-select" class="mb-2 block text-sm font-medium text-slate-300">Choisir votre modèle</label>
           <select id="model-select" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm font-medium text-white outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20">
-          <option value="" selected disabled>-- Choisissez votre modèle --</option>
+            <option value="" selected disabled>-- Choisissez votre modèle --</option>
             <optgroup label="Série iPhone 18">
               <option value="iPhone 18 Pro Max">iPhone 18 Pro Max</option>
               <option value="iPhone 18 Pro">iPhone 18 Pro</option>
@@ -154,6 +154,15 @@
               <option value="iPhone X">iPhone X</option>
             </optgroup>
           </select>
+        </div>
+
+        <div class="mt-4 text-center">
+          <button id="open-screen-compare" type="button" class="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-medium text-blue-300 transition hover:border-blue-400 hover:bg-blue-500/20 hover:text-white">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Quelle différence entre Écran Standard et Premium ?
+          </button>
         </div>
 
         <div id="tarifs-grid" class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
@@ -262,6 +271,65 @@
     </footer>
   </div>
 
+  <!-- ==================== MODALE COMPARATEUR ÉCRAN ==================== -->
+  <div id="screen-compare-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl sm:p-8">
+      <button id="close-screen-compare" type="button" aria-label="Fermer" class="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-white">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <h3 class="text-xl font-bold text-white sm:text-2xl">Écran Standard vs Écran Premium</h3>
+      <p class="mt-1 text-sm text-slate-400">Comparez nos deux gammes pour choisir celle qui correspond le mieux à votre usage et à votre budget.</p>
+
+      <div class="mt-6 overflow-x-auto rounded-xl border border-slate-800">
+        <table class="w-full min-w-[480px] text-left text-sm">
+          <thead class="bg-slate-950/80 text-xs uppercase tracking-wider text-slate-400">
+            <tr>
+              <th class="px-4 py-3">Critère</th>
+              <th class="px-4 py-3 text-blue-300">Standard (Incell / LCD)</th>
+              <th class="px-4 py-3 text-emerald-400">Premium (Soft OLED)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800 text-slate-300">
+            <tr>
+              <td class="px-4 py-3 font-medium text-white">Couleurs & Noirs</td>
+              <td class="px-4 py-3">Bon rendu, noirs légèrement grisés</td>
+              <td class="px-4 py-3">Noirs profonds et contraste proche origine</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-white">Luminosité</td>
+              <td class="px-4 py-3">Correcte en intérieur</td>
+              <td class="px-4 py-3">Excellente, même en plein soleil</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-white">Épaisseur & Tactile</td>
+              <td class="px-4 py-3">Légèrement plus épais, tactile fluide</td>
+              <td class="px-4 py-3">Ultra-fin, réactivité identique à l’origine</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-white">Consommation batterie</td>
+              <td class="px-4 py-3">Légèrement plus élevée</td>
+              <td class="px-4 py-3">Optimisée (identique à l’origine)</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-white">Idéal pour…</td>
+              <td class="px-4 py-3">Budget maîtrisé / usage quotidien</td>
+              <td class="px-4 py-3">Confort optimal & durabilité maximale</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-6 flex justify-end">
+        <button id="close-screen-compare-btn" type="button" class="rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-95">
+          J’ai compris
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== CONNEXION ADMINISTRATEUR ==================== -->
   <div id="admin-login" class="hidden min-h-screen items-center justify-center bg-slate-950 px-4 py-10">
     <form id="admin-login-form" class="w-full max-w-sm space-y-4 rounded-2xl border border-slate-800 bg-slate-900/90 p-6 shadow-xl">
@@ -331,7 +399,7 @@
     </div>
   </div>
 
-  <!-- Firebase SDK (compat pour garder un seul fichier HTML simple) -->
+  <!-- Firebase SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
@@ -427,7 +495,6 @@
       }
     ];
 
-    // Charger les tarifs depuis Firebase (fallback sur tarifs.json puis valeurs par défaut)
     async function loadTarifs() {
       try {
         const snapshot = await get(ref(db, 'tarifs'));
@@ -447,38 +514,38 @@
       if (currentUser) renderAdminTable();
     }
 
-function renderTarifs() {
-  const model = document.getElementById('model-select').value;
-  const grid = document.getElementById('tarifs-grid');
+    function renderTarifs() {
+      const model = document.getElementById('model-select').value;
+      const grid = document.getElementById('tarifs-grid');
 
-  if (!model) {
-    grid.innerHTML = `
-      <div class="col-span-full rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 p-10 text-center text-slate-400">
-        Sélectionnez votre modèle d’iPhone dans la liste ci-dessus pour afficher nos tarifs.
-      </div>
-    `;
-    return;
-  }
+      if (!model) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 p-10 text-center text-slate-400">
+            Sélectionnez votre modèle d’iPhone dans la liste ci-dessus pour afficher nos tarifs.
+          </div>
+        `;
+        return;
+      }
 
-  const prix = tarifsData[model] || {};
-  grid.innerHTML = categories.map(cat => {
-    const value = prix[cat.key] || 'Sur devis';
-    const msg = encodeURIComponent(`Bonjour DrPhone, je souhaite un rendez-vous pour : ${model} — ${cat.label} (${value}).`);
-    return `
-      <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/80 p-6 transition hover:border-blue-500/50">
-        <div>
-          <h3 class="text-lg font-bold text-white">${cat.label}</h3>
-          <p class="mt-1 text-sm text-slate-400">${cat.desc}</p>
-          <p class="mt-5 text-3xl font-extrabold text-emerald-400">${value}</p>
-        </div>
-        <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank" rel="noopener"
-           class="mt-6 block w-full rounded-xl bg-blue-600/20 py-2.5 text-center text-sm font-semibold text-blue-300 transition hover:bg-blue-600 hover:text-white">
-          Réserver sur WhatsApp
-        </a>
-      </div>
-    `;
-  }).join('');
-}
+      const prix = tarifsData[model] || {};
+      grid.innerHTML = categories.map(cat => {
+        const value = prix[cat.key] || 'Sur devis';
+        const msg = encodeURIComponent(`Bonjour DrPhone, je souhaite un rendez-vous pour : ${model} — ${cat.label} (${value}).`);
+        return `
+          <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/80 p-6 transition hover:border-blue-500/50">
+            <div>
+              <h3 class="text-lg font-bold text-white">${cat.label}</h3>
+              <p class="mt-1 text-sm text-slate-400">${cat.desc}</p>
+              <p class="mt-5 text-3xl font-extrabold text-emerald-400">${value}</p>
+            </div>
+            <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank" rel="noopener"
+               class="mt-6 block w-full rounded-xl bg-blue-600/20 py-2.5 text-center text-sm font-semibold text-blue-300 transition hover:bg-blue-600 hover:text-white">
+              Réserver sur WhatsApp
+            </a>
+          </div>
+        `;
+      }).join('');
+    }
 
     function renderFaq() {
       const container = document.getElementById('faq-container');
@@ -525,6 +592,37 @@ function renderTarifs() {
         `Nom : ${nom}\nTéléphone : ${tel}\nEmail : ${email}\nModèle / Panne : ${modele}\n\nMessage :\n${message}`
       );
       window.location.href = `mailto:drphone06@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    // ==================== MODALE COMPARATEUR ÉCRAN ====================
+    const compareModal = document.getElementById('screen-compare-modal');
+    const openCompareBtn = document.getElementById('open-screen-compare');
+    const closeCompareBtns = [
+      document.getElementById('close-screen-compare'),
+      document.getElementById('close-screen-compare-btn')
+    ];
+
+    function openCompareModal() {
+      compareModal.classList.remove('hidden');
+      compareModal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeCompareModal() {
+      compareModal.classList.add('hidden');
+      compareModal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    openCompareBtn.addEventListener('click', openCompareModal);
+    closeCompareBtns.forEach(btn => btn.addEventListener('click', closeCompareModal));
+    compareModal.addEventListener('click', (e) => {
+      if (e.target === compareModal) closeCompareModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !compareModal.classList.contains('hidden')) {
+        closeCompareModal();
+      }
     });
 
     // ==================== AUTH & ADMINISTRATEUR (FIREBASE) ====================
