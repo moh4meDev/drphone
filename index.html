@@ -24,7 +24,7 @@
     "name": "DrPhone",
     "description": "Réparation de smartphones (iPhone) à Nice et alentours : écran, batterie, vitre arrière et petites pièces.",
     "telephone": "+33767912601",
-    "email": "drphone06@gmail.com",
+    "email": "drphone.nice@gmail.com",
     "areaServed": [
       { "@type": "City", "name": "Nice" },
       { "@type": "City", "name": "Saint-Laurent-du-Var" },
@@ -171,7 +171,7 @@
             </div>
             <div>
               <h3 class="text-sm font-semibold uppercase tracking-wider text-rose-400">Email</h3>
-              <a href="mailto:drphone06@gmail.com" class="mt-1 block text-base font-medium text-white transition hover:text-rose-400">drphone06@gmail.com</a>
+              <a href="mailto:drphone.nice@gmail.com" class="mt-1 block text-base font-medium text-white transition hover:text-rose-400">drphone06@gmail.com</a>
             </div>
           </div>
 
@@ -207,7 +207,7 @@
     </section>
 
     <footer class="border-t border-zinc-800/80 py-8 text-center text-sm text-zinc-500">
-      <p>© 2026 DrPhone — Réparation de smartphones à Nice et alentours • drphone06@gmail.com</p>
+      <p>© 2026 DrPhone — Réparation de smartphones à Nice et alentours • drphone.nice@gmail.com</p>
     </footer>
 
     <!-- Bouton WhatsApp flottant sombre assorti au logo + point vert en ligne -->
@@ -271,7 +271,7 @@
       </div>
       <div>
         <label for="admin-email" class="mb-1 block text-xs font-medium text-zinc-400">Adresse email</label>
-        <input id="admin-email" type="email" required autocomplete="username" placeholder="drphone06@gmail.com" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm text-white outline-none focus:border-rose-500" />
+        <input id="admin-email" type="email" required autocomplete="username" placeholder="drphone.nice@gmail.com" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm text-white outline-none focus:border-rose-500" />
       </div>
       <div>
         <label for="admin-pass" class="mb-1 block text-xs font-medium text-zinc-400">Mot de passe</label>
@@ -736,7 +736,7 @@
       const promoLine = promoData.active ? `Code promo : ${promoData.code} (-${promoData.percent}%)\n` : '';
       const subject = encodeURIComponent(`Demande DrPhone — ${modele} (${nom})`);
       const body = encodeURIComponent(`Nom : ${nom}\nTéléphone : ${tel}\nEmail : ${email}\nModèle / Panne : ${modele}\n${promoLine}\nMessage :\n${message}`);
-      window.location.href = `mailto:drphone06@gmail.com?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:drphone.nice@gmail.com?subject=${subject}&body=${body}`;
     });
 
     const compareModal = document.getElementById('screen-compare-modal');
