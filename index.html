@@ -209,6 +209,17 @@
     <footer class="border-t border-slate-800/80 py-8 text-center text-sm text-slate-500">
       <p>© 2026 DrPhone — Réparation de smartphones à Nice et alentours • drphone06@gmail.com</p>
     </footer>
+
+    <!-- Bouton WhatsApp flottant discret -->
+    <a id="floating-whatsapp"
+       href="https://wa.me/33767912601?text=Bonjour%20DrPhone%2C%20je%20souhaite%20un%20renseignement%20pour%20une%20r%C3%A9paration."
+       target="_blank" rel="noopener" aria-label="Contacter sur WhatsApp"
+       class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-600/95 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-950/50 backdrop-blur transition hover:scale-105 hover:bg-emerald-500 sm:bottom-6 sm:right-6">
+      <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.25.7-1.45 1.34-2 1.42-.51.08-1.17.11-1.88-.12-.43-.14-.99-.32-1.71-.63-3.01-1.3-4.97-4.33-5.12-4.53-.15-.2-1.22-1.63-1.22-3.1 0-1.48.77-2.2 1.05-2.5.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.39-.45.53-.15.15-.31.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.47.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.75.83 2.05.98.3.15.5.22.57.35.08.12.08.72-.17 1.42z"/>
+      </svg>
+      <span class="hidden sm:inline">WhatsApp</span>
+    </a>
   </div>
 
   <!-- ==================== MODALE COMPARATEUR ÉCRAN ==================== -->
@@ -323,6 +334,12 @@
           </div>
         </div>
 
+        <!-- Aperçu live du bandeau -->
+        <div class="mt-4">
+          <p class="mb-1.5 text-xs font-medium text-slate-400">Aperçu en direct :</p>
+          <div id="promo-live-preview" class="overflow-hidden rounded-xl border border-slate-800 bg-slate-950"></div>
+        </div>
+
         <div class="mt-4">
           <button id="admin-save-promo" type="button" class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500">Enregistrer le bandeau (Firebase)</button>
         </div>
@@ -417,9 +434,9 @@
     };
 
     const categories = [
-      { key: 'ecranStandard', label: 'Écran Standard', desc: 'Bonne qualité d’affichage à prix maîtrisé.' },
-      { key: 'ecranPremium', label: 'Écran Premium', desc: 'Rendu proche de l’origine (Soft OLED / haute qualité).' },
-      { key: 'batterie', label: 'Batterie', desc: 'Remplacement par une batterie neuve haute capacité.' },
+      { key: 'ecranStandard', label: 'Écran Standard', desc: 'Bonne qualité d’affichage à prix maîtrisé.', freeGlass: true },
+      { key: 'ecranPremium', label: 'Écran Premium', desc: 'Rendu proche de l’origine (Soft OLED / haute qualité).', freeGlass: true },
+      { key: 'batterie', label: 'Batterie', desc: 'Remplacement par une batterie neuve haute capacité.', freeGlass: true },
       { key: 'vitreArriere', label: 'Vitre arrière', desc: 'Remise à neuf de la face arrière de votre appareil.' },
       { key: 'petitePiece', label: 'Autre panne / Petite pièce', desc: 'Connecteur de charge, haut-parleur, vibreur, micro, etc.' }
     ];
@@ -468,6 +485,35 @@
       return { active: Boolean(raw.active), percent, code, color, label };
     }
 
+    function renderPromoLivePreview() {
+      const preview = document.getElementById('promo-live-preview');
+      const activeEl = document.getElementById('promo-active');
+      if (!preview || !activeEl) return;
+
+      const draft = sanitizePromo({
+        active: activeEl.checked,
+        percent: document.getElementById('promo-percent').value,
+        code: document.getElementById('promo-code').value,
+        color: document.getElementById('promo-color').value,
+        label: document.getElementById('promo-label').value
+      });
+
+      if (!draft.active) {
+        preview.innerHTML = '<div class="px-4 py-2.5 text-center text-xs text-slate-400">Bandeau masqué sur le site public (cochez « Afficher le bandeau » pour prévisualiser).</div>';
+        return;
+      }
+
+      const themeClasses = PROMO_THEMES[draft.color] || PROMO_THEMES.rose;
+      preview.innerHTML = `
+        <div class="relative px-4 py-2.5 text-center text-xs font-medium text-white sm:text-sm ${themeClasses}">
+          <div class="mx-auto flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+            <span>${draft.label} : <strong class="font-bold">-${draft.percent}% sur votre réparation</strong> avec le code</span>
+            <span class="inline-flex items-center rounded-md border border-white/40 bg-white/15 px-2 py-0.5 font-mono text-xs font-bold tracking-wider text-white">${draft.code}</span>
+          </div>
+        </div>
+      `;
+    }
+
     function syncPromoAdminInputs() {
       const activeEl = document.getElementById('promo-active');
       if (!activeEl) return;
@@ -476,6 +522,7 @@
       document.getElementById('promo-code').value = promoData.code;
       document.getElementById('promo-color').value = promoData.color;
       document.getElementById('promo-label').value = promoData.label;
+      renderPromoLivePreview();
     }
 
     function renderPromoBanner() {
@@ -588,6 +635,10 @@
           priceForMsg = `${discountedFormatted} au lieu de ${baseFormatted}`;
         }
 
+        const badgeHtml = cat.freeGlass
+          ? `<div class="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">🎁 Verre trempé offert</div>`
+          : '';
+
         const promoSuffix = promoActive ? ` avec le code ${promoData.code} (-${percent}%)` : '';
         const msg = encodeURIComponent(`Bonjour DrPhone, je souhaite un rendez-vous pour : ${model} — ${cat.label} (${priceForMsg})${promoSuffix}.`);
         return `
@@ -595,6 +646,7 @@
             <div>
               <h3 class="text-lg font-bold text-white">${cat.label}</h3>
               <p class="mt-1 text-sm text-slate-400">${cat.desc}</p>
+              ${badgeHtml}
               ${priceHtml}
             </div>
             <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank" rel="noopener" class="mt-6 block w-full rounded-xl bg-blue-600/20 py-2.5 text-center text-sm font-semibold text-blue-300 transition hover:bg-blue-600 hover:text-white">Réserver sur WhatsApp</a>
@@ -636,6 +688,11 @@
     document.getElementById('mobile-menu-btn').addEventListener('click', () => document.getElementById('mobile-menu').classList.toggle('hidden'));
     document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden')));
     document.getElementById('model-select').addEventListener('change', renderTarifs);
+
+    ['promo-active', 'promo-percent', 'promo-code', 'promo-color', 'promo-label'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('input', renderPromoLivePreview);
+      document.getElementById(id)?.addEventListener('change', renderPromoLivePreview);
+    });
 
     document.getElementById('contact-form').addEventListener('submit', (e) => {
       e.preventDefault();
