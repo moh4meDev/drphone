@@ -5,22 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Réparation iPhone à Nice — Écran, Batterie, Vitre arrière | DrPhone</title>
   <meta name="description" content="DrPhone : réparation d'iPhone rapide, soignée et garantie à Nice et alentours (Saint-Laurent-du-Var, Cagnes-sur-Mer). Écran Standard ou Premium, batterie, vitre arrière. Intervention sur rendez-vous." />
-  <meta name="keywords" content="réparation iPhone Nice, écran iPhone Nice, batterie iPhone Nice, vitre arrière iPhone, réparateur smartphone Nice, DrPhone" />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="DrPhone" />
 
-  <!-- Aperçu propre quand tu partages le lien sur WhatsApp, Instagram, SMS -->
   <meta property="og:title" content="DrPhone — Réparation iPhone à Nice" />
   <meta property="og:description" content="Écran cassé, batterie fatiguée ou vitre arrière : consultez nos tarifs en ligne et prenez rendez-vous sur WhatsApp." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:image" content="./logo.jpg" />
 
-  <!-- Favicon & icônes avec ton logo -->
   <link rel="icon" type="image/jpeg" href="./logo.jpg" />
   <link rel="apple-touch-icon" href="./logo.jpg" />
 
-  <!-- Données structurées Google (SEO local pour Nice) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -43,12 +39,7 @@
     tailwind.config = {
       theme: {
         extend: {
-          colors: {
-            brand: {
-              blue: '#3b82f6',
-              emerald: '#10b981'
-            }
-          }
+          colors: { brand: { blue: '#3b82f6', emerald: '#10b981' } }
         }
       }
     };
@@ -58,24 +49,8 @@
 
   <!-- ==================== SITE PUBLIC ==================== -->
   <div id="public-site">
-
-    <!-- BANDEAU PROMO -->
     <div id="promo-banner" class="hidden relative border-b px-4 py-2.5 text-center text-xs font-medium text-white sm:text-sm"></div>
-      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-2 gap-y-1 pr-6">
-        <span>🎄 Offre de Noël : <strong class="font-bold">-10% sur votre réparation</strong> avec le code</span>
-        <button id="copy-promo-code" type="button" title="Cliquer pour copier" class="inline-flex items-center gap-1 rounded-md border border-white/40 bg-white/15 px-2 py-0.5 font-mono text-xs font-bold tracking-wider text-white transition hover:bg-white/25">
-          NOEL27
-        </button>
-        <span id="promo-copied" class="hidden rounded bg-emerald-500/90 px-1.5 py-0.5 text-[11px] font-semibold text-white">Copié !</span>
-      </div>
-      <button id="close-promo-banner" type="button" aria-label="Fermer le bandeau" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-white/80 transition hover:bg-white/15 hover:text-white">
-        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-        </svg>
-      </button>
-    </div>
 
-    <!-- NAVIGATION -->
     <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur">
       <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
         <a href="#accueil" class="flex items-center gap-2 text-xl font-bold tracking-tight">
@@ -88,9 +63,7 @@
           <a href="#avis" class="transition hover:text-white">Avis</a>
           <a href="#faq" class="transition hover:text-white">FAQ</a>
           <a href="#contact" class="transition hover:text-white">Contact</a>
-          <a href="#contact" class="rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 px-4 py-2 font-semibold text-white shadow-lg shadow-blue-900/30 transition hover:opacity-95">
-            Prendre RDV
-          </a>
+          <a href="#contact" class="rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 px-4 py-2 font-semibold text-white shadow-lg shadow-blue-900/30 transition hover:opacity-95">Prendre RDV</a>
         </nav>
 
         <button id="mobile-menu-btn" type="button" class="rounded-lg border border-slate-800 p-2 text-slate-300 md:hidden" aria-label="Menu">
@@ -110,7 +83,6 @@
       </div>
     </header>
 
-    <!-- HERO -->
     <section id="accueil" class="relative overflow-hidden border-b border-slate-800/80 py-20 sm:py-28">
       <div class="pointer-events-none absolute -top-24 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-blue-600/15 blur-3xl"></div>
       <div class="pointer-events-none absolute bottom-0 right-10 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl"></div>
@@ -128,17 +100,12 @@
           Bénéficiez d’une intervention soignée, rapide et garantie sur vos smartphones. Écran cassé, batterie fatiguée, vitre arrière ou autre panne : un service fiable et transparent à Nice et dans ses alentours.
         </p>
         <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <a href="#tarifs" class="w-full rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-900/30 transition hover:opacity-95 sm:w-auto">
-            Voir les tarifs
-          </a>
-          <a href="#contact" class="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-7 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:text-white sm:w-auto">
-            Nous contacter
-          </a>
+          <a href="#tarifs" class="w-full rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-900/30 transition hover:opacity-95 sm:w-auto">Voir les tarifs</a>
+          <a href="#contact" class="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-7 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:text-white sm:w-auto">Nous contacter</a>
         </div>
       </div>
     </section>
 
-    <!-- TARIFS -->
     <section id="tarifs" class="border-b border-slate-800/80 py-20">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="text-center">
@@ -148,62 +115,7 @@
 
         <div class="mx-auto mt-8 max-w-md">
           <label for="model-select" class="mb-2 block text-sm font-medium text-slate-300">Choisir votre modèle</label>
-          <select id="model-select" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm font-medium text-white outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20">
-            <option value="" selected disabled>-- Choisissez votre modèle --</option>
-            <optgroup label="Série iPhone 18">
-              <option value="iPhone 18 Pro Max">iPhone 18 Pro Max</option>
-              <option value="iPhone 18 Pro">iPhone 18 Pro</option>
-              <option value="iPhone 18 Plus">iPhone 18 Plus</option>
-              <option value="iPhone 18">iPhone 18</option>
-            </optgroup>
-            <optgroup label="Série iPhone 17">
-              <option value="iPhone 17 Pro Max">iPhone 17 Pro Max</option>
-              <option value="iPhone 17 Pro">iPhone 17 Pro</option>
-              <option value="iPhone 17 Plus">iPhone 17 Plus</option>
-              <option value="iPhone 17">iPhone 17</option>
-            </optgroup>
-            <optgroup label="Série iPhone 16">
-              <option value="iPhone 16 Pro Max">iPhone 16 Pro Max</option>
-              <option value="iPhone 16 Pro">iPhone 16 Pro</option>
-              <option value="iPhone 16 Plus">iPhone 16 Plus</option>
-              <option value="iPhone 16">iPhone 16</option>
-            </optgroup>
-            <optgroup label="Série iPhone 15">
-              <option value="iPhone 15 Pro Max">iPhone 15 Pro Max</option>
-              <option value="iPhone 15 Pro">iPhone 15 Pro</option>
-              <option value="iPhone 15 Plus">iPhone 15 Plus</option>
-              <option value="iPhone 15">iPhone 15</option>
-            </optgroup>
-            <optgroup label="Série iPhone 14">
-              <option value="iPhone 14 Pro Max">iPhone 14 Pro Max</option>
-              <option value="iPhone 14 Pro">iPhone 14 Pro</option>
-              <option value="iPhone 14 Plus">iPhone 14 Plus</option>
-              <option value="iPhone 14">iPhone 14</option>
-            </optgroup>
-            <optgroup label="Série iPhone 13">
-              <option value="iPhone 13 Pro Max">iPhone 13 Pro Max</option>
-              <option value="iPhone 13 Pro">iPhone 13 Pro</option>
-              <option value="iPhone 13">iPhone 13</option>
-              <option value="iPhone 13 mini">iPhone 13 mini</option>
-            </optgroup>
-            <optgroup label="Série iPhone 12">
-              <option value="iPhone 12 Pro Max">iPhone 12 Pro Max</option>
-              <option value="iPhone 12 Pro">iPhone 12 Pro</option>
-              <option value="iPhone 12">iPhone 12</option>
-              <option value="iPhone 12 mini">iPhone 12 mini</option>
-            </optgroup>
-            <optgroup label="Série iPhone 11">
-              <option value="iPhone 11 Pro Max">iPhone 11 Pro Max</option>
-              <option value="iPhone 11 Pro">iPhone 11 Pro</option>
-              <option value="iPhone 11">iPhone 11</option>
-            </optgroup>
-            <optgroup label="Série iPhone X / XS / XR">
-              <option value="iPhone XS Max">iPhone XS Max</option>
-              <option value="iPhone XS">iPhone XS</option>
-              <option value="iPhone XR">iPhone XR</option>
-              <option value="iPhone X">iPhone X</option>
-            </optgroup>
-          </select>
+          <select id="model-select" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm font-medium text-white outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"></select>
         </div>
 
         <div class="mt-4 text-center">
@@ -219,34 +131,16 @@
       </div>
     </section>
 
-    <!-- AVIS CLIENTS -->
     <section id="avis" class="border-b border-slate-800/80 bg-slate-900/30 py-20">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="text-center">
           <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Avis clients</h2>
           <p class="mt-3 text-slate-400">Ce que pensent nos clients de Nice et des alentours.</p>
         </div>
-        <div class="mt-12 grid gap-6 md:grid-cols-3">
-          <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6">
-            <div class="mb-3 text-amber-400">★★★★★</div>
-            <p class="text-sm leading-relaxed text-slate-300">« Écran remplacé proprement et rapidement. DrPhone est sérieux, transparent sur les prix et de bon conseil. Je recommande ! »</p>
-            <p class="mt-4 text-sm font-semibold text-white">Lucas M. — Nice</p>
-          </div>
-          <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6">
-            <div class="mb-3 text-amber-400">★★★★★</div>
-            <p class="text-sm leading-relaxed text-slate-300">« Batterie changée sur mon téléphone, il tient à nouveau toute la journée. Pièce commandée vite et communication au top. »</p>
-            <p class="mt-4 text-sm font-semibold text-white">Sarah B. — Saint-Laurent-du-Var</p>
-          </div>
-          <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6">
-            <div class="mb-3 text-amber-400">★★★★★</div>
-            <p class="text-sm leading-relaxed text-slate-300">« Travail très soigné sur une vitre arrière fissurée. Tarif annoncé dès le départ et respecté à l’euro près. »</p>
-            <p class="mt-4 text-sm font-semibold text-white">Karim D. — Cagnes-sur-Mer</p>
-          </div>
-        </div>
+        <div id="avis-container" class="mt-12 grid gap-6 md:grid-cols-3"></div>
       </div>
     </section>
 
-    <!-- FAQ -->
     <section id="faq" class="border-b border-slate-800/80 py-20">
       <div class="mx-auto max-w-3xl px-4 sm:px-6">
         <div class="text-center">
@@ -257,7 +151,6 @@
       </div>
     </section>
 
-    <!-- CONTACT -->
     <section id="contact" class="py-20">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="text-center">
@@ -307,15 +200,12 @@
               <label class="mb-1 block text-xs font-medium text-slate-400">Message</label>
               <textarea id="c-message" rows="4" required placeholder="Précisez votre demande et vos disponibilités..." class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white outline-none focus:border-blue-500"></textarea>
             </div>
-            <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 px-6 py-3 text-sm font-semibold text-white transition hover:opacity-95">
-              Envoyer la demande
-            </button>
+            <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 px-6 py-3 text-sm font-semibold text-white transition hover:opacity-95">Envoyer la demande</button>
           </form>
         </div>
       </div>
     </section>
 
-    <!-- FOOTER -->
     <footer class="border-t border-slate-800/80 py-8 text-center text-sm text-slate-500">
       <p>© 2026 DrPhone — Réparation de smartphones à Nice et alentours • drphone06@gmail.com</p>
     </footer>
@@ -343,39 +233,17 @@
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800 text-slate-300">
-            <tr>
-              <td class="px-4 py-3 font-medium text-white">Couleurs & Noirs</td>
-              <td class="px-4 py-3">Bon rendu, noirs légèrement grisés</td>
-              <td class="px-4 py-3">Noirs profonds et contraste proche origine</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 font-medium text-white">Luminosité</td>
-              <td class="px-4 py-3">Correcte en intérieur</td>
-              <td class="px-4 py-3">Excellente, même en plein soleil</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 font-medium text-white">Épaisseur & Tactile</td>
-              <td class="px-4 py-3">Légèrement plus épais, tactile fluide</td>
-              <td class="px-4 py-3">Ultra-fin, réactivité identique à l’origine</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 font-medium text-white">Consommation batterie</td>
-              <td class="px-4 py-3">Légèrement plus élevée</td>
-              <td class="px-4 py-3">Optimisée (identique à l’origine)</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 font-medium text-white">Idéal pour…</td>
-              <td class="px-4 py-3">Budget maîtrisé / usage quotidien</td>
-              <td class="px-4 py-3">Confort optimal & durabilité maximale</td>
-            </tr>
+            <tr><td class="px-4 py-3 font-medium text-white">Couleurs & Noirs</td><td class="px-4 py-3">Bon rendu, noirs légèrement grisés</td><td class="px-4 py-3">Noirs profonds et contraste proche origine</td></tr>
+            <tr><td class="px-4 py-3 font-medium text-white">Luminosité</td><td class="px-4 py-3">Correcte en intérieur</td><td class="px-4 py-3">Excellente, même en plein soleil</td></tr>
+            <tr><td class="px-4 py-3 font-medium text-white">Épaisseur & Tactile</td><td class="px-4 py-3">Légèrement plus épais, tactile fluide</td><td class="px-4 py-3">Ultra-fin, réactivité identique à l’origine</td></tr>
+            <tr><td class="px-4 py-3 font-medium text-white">Consommation batterie</td><td class="px-4 py-3">Légèrement plus élevée</td><td class="px-4 py-3">Optimisée (identique à l’origine)</td></tr>
+            <tr><td class="px-4 py-3 font-medium text-white">Idéal pour…</td><td class="px-4 py-3">Budget maîtrisé / usage quotidien</td><td class="px-4 py-3">Confort optimal & durabilité maximale</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="mt-6 flex justify-end">
-        <button id="close-screen-compare-btn" type="button" class="rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-95">
-          J’ai compris
-        </button>
+        <button id="close-screen-compare-btn" type="button" class="rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-95">J’ai compris</button>
       </div>
     </div>
   </div>
@@ -396,42 +264,29 @@
         <input id="admin-pass" type="password" required autocomplete="current-password" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white outline-none focus:border-blue-500" />
       </div>
       <p id="admin-login-error" class="hidden text-xs text-red-400"></p>
-      <button type="submit" id="admin-login-submit" class="w-full rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-95">
-        Se connecter
-      </button>
-      <button id="admin-login-cancel" type="button" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2 text-xs font-medium text-slate-300 transition hover:bg-slate-800">
-        Retour au site
-      </button>
+      <button type="submit" id="admin-login-submit" class="w-full rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-95">Se connecter</button>
+      <button id="admin-login-cancel" type="button" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2 text-xs font-medium text-slate-300 transition hover:bg-slate-800">Retour au site</button>
     </form>
   </div>
 
-  <!-- ==================== PANNEAU ADMINISTRATEUR CACHÉ ==================== -->
+  <!-- ==================== PANNEAU ADMINISTRATEUR ==================== -->
   <div id="admin-panel" class="hidden min-h-screen bg-slate-950 px-4 py-10 sm:px-6">
     <div class="mx-auto max-w-5xl">
       <div class="flex flex-col justify-between gap-4 border-b border-slate-800 pb-6 sm:flex-row sm:items-center">
         <div>
           <h1 class="text-2xl font-bold text-white">Dr<span class="text-emerald-400">Phone</span> — Administration des tarifs</h1>
-          <p class="mt-1 text-sm text-slate-400">Modifiez vos prix par modèle puis cliquez sur <strong class="text-emerald-400">Enregistrer (Firebase)</strong> pour mettre à jour le site en direct.</p>
+          <p class="mt-1 text-sm text-slate-400">Modifiez vos prix par modèle puis cliquez sur <strong class="text-emerald-400">Enregistrer (Firebase)</strong>.</p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button id="admin-save-firebase" type="button" class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500">
-            Enregistrer (Firebase)
-          </button>
-          <button id="admin-download-json" type="button" class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-500">
-            Sauvegarde JSON
-          </button>
-          <button id="admin-logout" type="button" class="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-sm font-semibold text-amber-300 transition hover:bg-amber-500/20">
-            Déconnexion
-          </button>
-          <button id="admin-back-site" type="button" class="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-slate-800">
-            Retour au site
-          </button>
+          <button id="admin-save-firebase" type="button" class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500">Enregistrer (Firebase)</button>
+          <button id="admin-download-json" type="button" class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-500">Sauvegarde JSON</button>
+          <button id="admin-logout" type="button" class="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-sm font-semibold text-amber-300 transition hover:bg-amber-500/20">Déconnexion</button>
+          <button id="admin-back-site" type="button" class="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-slate-800">Retour au site</button>
         </div>
       </div>
 
       <div id="admin-status" class="mt-4 hidden rounded-xl border px-4 py-3 text-sm"></div>
 
-      <!-- Gestion du bandeau promo -->
       <div class="mt-6 rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -447,18 +302,15 @@
         <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <label for="promo-percent" class="mb-1 block text-xs font-medium text-slate-400">Réduction (%)</label>
-            <input id="promo-percent" type="number" min="1" max="90" step="1" placeholder="10"
-              class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-blue-500" />
+            <input id="promo-percent" type="number" min="1" max="90" step="1" placeholder="10" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-blue-500" />
           </div>
           <div>
             <label for="promo-code" class="mb-1 block text-xs font-medium text-slate-400">Code promo</label>
-            <input id="promo-code" type="text" maxlength="24" placeholder="NOEL27"
-              class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-sm uppercase text-emerald-300 outline-none focus:border-blue-500" />
+            <input id="promo-code" type="text" maxlength="24" placeholder="NOEL27" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-sm uppercase text-emerald-300 outline-none focus:border-blue-500" />
           </div>
           <div>
             <label for="promo-color" class="mb-1 block text-xs font-medium text-slate-400">Couleur</label>
-            <select id="promo-color"
-              class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-blue-500">
+            <select id="promo-color" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-blue-500">
               <option value="rose">Rouge / Rose</option>
               <option value="emerald">Émeraude</option>
               <option value="blue">Bleu</option>
@@ -467,16 +319,12 @@
           </div>
           <div>
             <label for="promo-label" class="mb-1 block text-xs font-medium text-slate-400">Accroche (optionnel)</label>
-            <input id="promo-label" type="text" maxlength="60" placeholder="Offre spéciale"
-              class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-blue-500" />
+            <input id="promo-label" type="text" maxlength="60" placeholder="Offre spéciale" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-blue-500" />
           </div>
         </div>
 
-        <div class="mt-4 flex flex-wrap items-center gap-3">
-          <button id="admin-save-promo" type="button" class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500">
-            Enregistrer le bandeau (Firebase)
-          </button>
-          <span id="promo-admin-feedback" class="text-xs text-slate-400"></span>
+        <div class="mt-4">
+          <button id="admin-save-promo" type="button" class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500">Enregistrer le bandeau (Firebase)</button>
         </div>
       </div>
 
@@ -498,10 +346,8 @@
     </div>
   </div>
 
-  <!-- Firebase SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
     import { getDatabase, ref, get, set, onValue } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 
@@ -517,10 +363,8 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    getAnalytics(app);
     const auth = getAuth(app);
     const db = getDatabase(app);
-
     const WHATSAPP_NUMBER = '33767912601';
 
     let currentUser = null;
@@ -532,13 +376,7 @@
       amber: 'border-amber-400/40 bg-gradient-to-r from-amber-600/95 via-orange-600/95 to-amber-600/95'
     };
 
-    let promoData = {
-      active: false,
-      percent: 10,
-      code: 'NOEL27',
-      color: 'rose',
-      label: '🎄 Offre de Noël'
-    };
+    let promoData = { active: false, percent: 10, code: 'NOEL27', color: 'rose', label: '🎄 Offre de Noël' };
 
     let tarifsData = {
       'iPhone 18 Pro Max': { ecranStandard: '290 €', ecranPremium: '420 €', batterie: '120 €', vitreArriere: '210 €', petitePiece: '140 €' },
@@ -586,28 +424,41 @@
       { key: 'petitePiece', label: 'Autre panne / Petite pièce', desc: 'Connecteur de charge, haut-parleur, vibreur, micro, etc.' }
     ];
 
-    const faqData = [
-      {
-        q: 'Pourquoi demandez-vous un acompte avant la réparation ?',
-        a: 'Je n’ai pas toutes les pièces en stock en permanence. Pour éviter les commandes annulées et commander exactement la bonne pièce pour votre modèle, un acompte est obligatoire avant toute commande.'
-      },
-      {
-        q: 'Quel est le délai pour recevoir une pièce ?',
-        a: 'Une fois l’acompte validé, la pièce est généralement reçue sous 24 à 72 heures ouvrées selon le fournisseur et le modèle. Nous fixons ensuite le rendez-vous pour l’intervention.'
-      },
-      {
-        q: 'Les réparations sont-elles garanties ?',
-        a: 'Oui, toutes les réparations bénéficient d’une garantie sur la pièce remplacée et la main-d’œuvre (hors casse, choc ou oxydation ultérieure).'
-      },
-      {
-        q: 'Où se déroulent les réparations ?',
-        a: 'Les interventions se font uniquement sur rendez-vous à Nice et dans les alentours. Contactez-nous par formulaire, téléphone ou WhatsApp pour convenir d’un créneau.'
-      },
-      {
-        q: 'Quels moyens de paiement acceptez-vous ?',
-        a: 'Le règlement de l’acompte et du solde peut se faire en espèces ou par virement instantané / solution de paiement convenu ensemble lors de la prise de rendez-vous.'
-      }
+    const avisData = [
+      { texte: '« Écran remplacé proprement et rapidement. DrPhone est sérieux, transparent sur les prix et de bon conseil. Je recommande ! »', auteur: 'Lucas M. — Nice' },
+      { texte: '« Batterie changée sur mon téléphone, il tient à nouveau toute la journée. Pièce commandée vite et communication au top. »', auteur: 'Sarah B. — Saint-Laurent-du-Var' },
+      { texte: '« Travail très soigné sur une vitre arrière fissurée. Tarif annoncé dès le départ et respecté à l’euro près. »', auteur: 'Karim D. — Cagnes-sur-Mer' }
     ];
+
+    const faqData = [
+      { q: 'Pourquoi demandez-vous un acompte avant la réparation ?', a: 'Je n’ai pas toutes les pièces en stock en permanence. Pour éviter les commandes annulées et commander exactement la bonne pièce pour votre modèle, un acompte est obligatoire avant toute commande.' },
+      { q: 'Quel est le délai pour recevoir une pièce ?', a: 'Une fois l’acompte validé, la pièce est généralement reçue sous 24 à 72 heures ouvrées selon le fournisseur et le modèle. Nous fixons ensuite le rendez-vous pour l’intervention.' },
+      { q: 'Les réparations sont-elles garanties ?', a: 'Oui, toutes les réparations bénéficient d’une garantie sur la pièce remplacée et la main-d’œuvre (hors casse, choc ou oxydation ultérieure).' },
+      { q: 'Où se déroulent les réparations ?', a: 'Les interventions se font uniquement sur rendez-vous à Nice et dans les alentours. Contactez-nous par formulaire, téléphone ou WhatsApp pour convenir d’un créneau.' },
+      { q: 'Quels moyens de paiement acceptez-vous ?', a: 'Le règlement de l’acompte et du solde peut se faire en espèces ou par virement instantané / solution de paiement convenu ensemble lors de la prise de rendez-vous.' }
+    ];
+
+    function renderModelSelect() {
+      const select = document.getElementById('model-select');
+      const currentVal = select.value;
+      const groups = [
+        ['Série iPhone 18', ['iPhone 18 Pro Max', 'iPhone 18 Pro', 'iPhone 18 Plus', 'iPhone 18']],
+        ['Série iPhone 17', ['iPhone 17 Pro Max', 'iPhone 17 Pro', 'iPhone 17 Plus', 'iPhone 17']],
+        ['Série iPhone 16', ['iPhone 16 Pro Max', 'iPhone 16 Pro', 'iPhone 16 Plus', 'iPhone 16']],
+        ['Série iPhone 15', ['iPhone 15 Pro Max', 'iPhone 15 Pro', 'iPhone 15 Plus', 'iPhone 15']],
+        ['Série iPhone 14', ['iPhone 14 Pro Max', 'iPhone 14 Pro', 'iPhone 14 Plus', 'iPhone 14']],
+        ['Série iPhone 13', ['iPhone 13 Pro Max', 'iPhone 13 Pro', 'iPhone 13', 'iPhone 13 mini']],
+        ['Série iPhone 12', ['iPhone 12 Pro Max', 'iPhone 12 Pro', 'iPhone 12', 'iPhone 12 mini']],
+        ['Série iPhone 11', ['iPhone 11 Pro Max', 'iPhone 11 Pro', 'iPhone 11']],
+        ['Série iPhone X / XS / XR', ['iPhone XS Max', 'iPhone XS', 'iPhone XR', 'iPhone X']]
+      ];
+      select.innerHTML =
+        '<option value="" selected disabled>-- Choisissez votre modèle --</option>' +
+        groups.map(([label, models]) =>
+          `<optgroup label="${label}">${models.map(m => `<option value="${m}">${m}</option>`).join('')}</optgroup>`
+        ).join('');
+      if (currentVal) select.value = currentVal;
+    }
 
     function sanitizePromo(raw = {}) {
       const percent = Math.min(90, Math.max(1, Number(raw.percent) || 10));
@@ -619,25 +470,20 @@
 
     function syncPromoAdminInputs() {
       const activeEl = document.getElementById('promo-active');
-      const percentEl = document.getElementById('promo-percent');
-      const codeEl = document.getElementById('promo-code');
-      const colorEl = document.getElementById('promo-color');
-      const labelEl = document.getElementById('promo-label');
       if (!activeEl) return;
-
       activeEl.checked = promoData.active;
-      percentEl.value = promoData.percent;
-      codeEl.value = promoData.code;
-      colorEl.value = promoData.color;
-      labelEl.value = promoData.label;
+      document.getElementById('promo-percent').value = promoData.percent;
+      document.getElementById('promo-code').value = promoData.code;
+      document.getElementById('promo-color').value = promoData.color;
+      document.getElementById('promo-label').value = promoData.label;
     }
 
     function renderPromoBanner() {
       const banner = document.getElementById('promo-banner');
       if (!banner) return;
-
       if (!promoData.active) {
         banner.classList.add('hidden');
+        banner.innerHTML = '';
         return;
       }
 
@@ -646,22 +492,15 @@
       banner.innerHTML = `
         <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-2 gap-y-1 pr-6">
           <span>${promoData.label} : <strong class="font-bold">-${promoData.percent}% sur votre réparation</strong> avec le code</span>
-          <button id="copy-promo-code" type="button" title="Cliquer pour copier" class="inline-flex items-center gap-1 rounded-md border border-white/40 bg-white/15 px-2 py-0.5 font-mono text-xs font-bold tracking-wider text-white transition hover:bg-white/25">
-            ${promoData.code}
-          </button>
+          <button id="copy-promo-code" type="button" title="Cliquer pour copier" class="inline-flex items-center gap-1 rounded-md border border-white/40 bg-white/15 px-2 py-0.5 font-mono text-xs font-bold tracking-wider text-white transition hover:bg-white/25">${promoData.code}</button>
           <span id="promo-copied" class="hidden rounded bg-slate-950/75 px-1.5 py-0.5 text-[11px] font-semibold text-white">Copié !</span>
         </div>
         <button id="close-promo-banner" type="button" aria-label="Fermer le bandeau" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-white/80 transition hover:bg-white/15 hover:text-white">
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       `;
 
-      document.getElementById('close-promo-banner')?.addEventListener('click', () => {
-        banner.classList.add('hidden');
-      });
-
+      document.getElementById('close-promo-banner')?.addEventListener('click', () => banner.classList.add('hidden'));
       document.getElementById('copy-promo-code')?.addEventListener('click', async () => {
         const copiedEl = document.getElementById('promo-copied');
         try {
@@ -675,31 +514,28 @@
     }
 
     function watchPromoRealtime() {
-      onValue(ref(db, 'promo'), (snapshot) => {
-        if (snapshot.exists()) {
-          promoData = sanitizePromo(snapshot.val());
+      onValue(
+        ref(db, 'promo'),
+        (snapshot) => {
+          promoData = snapshot.exists() ? sanitizePromo(snapshot.val()) : { ...promoData, active: false };
+          renderPromoBanner();
+          syncPromoAdminInputs();
+          renderTarifs();
+        },
+        () => {
+          promoData.active = false;
+          renderPromoBanner();
+          syncPromoAdminInputs();
+          renderTarifs();
         }
-        renderPromoBanner();
-        syncPromoAdminInputs();
-        renderTarifs();
-      });
+      );
     }
 
     async function loadTarifs() {
       try {
         const snapshot = await get(ref(db, 'tarifs'));
-        if (snapshot.exists()) {
-          tarifsData = { ...tarifsData, ...snapshot.val() };
-        } else {
-          const res = await fetch('tarifs.json?t=' + Date.now());
-          if (res.ok) {
-            const data = await res.json();
-            tarifsData = { ...tarifsData, ...data };
-          }
-        }
-      } catch (e) {
-        // Fallback silencieux sur tarifsData par défaut
-      }
+        if (snapshot.exists()) tarifsData = { ...tarifsData, ...snapshot.val() };
+      } catch (e) {}
       renderTarifs();
       if (currentUser) renderAdminTable();
     }
@@ -707,13 +543,8 @@
     function renderTarifs() {
       const model = document.getElementById('model-select').value;
       const grid = document.getElementById('tarifs-grid');
-
       if (!model) {
-        grid.innerHTML = `
-          <div class="col-span-full rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 p-10 text-center text-slate-400">
-            Sélectionnez votre modèle d’iPhone dans la liste ci-dessus pour afficher nos tarifs.
-          </div>
-        `;
+        grid.innerHTML = '<div class="col-span-full rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 p-10 text-center text-slate-400">Sélectionnez votre modèle d’iPhone dans la liste ci-dessus pour afficher nos tarifs.</div>';
         return;
       }
 
@@ -729,26 +560,30 @@
               <p class="mt-1 text-sm text-slate-400">${cat.desc}</p>
               <p class="mt-5 text-3xl font-extrabold text-emerald-400">${value}</p>
             </div>
-            <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank" rel="noopener"
-               class="mt-6 block w-full rounded-xl bg-blue-600/20 py-2.5 text-center text-sm font-semibold text-blue-300 transition hover:bg-blue-600 hover:text-white">
-              Réserver sur WhatsApp
-            </a>
+            <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank" rel="noopener" class="mt-6 block w-full rounded-xl bg-blue-600/20 py-2.5 text-center text-sm font-semibold text-blue-300 transition hover:bg-blue-600 hover:text-white">Réserver sur WhatsApp</a>
           </div>
         `;
       }).join('');
     }
 
+    function renderAvis() {
+      document.getElementById('avis-container').innerHTML = avisData.map(a => `
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6">
+          <div class="mb-3 text-amber-400">★★★★★</div>
+          <p class="text-sm leading-relaxed text-slate-300">${a.texte}</p>
+          <p class="mt-4 text-sm font-semibold text-white">${a.auteur}</p>
+        </div>
+      `).join('');
+    }
+
     function renderFaq() {
-      const container = document.getElementById('faq-container');
-      container.innerHTML = faqData.map((item, idx) => `
+      document.getElementById('faq-container').innerHTML = faqData.map((item, idx) => `
         <div class="rounded-2xl border border-slate-800 bg-slate-900/80">
           <button type="button" onclick="toggleFaq(${idx})" class="flex w-full items-center justify-between px-6 py-4 text-left font-semibold text-white">
             <span>${item.q}</span>
             <span id="faq-icon-${idx}" class="ml-4 text-xl text-emerald-400 transition-transform">+</span>
           </button>
-          <div id="faq-body-${idx}" class="hidden border-t border-slate-800/80 px-6 py-4 text-sm leading-relaxed text-slate-300">
-            ${item.a}
-          </div>
+          <div id="faq-body-${idx}" class="hidden border-t border-slate-800/80 px-6 py-4 text-sm leading-relaxed text-slate-300">${item.a}</div>
         </div>
       `).join('');
     }
@@ -761,13 +596,8 @@
       icon.textContent = isHidden ? '−' : '+';
     };
 
-    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-      document.getElementById('mobile-menu').classList.toggle('hidden');
-    });
-    document.querySelectorAll('.mobile-link').forEach(link => {
-      link.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
-    });
-
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => document.getElementById('mobile-menu').classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden')));
     document.getElementById('model-select').addEventListener('change', renderTarifs);
 
     document.getElementById('contact-form').addEventListener('submit', (e) => {
@@ -778,68 +608,37 @@
       const modele = document.getElementById('c-modele').value;
       const message = document.getElementById('c-message').value;
       const promoLine = promoData.active ? `Code promo : ${promoData.code} (-${promoData.percent}%)\n` : '';
-
       const subject = encodeURIComponent(`Demande DrPhone — ${modele} (${nom})`);
-      const body = encodeURIComponent(
-        `Nom : ${nom}\nTéléphone : ${tel}\nEmail : ${email}\nModèle / Panne : ${modele}\n${promoLine}\nMessage :\n${message}`
-      );
+      const body = encodeURIComponent(`Nom : ${nom}\nTéléphone : ${tel}\nEmail : ${email}\nModèle / Panne : ${modele}\n${promoLine}\nMessage :\n${message}`);
       window.location.href = `mailto:drphone06@gmail.com?subject=${subject}&body=${body}`;
     });
 
-    // ==================== MODALE COMPARATEUR ÉCRAN ====================
     const compareModal = document.getElementById('screen-compare-modal');
-    const openCompareBtn = document.getElementById('open-screen-compare');
-    const closeCompareBtns = [
-      document.getElementById('close-screen-compare'),
-      document.getElementById('close-screen-compare-btn')
-    ];
+    const openCompareModal = () => { compareModal.classList.remove('hidden'); compareModal.classList.add('flex'); document.body.classList.add('overflow-hidden'); };
+    const closeCompareModal = () => { compareModal.classList.add('hidden'); compareModal.classList.remove('flex'); document.body.classList.remove('overflow-hidden'); };
+    document.getElementById('open-screen-compare').addEventListener('click', openCompareModal);
+    document.getElementById('close-screen-compare').addEventListener('click', closeCompareModal);
+    document.getElementById('close-screen-compare-btn').addEventListener('click', closeCompareModal);
+    compareModal.addEventListener('click', (e) => { if (e.target === compareModal) closeCompareModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !compareModal.classList.contains('hidden')) closeCompareModal(); });
 
-    function openCompareModal() {
-      compareModal.classList.remove('hidden');
-      compareModal.classList.add('flex');
-      document.body.classList.add('overflow-hidden');
-    }
-
-    function closeCompareModal() {
-      compareModal.classList.add('hidden');
-      compareModal.classList.remove('flex');
-      document.body.classList.remove('overflow-hidden');
-    }
-
-    openCompareBtn.addEventListener('click', openCompareModal);
-    closeCompareBtns.forEach(btn => btn.addEventListener('click', closeCompareModal));
-    compareModal.addEventListener('click', (e) => {
-      if (e.target === compareModal) closeCompareModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !compareModal.classList.contains('hidden')) {
-        closeCompareModal();
-      }
-    });
-
-    // ==================== AUTH & ADMINISTRATEUR (FIREBASE) ====================
     function showAdminView() {
-      const publicSite = document.getElementById('public-site');
+      document.getElementById('public-site').classList.add('hidden');
       const loginView = document.getElementById('admin-login');
       const panelView = document.getElementById('admin-panel');
-
-      publicSite.classList.add('hidden');
       if (currentUser) {
-        loginView.classList.add('hidden');
-        loginView.classList.remove('flex');
+        loginView.classList.add('hidden'); loginView.classList.remove('flex');
         panelView.classList.remove('hidden');
         syncPromoAdminInputs();
         renderAdminTable();
       } else {
         panelView.classList.add('hidden');
-        loginView.classList.remove('hidden');
-        loginView.classList.add('flex');
+        loginView.classList.remove('hidden'); loginView.classList.add('flex');
       }
     }
 
     function showPublicSite() {
-      document.getElementById('admin-login').classList.add('hidden');
-      document.getElementById('admin-login').classList.remove('flex');
+      document.getElementById('admin-login').classList.add('hidden'); document.getElementById('admin-login').classList.remove('flex');
       document.getElementById('admin-panel').classList.add('hidden');
       document.getElementById('public-site').classList.remove('hidden');
       renderPromoBanner();
@@ -848,9 +647,7 @@
 
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
-      if (window.location.hash === '#administrateur') {
-        showAdminView();
-      }
+      if (window.location.hash === '#administrateur') showAdminView();
     });
 
     document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
@@ -859,11 +656,7 @@
       const pass = document.getElementById('admin-pass').value;
       const err = document.getElementById('admin-login-error');
       const btn = document.getElementById('admin-login-submit');
-
-      btn.disabled = true;
-      btn.textContent = 'Connexion...';
-      err.classList.add('hidden');
-
+      btn.disabled = true; btn.textContent = 'Connexion...'; err.classList.add('hidden');
       try {
         await signInWithEmailAndPassword(auth, email, pass);
         document.getElementById('admin-pass').value = '';
@@ -871,21 +664,12 @@
         err.textContent = 'Email ou mot de passe incorrect (ou compte non créé dans Firebase Authentication).';
         err.classList.remove('hidden');
       } finally {
-        btn.disabled = false;
-        btn.textContent = 'Se connecter';
+        btn.disabled = false; btn.textContent = 'Se connecter';
       }
     });
 
-    document.getElementById('admin-login-cancel').addEventListener('click', () => {
-      window.location.hash = '';
-      showPublicSite();
-    });
-
-    document.getElementById('admin-logout').addEventListener('click', async () => {
-      await signOut(auth);
-      document.getElementById('admin-pass').value = '';
-      showAdminView();
-    });
+    document.getElementById('admin-login-cancel').addEventListener('click', () => { window.location.hash = ''; showPublicSite(); });
+    document.getElementById('admin-logout').addEventListener('click', async () => { await signOut(auth); document.getElementById('admin-pass').value = ''; showAdminView(); });
 
     function renderAdminTable() {
       const tbody = document.getElementById('admin-tbody');
@@ -896,8 +680,7 @@
             <td class="px-4 py-2.5 font-medium text-white">${model}</td>
             ${categories.map(c => `
               <td class="px-4 py-2.5">
-                <input type="text" data-model="${model}" data-key="${c.key}" value="${p[c.key] || ''}"
-                  class="admin-price-input w-28 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-sm text-emerald-300 outline-none focus:border-blue-500" />
+                <input type="text" data-model="${model}" data-key="${c.key}" value="${p[c.key] || ''}" class="admin-price-input w-28 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-sm text-emerald-300 outline-none focus:border-blue-500" />
               </td>
             `).join('')}
           </tr>
@@ -930,7 +713,6 @@
         color: document.getElementById('promo-color').value,
         label: document.getElementById('promo-label').value
       });
-
       try {
         await set(ref(db, 'promo'), nextPromo);
         promoData = nextPromo;
@@ -959,33 +741,18 @@
       const blob = new Blob([JSON.stringify(tarifsData, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = 'tarifs.json';
-      a.click();
+      a.href = url; a.download = 'tarifs.json'; a.click();
       URL.revokeObjectURL(url);
       setAdminStatus('📥 Sauvegarde tarifs.json téléchargée.', true);
     });
 
-    document.getElementById('admin-back-site').addEventListener('click', () => {
-      window.location.hash = '';
-      showPublicSite();
-    });
+    document.getElementById('admin-back-site').addEventListener('click', () => { window.location.hash = ''; showPublicSite(); });
 
-    function checkHash() {
-      if (window.location.hash === '#administrateur') {
-        showAdminView();
-      } else {
-        showPublicSite();
-      }
-    }
+    const checkHash = () => (window.location.hash === '#administrateur' ? showAdminView() : showPublicSite());
     window.addEventListener('hashchange', checkHash);
-    document.addEventListener('keydown', (e) => {
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
-        e.preventDefault();
-        window.location.hash = '#administrateur';
-      }
-    });
 
+    renderModelSelect();
+    renderAvis();
     renderFaq();
     loadTarifs();
     watchPromoRealtime();
