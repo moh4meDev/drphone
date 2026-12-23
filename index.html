@@ -266,18 +266,18 @@
     <form id="admin-login-form" class="w-full max-w-sm space-y-4 rounded-2xl border border-slate-800 bg-slate-900/90 p-6 shadow-xl">
       <div>
         <h1 class="text-xl font-bold text-white">Connexion Dr<span class="text-emerald-400">Phone</span></h1>
-        <p class="mt-1 text-xs text-slate-400">Accès réservé à l’administration des tarifs.</p>
+        <p class="mt-1 text-xs text-slate-400">Connectez-vous avec votre compte administrateur Firebase.</p>
       </div>
       <div>
-        <label for="admin-user" class="mb-1 block text-xs font-medium text-slate-400">Utilisateur</label>
-        <input id="admin-user" type="text" required autocomplete="username" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white outline-none focus:border-blue-500" />
+        <label for="admin-email" class="mb-1 block text-xs font-medium text-slate-400">Adresse email</label>
+        <input id="admin-email" type="email" required autocomplete="username" placeholder="drphone06@gmail.com" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white outline-none focus:border-blue-500" />
       </div>
       <div>
         <label for="admin-pass" class="mb-1 block text-xs font-medium text-slate-400">Mot de passe</label>
         <input id="admin-pass" type="password" required autocomplete="current-password" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white outline-none focus:border-blue-500" />
       </div>
-      <p id="admin-login-error" class="hidden text-xs text-red-400">Identifiants incorrects.</p>
-      <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-95">
+      <p id="admin-login-error" class="hidden text-xs text-red-400"></p>
+      <button type="submit" id="admin-login-submit" class="w-full rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-95">
         Se connecter
       </button>
       <button id="admin-login-cancel" type="button" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2 text-xs font-medium text-slate-300 transition hover:bg-slate-800">
@@ -292,14 +292,14 @@
       <div class="flex flex-col justify-between gap-4 border-b border-slate-800 pb-6 sm:flex-row sm:items-center">
         <div>
           <h1 class="text-2xl font-bold text-white">Dr<span class="text-emerald-400">Phone</span> — Administration des tarifs</h1>
-          <p class="mt-1 text-sm text-slate-400">Modifiez vos prix par modèle puis enregistrez via PHP (XAMPP) ou téléchargez <code class="text-emerald-300">tarifs.json</code> (GitHub Pages).</p>
+          <p class="mt-1 text-sm text-slate-400">Modifiez vos prix par modèle puis cliquez sur <strong class="text-emerald-400">Enregistrer (Firebase)</strong> pour mettre à jour le site en direct.</p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button id="admin-save-php" type="button" class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500">
-            Enregistrer (XAMPP / PHP)
+          <button id="admin-save-firebase" type="button" class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500">
+            Enregistrer (Firebase)
           </button>
           <button id="admin-download-json" type="button" class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-500">
-            Télécharger tarifs.json
+            Sauvegarde JSON
           </button>
           <button id="admin-logout" type="button" class="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-sm font-semibold text-amber-300 transition hover:bg-amber-500/20">
             Déconnexion
@@ -330,11 +330,32 @@
     </div>
   </div>
 
-  <script>
+  <!-- Firebase SDK (compat pour garder un seul fichier HTML simple) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import { getDatabase, ref, get, set } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBUjHMfaeLNOcpB3Udh4DBuCS6eqlA-_j0",
+      authDomain: "drphone-website.firebaseapp.com",
+      databaseURL: "https://drphone-website-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "drphone-website",
+      storageBucket: "drphone-website.firebasestorage.app",
+      messagingSenderId: "232283161978",
+      appId: "1:232283161978:web:3c368296e834d2667fc2c3",
+      measurementId: "G-W9L75BXTBL"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    getAnalytics(app);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
     const WHATSAPP_NUMBER = '33767912601';
-    const ADMIN_USER = 'admin';
-    const ADMIN_PASS = 'admin';
-    const ADMIN_SESSION_KEY = 'drphone_admin_auth_v1';
+
+    let currentUser = null;
 
     let tarifsData = {
       'iPhone 18 Pro Max': { ecranStandard: '290 €', ecranPremium: '420 €', batterie: '120 €', vitreArriere: '210 €', petitePiece: '140 €' },
@@ -405,16 +426,24 @@
       }
     ];
 
-    async function loadTarifsJson() {
+    // Charger les tarifs depuis Firebase (fallback sur tarifs.json puis valeurs par défaut)
+    async function loadTarifs() {
       try {
-        const res = await fetch('tarifs.json?t=' + Date.now());
-        if (res.ok) {
-          const data = await res.json();
-          tarifsData = { ...tarifsData, ...data };
+        const snapshot = await get(ref(db, 'tarifs'));
+        if (snapshot.exists()) {
+          tarifsData = { ...tarifsData, ...snapshot.val() };
+        } else {
+          const res = await fetch('tarifs.json?t=' + Date.now());
+          if (res.ok) {
+            const data = await res.json();
+            tarifsData = { ...tarifsData, ...data };
+          }
         }
-      } catch (e) {}
+      } catch (e) {
+        // Fallback silencieux sur tarifsData par défaut
+      }
       renderTarifs();
-      if (isAdminAuthenticated()) renderAdminTable();
+      if (currentUser) renderAdminTable();
     }
 
     function renderTarifs() {
@@ -488,18 +517,14 @@
       window.location.href = `mailto:drphone06@gmail.com?subject=${subject}&body=${body}`;
     });
 
-    // ==================== AUTH & ADMINISTRATEUR ====================
-    function isAdminAuthenticated() {
-      return sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
-    }
-
+    // ==================== AUTH & ADMINISTRATEUR (FIREBASE) ====================
     function showAdminView() {
       const publicSite = document.getElementById('public-site');
       const loginView = document.getElementById('admin-login');
       const panelView = document.getElementById('admin-panel');
 
       publicSite.classList.add('hidden');
-      if (isAdminAuthenticated()) {
+      if (currentUser) {
         loginView.classList.add('hidden');
         loginView.classList.remove('flex');
         panelView.classList.remove('hidden');
@@ -519,19 +544,33 @@
       renderTarifs();
     }
 
-    document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (window.location.hash === '#administrateur') {
+        showAdminView();
+      }
+    });
+
+    document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const user = document.getElementById('admin-user').value.trim();
+      const email = document.getElementById('admin-email').value.trim();
       const pass = document.getElementById('admin-pass').value;
       const err = document.getElementById('admin-login-error');
+      const btn = document.getElementById('admin-login-submit');
 
-      if (user === ADMIN_USER && pass === ADMIN_PASS) {
-        sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
-        err.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Connexion...';
+      err.classList.add('hidden');
+
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
         document.getElementById('admin-pass').value = '';
-        showAdminView();
-      } else {
+      } catch (error) {
+        err.textContent = 'Email ou mot de passe incorrect (ou compte non créé dans Firebase Authentication).';
         err.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Se connecter';
       }
     });
 
@@ -540,9 +579,8 @@
       showPublicSite();
     });
 
-    document.getElementById('admin-logout').addEventListener('click', () => {
-      sessionStorage.removeItem(ADMIN_SESSION_KEY);
-      document.getElementById('admin-user').value = '';
+    document.getElementById('admin-logout').addEventListener('click', async () => {
+      await signOut(auth);
       document.getElementById('admin-pass').value = '';
       showAdminView();
     });
@@ -581,28 +619,19 @@
       el.classList.remove('hidden');
     }
 
-    document.getElementById('admin-save-php').addEventListener('click', async () => {
-      if (!isAdminAuthenticated()) return showAdminView();
+    document.getElementById('admin-save-firebase').addEventListener('click', async () => {
+      if (!currentUser) return showAdminView();
       try {
-        const res = await fetch('save-tarifs.php', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(tarifsData)
-        });
-        const data = await res.json();
-        if (res.ok && data.status === 'ok') {
-          setAdminStatus('✅ tarifs.json a été mis à jour sur le serveur XAMPP !', true);
-          renderTarifs();
-        } else {
-          setAdminStatus('❌ Erreur : ' + (data.message || 'Impossible de sauvegarder via PHP.'), false);
-        }
+        await set(ref(db, 'tarifs'), tarifsData);
+        setAdminStatus('✅ Tarifs enregistrés sur Firebase ! Tous vos clients voient les nouveaux prix en direct.', true);
+        renderTarifs();
       } catch (e) {
-        setAdminStatus('❌ PHP non détecté (normal sur GitHub Pages). Utilise « Télécharger tarifs.json ».', false);
+        setAdminStatus('❌ Erreur Firebase : ' + e.message, false);
       }
     });
 
     document.getElementById('admin-download-json').addEventListener('click', () => {
-      if (!isAdminAuthenticated()) return showAdminView();
+      if (!currentUser) return showAdminView();
       const blob = new Blob([JSON.stringify(tarifsData, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -610,7 +639,7 @@
       a.download = 'tarifs.json';
       a.click();
       URL.revokeObjectURL(url);
-      setAdminStatus('📥 Fichier tarifs.json téléchargé ! Remplace-le sur GitHub pour mettre à jour le site.', true);
+      setAdminStatus('📥 Sauvegarde tarifs.json téléchargée.', true);
     });
 
     document.getElementById('admin-back-site').addEventListener('click', () => {
@@ -634,7 +663,7 @@
     });
 
     renderFaq();
-    loadTarifsJson();
+    loadTarifs();
     checkHash();
   </script>
 </body>
