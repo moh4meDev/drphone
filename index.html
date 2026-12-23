@@ -99,6 +99,7 @@
         <div class="mx-auto mt-8 max-w-md">
           <label for="model-select" class="mb-2 block text-sm font-medium text-slate-300">Choisir votre modèle</label>
           <select id="model-select" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm font-medium text-white outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20">
+          <option value="" selected disabled>-- Choisissez votre modèle --</option>
             <optgroup label="Série iPhone 18">
               <option value="iPhone 18 Pro Max">iPhone 18 Pro Max</option>
               <option value="iPhone 18 Pro">iPhone 18 Pro</option>
@@ -112,7 +113,7 @@
               <option value="iPhone 17">iPhone 17</option>
             </optgroup>
             <optgroup label="Série iPhone 16">
-              <option value="iPhone 16 Pro Max" selected>iPhone 16 Pro Max</option>
+              <option value="iPhone 16 Pro Max">iPhone 16 Pro Max</option>
               <option value="iPhone 16 Pro">iPhone 16 Pro</option>
               <option value="iPhone 16 Plus">iPhone 16 Plus</option>
               <option value="iPhone 16">iPhone 16</option>
@@ -446,29 +447,38 @@
       if (currentUser) renderAdminTable();
     }
 
-    function renderTarifs() {
-      const model = document.getElementById('model-select').value;
-      const prix = tarifsData[model] || {};
-      const grid = document.getElementById('tarifs-grid');
+function renderTarifs() {
+  const model = document.getElementById('model-select').value;
+  const grid = document.getElementById('tarifs-grid');
 
-      grid.innerHTML = categories.map(cat => {
-        const value = prix[cat.key] || 'Sur devis';
-        const msg = encodeURIComponent(`Bonjour DrPhone, je souhaite un rendez-vous pour : ${model} — ${cat.label} (${value}).`);
-        return `
-          <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/80 p-6 transition hover:border-blue-500/50">
-            <div>
-              <h3 class="text-lg font-bold text-white">${cat.label}</h3>
-              <p class="mt-1 text-sm text-slate-400">${cat.desc}</p>
-              <p class="mt-5 text-3xl font-extrabold text-emerald-400">${value}</p>
-            </div>
-            <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank" rel="noopener"
-               class="mt-6 block w-full rounded-xl bg-blue-600/20 py-2.5 text-center text-sm font-semibold text-blue-300 transition hover:bg-blue-600 hover:text-white">
-              Réserver sur WhatsApp
-            </a>
-          </div>
-        `;
-      }).join('');
-    }
+  if (!model) {
+    grid.innerHTML = `
+      <div class="col-span-full rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 p-10 text-center text-slate-400">
+        Sélectionnez votre modèle d’iPhone dans la liste ci-dessus pour afficher nos tarifs.
+      </div>
+    `;
+    return;
+  }
+
+  const prix = tarifsData[model] || {};
+  grid.innerHTML = categories.map(cat => {
+    const value = prix[cat.key] || 'Sur devis';
+    const msg = encodeURIComponent(`Bonjour DrPhone, je souhaite un rendez-vous pour : ${model} — ${cat.label} (${value}).`);
+    return `
+      <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/80 p-6 transition hover:border-blue-500/50">
+        <div>
+          <h3 class="text-lg font-bold text-white">${cat.label}</h3>
+          <p class="mt-1 text-sm text-slate-400">${cat.desc}</p>
+          <p class="mt-5 text-3xl font-extrabold text-emerald-400">${value}</p>
+        </div>
+        <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank" rel="noopener"
+           class="mt-6 block w-full rounded-xl bg-blue-600/20 py-2.5 text-center text-sm font-semibold text-blue-300 transition hover:bg-blue-600 hover:text-white">
+          Réserver sur WhatsApp
+        </a>
+      </div>
+    `;
+  }).join('');
+}
 
     function renderFaq() {
       const container = document.getElementById('faq-container');
