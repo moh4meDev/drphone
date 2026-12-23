@@ -405,9 +405,9 @@
       <!-- Ajouter un nouveau modèle -->
       <div class="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5">
         <h2 class="text-base font-bold text-white">Ajouter un modèle</h2>
-        <p class="mt-0.5 text-xs text-zinc-400">Ajoutez un nouvel iPhone, Samsung, iPad, etc. Pensez à cliquer sur <strong class="text-emerald-400">Enregistrer (Firebase)</strong> ensuite.</p>
+        <p class="mt-0.5 text-xs text-zinc-400">Ajoutez un nouvel iPhone, Samsung, Honor, iPad, etc. Pensez à cliquer sur <strong class="text-emerald-400">Enregistrer (Firebase)</strong> ensuite.</p>
         <div class="mt-4 flex flex-col gap-3 sm:flex-row">
-          <input id="new-model-name" type="text" placeholder="Ex : Samsung Galaxy S24 ou iPad Air 5"
+          <input id="new-model-name" type="text" placeholder="Ex : Samsung Galaxy S24 ou Honor Magic 6"
             class="flex-1 rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm text-white outline-none focus:border-rose-500" />
           <button id="admin-add-model" type="button"
             class="rounded-xl bg-gradient-to-r from-rose-600 to-red-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-95">
@@ -535,9 +535,40 @@
           : `Série iPhone ${iphoneMatch[1]}`;
       }
       if (/^samsung/i.test(n)) return 'Samsung';
+      if (/^honor/i.test(n)) return 'Honor';
       if (/^ipad/i.test(n)) return 'iPad';
       if (/^xiaomi|redmi/i.test(n)) return 'Xiaomi / Redmi';
       return 'Autres modèles';
+    }
+
+    function getGroupOrder(label) {
+      const m = label.match(/^Série iPhone (\d+)/);
+      if (m) return 100 - Number(m[1]); // 18 en premier, puis 17, 16, ..., 11
+      if (label === 'Série iPhone X / XS / XR') return 99;
+      if (label === 'Samsung') return 200;
+      if (label === 'Honor') return 201;
+      if (label === 'iPad') return 202;
+      if (label === 'Xiaomi / Redmi') return 203;
+      return 999; // Autres modèles tout en bas
+    }
+
+    function getModelOrder(name) {
+      const n = name.toLowerCase();
+      if (n.includes('pro max')) return 1;
+      if (n.includes('pro')) return 2;
+      if (n.includes('plus')) return 3;
+      if (n.includes('mini')) return 5;
+      return 4; // modèle standard
+    }
+
+    function sortModelsList(models) {
+      return [...models].sort((a, b) => {
+        const gDiff = getGroupOrder(getModelGroup(a)) - getGroupOrder(getModelGroup(b));
+        if (gDiff !== 0) return gDiff;
+        const mDiff = getModelOrder(a) - getModelOrder(b);
+        if (mDiff !== 0) return mDiff;
+        return a.localeCompare(b, 'fr');
+      });
     }
 
     function renderModelSelect() {
@@ -551,11 +582,16 @@
         groupsMap[group].push(model);
       });
 
+      const sortedGroups = Object.entries(groupsMap).sort(
+        ([labelA], [labelB]) => getGroupOrder(labelA) - getGroupOrder(labelB)
+      );
+
       select.innerHTML =
         '<option value="" selected disabled>-- Choisissez votre modèle --</option>' +
-        Object.entries(groupsMap).map(([label, models]) =>
-          `<optgroup label="${label}">${models.map(m => `<option value="${m}">${m}</option>`).join('')}</optgroup>`
-        ).join('');
+        sortedGroups.map(([label, models]) => {
+          const sortedModels = sortModelsList(models);
+          return `<optgroup label="${label}">${sortedModels.map(m => `<option value="${m}">${m}</option>`).join('')}</optgroup>`;
+        }).join('');
 
       if (currentVal && tarifsData[currentVal]) {
         select.value = currentVal;
@@ -958,7 +994,8 @@
 
     function renderAdminTable() {
       const tbody = document.getElementById('admin-tbody');
-      tbody.innerHTML = Object.keys(tarifsData).map(model => {
+      const sortedModels = sortModelsList(Object.keys(tarifsData));
+      tbody.innerHTML = sortedModels.map(model => {
         const p = tarifsData[model];
         return `
           <tr>
