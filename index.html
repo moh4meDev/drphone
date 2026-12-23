@@ -431,6 +431,55 @@
 
       <div id="admin-status" class="mt-4 hidden rounded-xl border px-4 py-3 text-sm"></div>
 
+      <!-- Gestion du bandeau promo -->
+      <div class="mt-6 rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-white">Bandeau promotionnel</h2>
+            <p class="text-xs text-slate-400">Synchronisé en direct avec le site public, WhatsApp et le formulaire de contact.</p>
+          </div>
+          <label class="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-slate-200">
+            <input id="promo-active" type="checkbox" class="h-4 w-4 rounded border-slate-600 bg-slate-950 text-emerald-500 focus:ring-emerald-500" />
+            <span>Afficher le bandeau</span>
+          </label>
+        </div>
+
+        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <label for="promo-percent" class="mb-1 block text-xs font-medium text-slate-400">Réduction (%)</label>
+            <input id="promo-percent" type="number" min="1" max="90" step="1" placeholder="10"
+              class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label for="promo-code" class="mb-1 block text-xs font-medium text-slate-400">Code promo</label>
+            <input id="promo-code" type="text" maxlength="24" placeholder="NOEL27"
+              class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-sm uppercase text-emerald-300 outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label for="promo-color" class="mb-1 block text-xs font-medium text-slate-400">Couleur</label>
+            <select id="promo-color"
+              class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-blue-500">
+              <option value="rose">Rouge / Rose</option>
+              <option value="emerald">Émeraude</option>
+              <option value="blue">Bleu</option>
+              <option value="amber">Doré / Ambre</option>
+            </select>
+          </div>
+          <div>
+            <label for="promo-label" class="mb-1 block text-xs font-medium text-slate-400">Accroche (optionnel)</label>
+            <input id="promo-label" type="text" maxlength="60" placeholder="Offre spéciale"
+              class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-blue-500" />
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <button id="admin-save-promo" type="button" class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500">
+            Enregistrer le bandeau (Firebase)
+          </button>
+          <span id="promo-admin-feedback" class="text-xs text-slate-400"></span>
+        </div>
+      </div>
+
       <div id="admin-table-wrapper" class="mt-6 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/70">
         <table class="w-full min-w-[720px] text-left text-sm">
           <thead class="border-b border-slate-800 bg-slate-900 text-xs uppercase text-slate-400">
@@ -454,7 +503,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-    import { getDatabase, ref, get, set } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+    import { getDatabase, ref, get, set, onValue } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBUjHMfaeLNOcpB3Udh4DBuCS6eqlA-_j0",
@@ -475,6 +524,21 @@
     const WHATSAPP_NUMBER = '33767912601';
 
     let currentUser = null;
+
+    const PROMO_THEMES = {
+      rose: 'border-rose-500/30 bg-gradient-to-r from-rose-600/90 via-red-600/90 to-rose-600/90',
+      emerald: 'border-emerald-500/30 bg-gradient-to-r from-emerald-600/90 via-teal-600/90 to-emerald-600/90',
+      blue: 'border-blue-500/30 bg-gradient-to-r from-blue-600/90 via-indigo-600/90 to-blue-600/90',
+      amber: 'border-amber-400/40 bg-gradient-to-r from-amber-600/95 via-orange-600/95 to-amber-600/95'
+    };
+
+    let promoData = {
+      active: true,
+      percent: 10,
+      code: 'NOEL27',
+      color: 'rose',
+      label: '🎄 Offre de Noël'
+    };
 
     let tarifsData = {
       'iPhone 18 Pro Max': { ecranStandard: '290 €', ecranPremium: '420 €', batterie: '120 €', vitreArriere: '210 €', petitePiece: '140 €' },
@@ -545,6 +609,82 @@
       }
     ];
 
+    function sanitizePromo(raw = {}) {
+      const percent = Math.min(90, Math.max(1, Number(raw.percent) || 10));
+      const code = String(raw.code || 'NOEL27').trim().toUpperCase().replace(/\s+/g, '') || 'NOEL27';
+      const color = PROMO_THEMES[raw.color] ? raw.color : 'rose';
+      const label = String(raw.label || 'Offre spéciale').trim() || 'Offre spéciale';
+      return { active: Boolean(raw.active), percent, code, color, label };
+    }
+
+    function syncPromoAdminInputs() {
+      const activeEl = document.getElementById('promo-active');
+      const percentEl = document.getElementById('promo-percent');
+      const codeEl = document.getElementById('promo-code');
+      const colorEl = document.getElementById('promo-color');
+      const labelEl = document.getElementById('promo-label');
+      if (!activeEl) return;
+
+      activeEl.checked = promoData.active;
+      percentEl.value = promoData.percent;
+      codeEl.value = promoData.code;
+      colorEl.value = promoData.color;
+      labelEl.value = promoData.label;
+    }
+
+    function renderPromoBanner() {
+      const banner = document.getElementById('promo-banner');
+      if (!banner) return;
+
+      if (!promoData.active) {
+        banner.classList.add('hidden');
+        return;
+      }
+
+      const themeClasses = PROMO_THEMES[promoData.color] || PROMO_THEMES.rose;
+      banner.className = `relative border-b px-4 py-2.5 text-center text-xs font-medium text-white sm:text-sm ${themeClasses}`;
+      banner.innerHTML = `
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-2 gap-y-1 pr-6">
+          <span>${promoData.label} : <strong class="font-bold">-${promoData.percent}% sur votre réparation</strong> avec le code</span>
+          <button id="copy-promo-code" type="button" title="Cliquer pour copier" class="inline-flex items-center gap-1 rounded-md border border-white/40 bg-white/15 px-2 py-0.5 font-mono text-xs font-bold tracking-wider text-white transition hover:bg-white/25">
+            ${promoData.code}
+          </button>
+          <span id="promo-copied" class="hidden rounded bg-slate-950/75 px-1.5 py-0.5 text-[11px] font-semibold text-white">Copié !</span>
+        </div>
+        <button id="close-promo-banner" type="button" aria-label="Fermer le bandeau" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-white/80 transition hover:bg-white/15 hover:text-white">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      `;
+
+      document.getElementById('close-promo-banner')?.addEventListener('click', () => {
+        banner.classList.add('hidden');
+      });
+
+      document.getElementById('copy-promo-code')?.addEventListener('click', async () => {
+        const copiedEl = document.getElementById('promo-copied');
+        try {
+          await navigator.clipboard.writeText(promoData.code);
+          if (copiedEl) {
+            copiedEl.classList.remove('hidden');
+            setTimeout(() => copiedEl.classList.add('hidden'), 2000);
+          }
+        } catch (e) {}
+      });
+    }
+
+    function watchPromoRealtime() {
+      onValue(ref(db, 'promo'), (snapshot) => {
+        if (snapshot.exists()) {
+          promoData = sanitizePromo(snapshot.val());
+        }
+        renderPromoBanner();
+        syncPromoAdminInputs();
+        renderTarifs();
+      });
+    }
+
     async function loadTarifs() {
       try {
         const snapshot = await get(ref(db, 'tarifs'));
@@ -578,9 +718,10 @@
       }
 
       const prix = tarifsData[model] || {};
+      const promoSuffix = promoData.active ? ` avec le code ${promoData.code} (-${promoData.percent}%)` : '';
       grid.innerHTML = categories.map(cat => {
         const value = prix[cat.key] || 'Sur devis';
-        const msg = encodeURIComponent(`Bonjour DrPhone, je souhaite un rendez-vous pour : ${model} — ${cat.label} (${value}) avec le code NOEL27.`);
+        const msg = encodeURIComponent(`Bonjour DrPhone, je souhaite un rendez-vous pour : ${model} — ${cat.label} (${value})${promoSuffix}.`);
         return `
           <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/80 p-6 transition hover:border-blue-500/50">
             <div>
@@ -636,37 +777,14 @@
       const email = document.getElementById('c-email').value;
       const modele = document.getElementById('c-modele').value;
       const message = document.getElementById('c-message').value;
+      const promoLine = promoData.active ? `Code promo : ${promoData.code} (-${promoData.percent}%)\n` : '';
 
       const subject = encodeURIComponent(`Demande DrPhone — ${modele} (${nom})`);
       const body = encodeURIComponent(
-        `Nom : ${nom}\nTéléphone : ${tel}\nEmail : ${email}\nModèle / Panne : ${modele}\nCode promo : NOEL27\n\nMessage :\n${message}`
+        `Nom : ${nom}\nTéléphone : ${tel}\nEmail : ${email}\nModèle / Panne : ${modele}\n${promoLine}\nMessage :\n${message}`
       );
       window.location.href = `mailto:drphone06@gmail.com?subject=${subject}&body=${body}`;
     });
-
-    // ==================== BANDEAU PROMO ====================
-    const promoBanner = document.getElementById('promo-banner');
-    const closePromoBtn = document.getElementById('close-promo-banner');
-    const copyPromoBtn = document.getElementById('copy-promo-code');
-    const promoCopied = document.getElementById('promo-copied');
-
-    if (closePromoBtn && promoBanner) {
-      closePromoBtn.addEventListener('click', () => {
-        promoBanner.classList.add('hidden');
-      });
-    }
-
-    if (copyPromoBtn) {
-      copyPromoBtn.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText('NOEL27');
-          promoCopied.classList.remove('hidden');
-          setTimeout(() => promoCopied.classList.add('hidden'), 2000);
-        } catch (e) {
-          // Si le navigateur bloque le presse-papiers, pas de crash
-        }
-      });
-    }
 
     // ==================== MODALE COMPARATEUR ÉCRAN ====================
     const compareModal = document.getElementById('screen-compare-modal');
@@ -710,6 +828,7 @@
         loginView.classList.add('hidden');
         loginView.classList.remove('flex');
         panelView.classList.remove('hidden');
+        syncPromoAdminInputs();
         renderAdminTable();
       } else {
         panelView.classList.add('hidden');
@@ -723,6 +842,7 @@
       document.getElementById('admin-login').classList.remove('flex');
       document.getElementById('admin-panel').classList.add('hidden');
       document.getElementById('public-site').classList.remove('hidden');
+      renderPromoBanner();
       renderTarifs();
     }
 
@@ -801,6 +921,28 @@
       el.classList.remove('hidden');
     }
 
+    document.getElementById('admin-save-promo').addEventListener('click', async () => {
+      if (!currentUser) return showAdminView();
+      const nextPromo = sanitizePromo({
+        active: document.getElementById('promo-active').checked,
+        percent: document.getElementById('promo-percent').value,
+        code: document.getElementById('promo-code').value,
+        color: document.getElementById('promo-color').value,
+        label: document.getElementById('promo-label').value
+      });
+
+      try {
+        await set(ref(db, 'promo'), nextPromo);
+        promoData = nextPromo;
+        syncPromoAdminInputs();
+        renderPromoBanner();
+        renderTarifs();
+        setAdminStatus('✅ Bandeau promo mis à jour en direct sur Firebase.', true);
+      } catch (e) {
+        setAdminStatus('❌ Erreur Firebase (bandeau) : ' + e.message, false);
+      }
+    });
+
     document.getElementById('admin-save-firebase').addEventListener('click', async () => {
       if (!currentUser) return showAdminView();
       try {
@@ -844,8 +986,10 @@
       }
     });
 
+    renderPromoBanner();
     renderFaq();
     loadTarifs();
+    watchPromoRealtime();
     checkHash();
   </script>
 </body>
