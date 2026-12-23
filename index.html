@@ -347,10 +347,26 @@
         </div>
       </div>
 
+      <!-- Ajouter un nouveau modèle -->
+      <div class="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5">
+        <h2 class="text-base font-bold text-white">Ajouter un modèle</h2>
+        <p class="mt-0.5 text-xs text-zinc-400">Ajoutez un nouvel iPhone, Samsung, iPad, etc. Pensez à cliquer sur <strong class="text-emerald-400">Enregistrer (Firebase)</strong> ensuite.</p>
+        <div class="mt-4 flex flex-col gap-3 sm:flex-row">
+          <input id="new-model-name" type="text" placeholder="Ex : Samsung Galaxy S24 ou iPad Air 5"
+            class="flex-1 rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm text-white outline-none focus:border-rose-500" />
+          <button id="admin-add-model" type="button"
+            class="rounded-xl bg-gradient-to-r from-rose-600 to-red-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-95">
+            + Ajouter le modèle
+          </button>
+        </div>
+      </div>
+      
       <div id="admin-table-wrapper" class="mt-6 overflow-x-auto rounded-2xl border border-zinc-800 bg-zinc-900/70">
         <table class="w-full min-w-[720px] text-left text-sm">
           <thead class="border-b border-zinc-800 bg-zinc-900 text-xs uppercase text-zinc-400">
             <tr>
+              <th class="px-4 py-3">Autre panne / Petite pièce</th>
+              <th class="px-4 py-3 text-right">Action</th>
               <th class="px-4 py-3">Modèle</th>
               <th class="px-4 py-3">Écran Standard</th>
               <th class="px-4 py-3">Écran Premium</th>
@@ -457,26 +473,40 @@
       { q: 'Quels moyens de paiement acceptez-vous ?', a: 'Le règlement de l’acompte et du solde peut se faire en espèces ou par virement instantané / solution de paiement convenu ensemble lors de la prise de rendez-vous.' }
     ];
 
+    function getModelGroup(name) {
+      const n = name.trim();
+      const iphoneMatch = n.match(/^iPhone\s+(\d+|X)/i);
+      if (iphoneMatch) {
+        return iphoneMatch[1].toUpperCase() === 'X'
+          ? 'Série iPhone X / XS / XR'
+          : `Série iPhone ${iphoneMatch[1]}`;
+      }
+      if (/^samsung/i.test(n)) return 'Samsung';
+      if (/^ipad/i.test(n)) return 'iPad';
+      if (/^xiaomi|redmi/i.test(n)) return 'Xiaomi / Redmi';
+      return 'Autres modèles';
+    }
+
     function renderModelSelect() {
       const select = document.getElementById('model-select');
       const currentVal = select.value;
-      const groups = [
-        ['Série iPhone 18', ['iPhone 18 Pro Max', 'iPhone 18 Pro', 'iPhone 18 Plus', 'iPhone 18']],
-        ['Série iPhone 17', ['iPhone 17 Pro Max', 'iPhone 17 Pro', 'iPhone 17 Plus', 'iPhone 17']],
-        ['Série iPhone 16', ['iPhone 16 Pro Max', 'iPhone 16 Pro', 'iPhone 16 Plus', 'iPhone 16']],
-        ['Série iPhone 15', ['iPhone 15 Pro Max', 'iPhone 15 Pro', 'iPhone 15 Plus', 'iPhone 15']],
-        ['Série iPhone 14', ['iPhone 14 Pro Max', 'iPhone 14 Pro', 'iPhone 14 Plus', 'iPhone 14']],
-        ['Série iPhone 13', ['iPhone 13 Pro Max', 'iPhone 13 Pro', 'iPhone 13', 'iPhone 13 mini']],
-        ['Série iPhone 12', ['iPhone 12 Pro Max', 'iPhone 12 Pro', 'iPhone 12', 'iPhone 12 mini']],
-        ['Série iPhone 11', ['iPhone 11 Pro Max', 'iPhone 11 Pro', 'iPhone 11']],
-        ['Série iPhone X / XS / XR', ['iPhone XS Max', 'iPhone XS', 'iPhone XR', 'iPhone X']]
-      ];
+      const groupsMap = {};
+
+      Object.keys(tarifsData).forEach((model) => {
+        const group = getModelGroup(model);
+        if (!groupsMap[group]) groupsMap[group] = [];
+        groupsMap[group].push(model);
+      });
+
       select.innerHTML =
         '<option value="" selected disabled>-- Choisissez votre modèle --</option>' +
-        groups.map(([label, models]) =>
+        Object.entries(groupsMap).map(([label, models]) =>
           `<optgroup label="${label}">${models.map(m => `<option value="${m}">${m}</option>`).join('')}</optgroup>`
         ).join('');
-      if (currentVal) select.value = currentVal;
+
+      if (currentVal && tarifsData[currentVal]) {
+        select.value = currentVal;
+      }
     }
 
     function sanitizePromo(raw = {}) {
@@ -585,6 +615,7 @@
         const snapshot = await get(ref(db, 'tarifs'));
         if (snapshot.exists()) tarifsData = { ...tarifsData, ...snapshot.val() };
       } catch (e) {}
+      renderModelSelect();
       renderTarifs();
       if (currentUser) renderAdminTable();
     }
@@ -773,12 +804,17 @@
         const p = tarifsData[model];
         return `
           <tr>
-            <td class="px-4 py-2.5 font-medium text-white">${model}</td>
+            <td class="px-4 py-2.5 font-medium text-white whitespace-nowrap">${model}</td>
             ${categories.map(c => `
               <td class="px-4 py-2.5">
                 <input type="text" data-model="${model}" data-key="${c.key}" value="${p[c.key] || ''}" class="admin-price-input w-28 rounded-lg border border-zinc-700 bg-zinc-950 px-2.5 py-1.5 text-sm text-zinc-100 outline-none focus:border-rose-500" />
               </td>
             `).join('')}
+            <td class="px-4 py-2.5 text-right">
+              <button type="button" data-delete-model="${model}" class="admin-delete-model rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1.5 text-xs font-semibold text-red-400 transition hover:bg-red-500 hover:text-white">
+                Supprimer
+              </button>
+            </td>
           </tr>
         `;
       }).join('');
@@ -789,6 +825,18 @@
           const k = e.target.getAttribute('data-key');
           if (!tarifsData[m]) tarifsData[m] = {};
           tarifsData[m][k] = e.target.value;
+        });
+      });
+
+      document.querySelectorAll('.admin-delete-model').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const m = e.currentTarget.getAttribute('data-delete-model');
+          if (!confirm(`Supprimer le modèle « ${m} » ?\nPensez à enregistrer sur Firebase pour valider.`)) return;
+          delete tarifsData[m];
+          renderAdminTable();
+          renderModelSelect();
+          renderTarifs();
+          setAdminStatus(`🗑️ Modèle « ${m} » retiré. Cliquez sur Enregistrer (Firebase) pour sauvegarder.`, true);
         });
       });
     }
@@ -830,6 +878,29 @@
       } catch (e) {
         setAdminStatus('❌ Erreur Firebase : ' + e.message, false);
       }
+    });
+
+    document.getElementById('admin-add-model').addEventListener('click', () => {
+      if (!currentUser) return showAdminView();
+      const input = document.getElementById('new-model-name');
+      const name = input.value.trim();
+      if (!name) return;
+      if (tarifsData[name]) {
+        setAdminStatus(`⚠️ Le modèle « ${name} » existe déjà.`, false);
+        return;
+      }
+
+      tarifsData[name] = {
+        ecranStandard: 'SUR DEVIS',
+        ecranPremium: 'SUR DEVIS',
+        batterie: 'SUR DEVIS',
+        vitreArriere: 'SUR DEVIS',
+        petitePiece: 'SUR DEVIS'
+      };
+      input.value = '';
+      renderAdminTable();
+      renderModelSelect();
+      setAdminStatus(`✅ « ${name} » ajouté ! Remplissez les prix puis cliquez sur Enregistrer (Firebase).`, true);
     });
 
     document.getElementById('admin-download-json').addEventListener('click', () => {
