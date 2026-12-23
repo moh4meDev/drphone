@@ -60,7 +60,7 @@
   <div id="public-site">
 
     <!-- BANDEAU PROMO -->
-    <div id="promo-banner" class="relative border-b border-rose-500/30 bg-gradient-to-r from-rose-600/90 via-red-600/90 to-rose-600/90 px-4 py-2.5 text-center text-xs font-medium text-white sm:text-sm">
+    <div id="promo-banner" class="hidden relative border-b px-4 py-2.5 text-center text-xs font-medium text-white sm:text-sm"></div>
       <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-2 gap-y-1 pr-6">
         <span>🎄 Offre de Noël : <strong class="font-bold">-10% sur votre réparation</strong> avec le code</span>
         <button id="copy-promo-code" type="button" title="Cliquer pour copier" class="inline-flex items-center gap-1 rounded-md border border-white/40 bg-white/15 px-2 py-0.5 font-mono text-xs font-bold tracking-wider text-white transition hover:bg-white/25">
@@ -533,7 +533,7 @@
     };
 
     let promoData = {
-      active: true,
+      active: false,
       percent: 10,
       code: 'NOEL27',
       color: 'rose',
@@ -986,7 +986,6 @@
       }
     });
 
-    renderPromoBanner();
     renderFaq();
     loadTarifs();
     watchPromoRealtime();
