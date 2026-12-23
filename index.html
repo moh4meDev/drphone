@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr" class="scroll-smooth">
 <head>
-<meta charset="UTF-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Réparation iPhone à Nice — Écran, Batterie, Vitre arrière | DrPhone</title>
   <meta name="description" content="DrPhone : réparation d'iPhone rapide, soignée et garantie à Nice et alentours (Saint-Laurent-du-Var, Cagnes-sur-Mer). Écran Standard ou Premium, batterie, vitre arrière. Intervention sur rendez-vous." />
@@ -58,6 +58,22 @@
 
   <!-- ==================== SITE PUBLIC ==================== -->
   <div id="public-site">
+
+    <!-- BANDEAU PROMO -->
+    <div id="promo-banner" class="relative border-b border-rose-500/30 bg-gradient-to-r from-rose-600/90 via-red-600/90 to-rose-600/90 px-4 py-2.5 text-center text-xs font-medium text-white sm:text-sm">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-2 gap-y-1 pr-6">
+        <span>🎄 Offre de Noël : <strong class="font-bold">-10% sur votre réparation</strong> avec le code</span>
+        <button id="copy-promo-code" type="button" title="Cliquer pour copier" class="inline-flex items-center gap-1 rounded-md border border-white/40 bg-white/15 px-2 py-0.5 font-mono text-xs font-bold tracking-wider text-white transition hover:bg-white/25">
+          NOEL27
+        </button>
+        <span id="promo-copied" class="hidden rounded bg-emerald-500/90 px-1.5 py-0.5 text-[11px] font-semibold text-white">Copié !</span>
+      </div>
+      <button id="close-promo-banner" type="button" aria-label="Fermer le bandeau" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-white/80 transition hover:bg-white/15 hover:text-white">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
 
     <!-- NAVIGATION -->
     <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur">
@@ -564,7 +580,7 @@
       const prix = tarifsData[model] || {};
       grid.innerHTML = categories.map(cat => {
         const value = prix[cat.key] || 'Sur devis';
-        const msg = encodeURIComponent(`Bonjour DrPhone, je souhaite un rendez-vous pour : ${model} — ${cat.label} (${value}).`);
+        const msg = encodeURIComponent(`Bonjour DrPhone, je souhaite un rendez-vous pour : ${model} — ${cat.label} (${value}) avec le code NOEL27.`);
         return `
           <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/80 p-6 transition hover:border-blue-500/50">
             <div>
@@ -623,10 +639,34 @@
 
       const subject = encodeURIComponent(`Demande DrPhone — ${modele} (${nom})`);
       const body = encodeURIComponent(
-        `Nom : ${nom}\nTéléphone : ${tel}\nEmail : ${email}\nModèle / Panne : ${modele}\n\nMessage :\n${message}`
+        `Nom : ${nom}\nTéléphone : ${tel}\nEmail : ${email}\nModèle / Panne : ${modele}\nCode promo : NOEL27\n\nMessage :\n${message}`
       );
       window.location.href = `mailto:drphone06@gmail.com?subject=${subject}&body=${body}`;
     });
+
+    // ==================== BANDEAU PROMO ====================
+    const promoBanner = document.getElementById('promo-banner');
+    const closePromoBtn = document.getElementById('close-promo-banner');
+    const copyPromoBtn = document.getElementById('copy-promo-code');
+    const promoCopied = document.getElementById('promo-copied');
+
+    if (closePromoBtn && promoBanner) {
+      closePromoBtn.addEventListener('click', () => {
+        promoBanner.classList.add('hidden');
+      });
+    }
+
+    if (copyPromoBtn) {
+      copyPromoBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('NOEL27');
+          promoCopied.classList.remove('hidden');
+          setTimeout(() => promoCopied.classList.add('hidden'), 2000);
+        } catch (e) {
+          // Si le navigateur bloque le presse-papiers, pas de crash
+        }
+      });
+    }
 
     // ==================== MODALE COMPARATEUR ÉCRAN ====================
     const compareModal = document.getElementById('screen-compare-modal');
