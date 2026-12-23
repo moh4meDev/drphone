@@ -222,11 +222,14 @@
             </div>
             <div>
               <h3 class="text-sm font-semibold uppercase tracking-wider text-rose-400">Email</h3>
-              <a href="mailto:drphone.nice@gmail.com" class="mt-1 block text-base font-medium text-white transition hover:text-rose-400">drphone06@gmail.com</a>
+              <a href="mailto:drphone.nice@gmail.com" class="mt-1 block text-base font-medium text-white transition hover:text-rose-400">drphone.nice@gmail.com</a>
             </div>
           </div>
 
           <form id="contact-form" class="space-y-4 rounded-2xl border border-zinc-800 bg-zinc-900/80 p-6 lg:col-span-3">
+            <!-- Honeypot anti-spam Web3Forms -->
+            <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+
             <div class="grid gap-4 sm:grid-cols-2">
               <div>
                 <label class="mb-1 block text-xs font-medium text-zinc-400">Nom / Prénom</label>
@@ -251,7 +254,8 @@
               <label class="mb-1 block text-xs font-medium text-zinc-400">Message</label>
               <textarea id="c-message" rows="4" required placeholder="Précisez votre demande et vos disponibilités..." class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm text-white outline-none transition focus:border-rose-500"></textarea>
             </div>
-            <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-rose-600 to-red-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-rose-900/30 transition hover:opacity-95">Envoyer la demande</button>
+            <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-rose-600 to-red-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-rose-900/30 transition hover:opacity-95 disabled:opacity-60">Envoyer la demande</button>
+            <p id="contact-status" class="hidden rounded-xl border px-4 py-3 text-sm"></p>
           </form>
         </div>
       </div>
@@ -451,6 +455,7 @@
     const auth = getAuth(app);
     const db = getDatabase(app);
     const WHATSAPP_NUMBER = '33767912601';
+    const WEB3FORMS_KEY = '6880248f-8399-4bd5-aa7e-27cfd677fde2';
 
     let currentUser = null;
 
@@ -821,49 +826,74 @@
       document.getElementById(id)?.addEventListener('change', renderPromoLivePreview);
     });
 
-    document.getElementById('contact-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const btn = e.target.querySelector('button[type="submit"]');
-  const originalText = btn.textContent;
-  btn.disabled = true;
-  btn.textContent = 'Envoi en cours...';
-
-  const nom = document.getElementById('c-nom').value;
-  const tel = document.getElementById('c-tel').value;
-  const email = document.getElementById('c-email').value;
-  const modele = document.getElementById('c-modele').value;
-  const message = document.getElementById('c-message').value;
-  const promo = promoData.active ? `${promoData.code} (-${promoData.percent}%)` : 'Aucun';
-
-  try {
-    const res = await fetch('https://formsubmit.co/ajax/drphone.nice@gmail.com', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        _subject: `Nouvelle demande DrPhone — ${modele}`,
-        _replyto: email,
-        Nom: nom,
-        Telephone: tel,
-        Email: email,
-        Modele_Panne: modele,
-        Code_Promo: promo,
-        Message: message
-      })
-    });
-
-    if (res.ok) {
-      alert('✅ Demande envoyée ! DrPhone vous recontactera rapidement.');
-      e.target.reset();
-    } else {
-      throw new Error();
+    function setContactStatus(msg, ok = true) {
+      const el = document.getElementById('contact-status');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = `rounded-xl border px-4 py-3 text-sm ${
+        ok
+          ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+          : 'border-red-500/40 bg-red-500/10 text-red-300'
+      }`;
+      el.classList.remove('hidden');
     }
-  } catch {
-    alert('❌ Erreur lors de l’envoi. Vous pouvez nous écrire directement sur WhatsApp.');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = originalText;
-  }
-});
+
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const btn = form.querySelector('button[type="submit"]');
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Envoi en cours...';
+      document.getElementById('contact-status')?.classList.add('hidden');
+
+      const nom = document.getElementById('c-nom').value.trim();
+      const tel = document.getElementById('c-tel').value.trim();
+      const email = document.getElementById('c-email').value.trim();
+      const modele = document.getElementById('c-modele').value.trim();
+      const message = document.getElementById('c-message').value.trim();
+      const promo = promoData.active ? `${promoData.code} (-${promoData.percent}%)` : 'Aucun';
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: `Nouvelle demande DrPhone — ${modele}`,
+            from_name: 'DrPhone Site Web',
+            replyto: email,
+            Nom: nom,
+            Telephone: tel,
+            Email: email,
+            Modele_Panne: modele,
+            Code_Promo: promo,
+            Message: message
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.success) {
+          setContactStatus('✅ Demande envoyée ! DrPhone vous recontactera rapidement.', true);
+          form.reset();
+        } else {
+          throw new Error(data.message || 'Erreur API');
+        }
+      } catch (err) {
+        const msg = err?.name === 'AbortError'
+          ? '⏱️ L’envoi met trop de temps. Réessayez ou contactez-nous directement sur WhatsApp.'
+          : '❌ Erreur lors de l’envoi. Vous pouvez nous écrire directement sur WhatsApp.';
+        setContactStatus(msg, false);
+      } finally {
+        clearTimeout(timeoutId);
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    });
 
     const compareModal = document.getElementById('screen-compare-modal');
     const openCompareModal = () => { compareModal.classList.remove('hidden'); compareModal.classList.add('flex'); document.body.classList.add('overflow-hidden'); };
