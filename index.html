@@ -471,8 +471,6 @@
     let tarifsData = {
       'iPhone 18 Pro Max': { ecranStandard: '290 €', ecranPremium: '420 €', batterie: '120 €', vitreArriere: '210 €', petitePiece: '140 €' },
       'iPhone 18 Pro': { ecranStandard: '270 €', ecranPremium: '390 €', batterie: '115 €', vitreArriere: '195 €', petitePiece: '135 €' },
-      'iPhone 18 Plus': { ecranStandard: '250 €', ecranPremium: '360 €', batterie: '110 €', vitreArriere: '185 €', petitePiece: '130 €' },
-      'iPhone 18': { ecranStandard: '230 €', ecranPremium: '340 €', batterie: '105 €', vitreArriere: '175 €', petitePiece: '125 €' },
       'iPhone 17 Pro Max': { ecranStandard: '265 €', ecranPremium: '390 €', batterie: '115 €', vitreArriere: '195 €', petitePiece: '130 €' },
       'iPhone 17 Pro': { ecranStandard: '245 €', ecranPremium: '365 €', batterie: '110 €', vitreArriere: '180 €', petitePiece: '125 €' },
       'iPhone 17 Plus': { ecranStandard: '225 €', ecranPremium: '330 €', batterie: '105 €', vitreArriere: '170 €', petitePiece: '120 €' },
@@ -668,7 +666,7 @@
     async function loadTarifs() {
       try {
         const snapshot = await get(ref(db, 'tarifs'));
-        if (snapshot.exists()) tarifsData = { ...tarifsData, ...snapshot.val() };
+        if (snapshot.exists()) tarifsData = snapshot.val();
       } catch (e) {}
       renderModelSelect();
       renderTarifs();
