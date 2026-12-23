@@ -540,6 +540,21 @@
       if (currentUser) renderAdminTable();
     }
 
+    function parseEuroPrice(raw) {
+      const str = String(raw ?? '').trim();
+      if (!str || /sur\s*devis/i.test(str)) return null;
+      const match = str.match(/(\d+(?:[.,]\d+)?)\s*€?/);
+      if (!match) return null;
+      const num = Number(match[1].replace(',', '.'));
+      return Number.isFinite(num) && num > 0 ? num : null;
+    }
+
+    function formatEuro(amount) {
+      const rounded = Math.round(amount * 100) / 100;
+      const hasDecimals = Math.abs(rounded % 1) > 0;
+      return `${rounded.toFixed(hasDecimals ? 2 : 0).replace('.', ',')} €`;
+    }
+
     function renderTarifs() {
       const model = document.getElementById('model-select').value;
       const grid = document.getElementById('tarifs-grid');
@@ -549,16 +564,38 @@
       }
 
       const prix = tarifsData[model] || {};
-      const promoSuffix = promoData.active ? ` avec le code ${promoData.code} (-${promoData.percent}%)` : '';
+      const promoActive = Boolean(promoData.active);
+      const percent = Math.min(90, Math.max(1, Number(promoData.percent) || 10));
+
       grid.innerHTML = categories.map(cat => {
-        const value = prix[cat.key] || 'Sur devis';
-        const msg = encodeURIComponent(`Bonjour DrPhone, je souhaite un rendez-vous pour : ${model} — ${cat.label} (${value})${promoSuffix}.`);
+        const rawValue = prix[cat.key] || 'Sur devis';
+        const numericPrice = parseEuroPrice(rawValue);
+        const canDiscount = promoActive && numericPrice !== null;
+
+        let priceHtml = `<p class="mt-5 text-3xl font-extrabold text-emerald-400">${rawValue}</p>`;
+        let priceForMsg = rawValue;
+
+        if (canDiscount) {
+          const discountedFormatted = formatEuro(numericPrice * (1 - percent / 100));
+          const baseFormatted = formatEuro(numericPrice);
+          priceHtml = `
+            <div class="mt-5 flex flex-wrap items-baseline gap-2.5">
+              <span class="text-lg font-semibold text-slate-500 line-through">${baseFormatted}</span>
+              <span class="text-3xl font-extrabold text-emerald-400">${discountedFormatted}</span>
+              <span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-xs font-bold text-emerald-300">-${percent}%</span>
+            </div>
+          `;
+          priceForMsg = `${discountedFormatted} au lieu de ${baseFormatted}`;
+        }
+
+        const promoSuffix = promoActive ? ` avec le code ${promoData.code} (-${percent}%)` : '';
+        const msg = encodeURIComponent(`Bonjour DrPhone, je souhaite un rendez-vous pour : ${model} — ${cat.label} (${priceForMsg})${promoSuffix}.`);
         return `
           <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/80 p-6 transition hover:border-blue-500/50">
             <div>
               <h3 class="text-lg font-bold text-white">${cat.label}</h3>
               <p class="mt-1 text-sm text-slate-400">${cat.desc}</p>
-              <p class="mt-5 text-3xl font-extrabold text-emerald-400">${value}</p>
+              ${priceHtml}
             </div>
             <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank" rel="noopener" class="mt-6 block w-full rounded-xl bg-blue-600/20 py-2.5 text-center text-sm font-semibold text-blue-300 transition hover:bg-blue-600 hover:text-white">Réserver sur WhatsApp</a>
           </div>
