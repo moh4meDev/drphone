@@ -233,12 +233,35 @@
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="text-center">
           <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Nos tarifs</h2>
-          <p class="mt-3 text-zinc-400">Sélectionnez votre modèle dans le menu déroulant pour consulter les prix estimatifs.</p>
+          <p class="mt-3 text-zinc-400">Recherchez ou sélectionnez votre modèle pour consulter les prix estimatifs et la disponibilité des pièces.</p>
         </div>
 
-        <div class="mx-auto mt-8 max-w-md">
-          <label for="model-select" class="mb-2 block text-sm font-medium text-zinc-300">Choisir votre modèle</label>
-          <select id="model-select" class="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-sm font-medium text-white outline-none transition focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20"></select>
+        <div class="mx-auto mt-8 max-w-md space-y-3">
+          <!-- Barre de recherche réactive -->
+          <div class="relative">
+            <label for="model-search" class="mb-2 block text-sm font-medium text-zinc-300">Recherche rapide</label>
+            <div class="relative">
+              <input id="model-search" type="text" autocomplete="off" placeholder="Ex : iPhone 15, Samsung A52, Honor..."
+                class="w-full rounded-xl border border-zinc-700 bg-zinc-900 py-3 pl-10 pr-10 text-sm text-white outline-none transition focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20" />
+              <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+              </svg>
+              <button id="model-search-clear" type="button" aria-label="Effacer la recherche"
+                class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-zinc-400 transition hover:bg-zinc-800 hover:text-white">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+              </button>
+            </div>
+            <div id="model-search-results"
+              class="hidden absolute left-0 right-0 top-full z-30 mt-1.5 max-h-64 overflow-y-auto rounded-xl border border-zinc-700 bg-zinc-900/98 p-1.5 shadow-2xl shadow-black/70 backdrop-blur-xl"></div>
+          </div>
+
+          <!-- Menu déroulant synchronisé -->
+          <div>
+            <label for="model-select" class="mb-2 block text-sm font-medium text-zinc-300">Ou choisir dans la liste</label>
+            <select id="model-select" class="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-sm font-medium text-white outline-none transition focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20"></select>
+          </div>
         </div>
 
         <div class="mt-4 text-center">
@@ -412,15 +435,16 @@
 
   <!-- ==================== PANNEAU ADMINISTRATEUR ==================== -->
   <div id="admin-panel" class="hidden min-h-screen bg-zinc-950 px-4 py-10 sm:px-6">
-    <div class="mx-auto max-w-5xl">
+    <div class="mx-auto max-w-6xl">
       <div class="flex flex-col justify-between gap-4 border-b border-zinc-800 pb-6 sm:flex-row sm:items-center">
         <div>
           <h1 class="text-2xl font-bold text-white">Dr<span class="text-rose-500">Phone</span> — Administration des tarifs</h1>
-          <p class="mt-1 text-sm text-zinc-400">Modifiez vos prix par modèle puis cliquez sur <strong class="text-emerald-400">Enregistrer (Firebase)</strong>.</p>
+          <p class="mt-1 text-sm text-zinc-400">Modifiez vos prix et stocks puis cliquez sur <strong class="text-emerald-400">Enregistrer (Firebase)</strong>.</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button id="admin-preview-site" type="button" class="rounded-xl border border-rose-500/40 bg-rose-500/15 px-4 py-2 text-sm font-semibold text-rose-200 transition hover:bg-rose-500/25">Aperçu site public</button>
           <button id="admin-save-firebase" type="button" class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500">Enregistrer (Firebase)</button>
+          <button id="admin-save-stocks" type="button" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-2 text-sm font-semibold text-emerald-300 transition hover:bg-emerald-500/25">Enregistrer les stocks</button>
           <button id="admin-download-json" type="button" class="rounded-xl border border-zinc-700 bg-zinc-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-zinc-700">Sauvegarde JSON</button>
           <button id="admin-logout" type="button" class="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-sm font-semibold text-amber-300 transition hover:bg-amber-500/20">Déconnexion</button>
           <button id="admin-back-site" type="button" class="rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2 text-sm font-semibold text-zinc-200 transition hover:bg-zinc-800">Retour au site</button>
@@ -517,6 +541,32 @@
           </button>
         </div>
       </div>
+
+      <!-- Gestion des stocks par modèle -->
+      <div class="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5">
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div>
+            <h2 class="text-base font-bold text-white">Voyants de stock par réparation</h2>
+            <p class="text-xs text-zinc-400">Définissez Vert (En stock), Orange (Sur commande / limité) ou Rouge (Rupture / acompte).</p>
+          </div>
+          <button id="admin-save-stocks-inline" type="button" class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500">Enregistrer les stocks (Firebase)</button>
+        </div>
+        <div class="mt-4 overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-950/60">
+          <table class="w-full min-w-[780px] text-left text-xs">
+            <thead class="border-b border-zinc-800 bg-zinc-900 uppercase text-zinc-400">
+              <tr>
+                <th class="px-3 py-2.5">Modèle</th>
+                <th class="px-3 py-2.5">Écran Std</th>
+                <th class="px-3 py-2.5">Écran Prem</th>
+                <th class="px-3 py-2.5">Batterie</th>
+                <th class="px-3 py-2.5">Vitre arr.</th>
+                <th class="px-3 py-2.5">Petite pièce</th>
+              </tr>
+            </thead>
+            <tbody id="admin-stocks-tbody" class="divide-y divide-zinc-800/70"></tbody>
+          </table>
+        </div>
+      </div>
       
       <div id="admin-table-wrapper" class="mt-6 overflow-x-auto rounded-2xl border border-zinc-800 bg-zinc-900/70">
         <table class="w-full min-w-[720px] text-left text-sm">
@@ -540,7 +590,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-    import { getDatabase, ref, get, set, onValue } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBUjHMfaeLNOcpB3Udh4DBuCS6eqlA-_j0",
@@ -569,6 +619,12 @@
       amber: 'border-amber-400/40 bg-gradient-to-r from-amber-600/95 via-orange-600/95 to-amber-600/95'
     };
 
+    const STOCK_META = {
+      in_stock: { label: 'En stock', dot: 'bg-emerald-400', badge: 'border-emerald-500/35 bg-emerald-500/10 text-emerald-300' },
+      low_stock: { label: 'Sur commande (24–72h)', dot: 'bg-amber-400', badge: 'border-amber-500/35 bg-amber-500/10 text-amber-300' },
+      out_of_stock: { label: 'Rupture / Acompte', dot: 'bg-rose-400', badge: 'border-rose-500/35 bg-rose-500/10 text-rose-300' }
+    };
+
     let promoData = { active: false, percent: 10, code: 'NOEL27', color: 'rose', label: '🎄 Offre de Noël' };
     let maintenanceData = {
       active: false,
@@ -576,41 +632,9 @@
       progress: 75
     };
 
-    let tarifsData = {
-      'iPhone 18 Pro Max': { ecranStandard: '290 €', ecranPremium: '420 €', batterie: '120 €', vitreArriere: '210 €', petitePiece: '140 €' },
-      'iPhone 18 Pro': { ecranStandard: '270 €', ecranPremium: '390 €', batterie: '115 €', vitreArriere: '195 €', petitePiece: '135 €' },
-      'iPhone 17 Pro Max': { ecranStandard: '265 €', ecranPremium: '390 €', batterie: '115 €', vitreArriere: '195 €', petitePiece: '130 €' },
-      'iPhone 17 Pro': { ecranStandard: '245 €', ecranPremium: '365 €', batterie: '110 €', vitreArriere: '180 €', petitePiece: '125 €' },
-      'iPhone 17 Plus': { ecranStandard: '225 €', ecranPremium: '330 €', batterie: '105 €', vitreArriere: '170 €', petitePiece: '120 €' },
-      'iPhone 17': { ecranStandard: '210 €', ecranPremium: '310 €', batterie: '100 €', vitreArriere: '160 €', petitePiece: '115 €' },
-      'iPhone 16 Pro Max': { ecranStandard: '240 €', ecranPremium: '360 €', batterie: '110 €', vitreArriere: '180 €', petitePiece: '120 €' },
-      'iPhone 16 Pro': { ecranStandard: '220 €', ecranPremium: '330 €', batterie: '105 €', vitreArriere: '170 €', petitePiece: '115 €' },
-      'iPhone 16 Plus': { ecranStandard: '200 €', ecranPremium: '300 €', batterie: '100 €', vitreArriere: '155 €', petitePiece: '110 €' },
-      'iPhone 16': { ecranStandard: '185 €', ecranPremium: '275 €', batterie: '95 €', vitreArriere: '145 €', petitePiece: '105 €' },
-      'iPhone 15 Pro Max': { ecranStandard: '210 €', ecranPremium: '315 €', batterie: '100 €', vitreArriere: '155 €', petitePiece: '105 €' },
-      'iPhone 15 Pro': { ecranStandard: '190 €', ecranPremium: '290 €', batterie: '95 €', vitreArriere: '140 €', petitePiece: '100 €' },
-      'iPhone 15 Plus': { ecranStandard: '170 €', ecranPremium: '250 €', batterie: '90 €', vitreArriere: '130 €', petitePiece: '95 €' },
-      'iPhone 15': { ecranStandard: '155 €', ecranPremium: '230 €', batterie: '85 €', vitreArriere: '125 €', petitePiece: '90 €' },
-      'iPhone 14 Pro Max': { ecranStandard: '175 €', ecranPremium: '265 €', batterie: '90 €', vitreArriere: '135 €', petitePiece: '95 €' },
-      'iPhone 14 Pro': { ecranStandard: '160 €', ecranPremium: '245 €', batterie: '85 €', vitreArriere: '125 €', petitePiece: '90 €' },
-      'iPhone 14 Plus': { ecranStandard: '140 €', ecranPremium: '210 €', batterie: '80 €', vitreArriere: '115 €', petitePiece: '85 €' },
-      'iPhone 14': { ecranStandard: '130 €', ecranPremium: '195 €', batterie: '75 €', vitreArriere: '110 €', petitePiece: '85 €' },
-      'iPhone 13 Pro Max': { ecranStandard: '145 €', ecranPremium: '220 €', batterie: '80 €', vitreArriere: '120 €', petitePiece: '85 €' },
-      'iPhone 13 Pro': { ecranStandard: '135 €', ecranPremium: '200 €', batterie: '75 €', vitreArriere: '115 €', petitePiece: '80 €' },
-      'iPhone 13': { ecranStandard: '100 €', ecranPremium: '145 €', batterie: '65 €', vitreArriere: '95 €', petitePiece: '75 €' },
-      'iPhone 13 mini': { ecranStandard: '95 €', ecranPremium: '140 €', batterie: '65 €', vitreArriere: '90 €', petitePiece: '75 €' },
-      'iPhone 12 Pro Max': { ecranStandard: '115 €', ecranPremium: '175 €', batterie: '70 €', vitreArriere: '105 €', petitePiece: '80 €' },
-      'iPhone 12 Pro': { ecranStandard: '100 €', ecranPremium: '150 €', batterie: '65 €', vitreArriere: '95 €', petitePiece: '75 €' },
-      'iPhone 12': { ecranStandard: '95 €', ecranPremium: '140 €', batterie: '65 €', vitreArriere: '95 €', petitePiece: '75 €' },
-      'iPhone 12 mini': { ecranStandard: '90 €', ecranPremium: '130 €', batterie: '60 €', vitreArriere: '90 €', petitePiece: '70 €' },
-      'iPhone 11 Pro Max': { ecranStandard: '95 €', ecranPremium: '140 €', batterie: '65 €', vitreArriere: '90 €', petitePiece: '75 €' },
-      'iPhone 11 Pro': { ecranStandard: '90 €', ecranPremium: '130 €', batterie: '60 €', vitreArriere: '85 €', petitePiece: '70 €' },
-      'iPhone 11': { ecranStandard: '75 €', ecranPremium: '110 €', batterie: '55 €', vitreArriere: '80 €', petitePiece: '65 €' },
-      'iPhone XS Max': { ecranStandard: '85 €', ecranPremium: '125 €', batterie: '60 €', vitreArriere: '85 €', petitePiece: '70 €' },
-      'iPhone XS': { ecranStandard: '80 €', ecranPremium: '115 €', batterie: '55 €', vitreArriere: '80 €', petitePiece: '65 €' },
-      'iPhone XR': { ecranStandard: '70 €', ecranPremium: '100 €', batterie: '55 €', vitreArriere: '75 €', petitePiece: '65 €' },
-      'iPhone X': { ecranStandard: '75 €', ecranPremium: '110 €', batterie: '55 €', vitreArriere: '80 €', petitePiece: '65 €' }
-    };
+    // Source unique Firebase : plus de tarifs en dur dans le HTML
+    let tarifsData = {};
+    let stocksData = {};
 
     const categories = [
       { key: 'ecranStandard', label: 'Écran Standard', desc: 'Bonne qualité d’affichage à prix maîtrisé.', freeGlass: true },
@@ -627,9 +651,10 @@
     ];
 
     const faqData = [
+      { q: 'Quelle est la durée de garantie sur les réparations ?', a: 'La garantie couvre les défauts de fabrication de la pièce et la main-d’œuvre (hors casse, choc, fissure ou oxydation) : 2 mois pour les pièces d’origine Apple et les pièces Premium, et 15 jours (2 semaines) pour les pièces Standard (LCD, batteries standard, etc.). Si un souci survient après la fin de la garantie, un geste commercial ou une remise pourra être envisagé au cas par cas.' },
+      { q: 'Le remplacement de la vitre arrière est-il conseillé sur tous les iPhone ?', a: 'Pour les modèles jusqu’à l’iPhone 14, le remplacement de la vitre arrière seule n’est pas toujours recommandé. Sur les appareils d’origine jamais démontés, la colle d’usine est très résistante et le retrait peut laisser de nombreux débris de verre. Dans ces cas, nous conseillons généralement le remplacement complet du châssis pour un résultat plus propre et durable.' },
       { q: 'Pourquoi demandez-vous un acompte avant la réparation ?', a: 'Je n’ai pas toutes les pièces en stock en permanence. Pour éviter les commandes annulées et commander exactement la bonne pièce pour votre modèle, un acompte est obligatoire avant toute commande.' },
       { q: 'Quel est le délai pour recevoir une pièce ?', a: 'Une fois l’acompte validé, la pièce est généralement reçue sous 24 à 72 heures ouvrées selon le fournisseur et le modèle. Nous fixons ensuite le rendez-vous pour l’intervention.' },
-      { q: 'Les réparations sont-elles garanties ?', a: 'Oui, toutes les réparations bénéficient d’une garantie sur la pièce remplacée et la main-d’œuvre (hors casse, choc ou oxydation ultérieure).' },
       { q: 'Où se déroulent les réparations ?', a: 'Les interventions se font uniquement sur rendez-vous à Nice et dans les alentours. Contactez-nous par formulaire, téléphone ou WhatsApp pour convenir d’un créneau.' },
       { q: 'Quels moyens de paiement acceptez-vous ?', a: 'Le règlement de l’acompte et du solde peut se faire en espèces ou par virement instantané / solution de paiement convenu ensemble lors de la prise de rendez-vous.' }
     ];
@@ -739,9 +764,15 @@
     function renderModelSelect() {
       const select = document.getElementById('model-select');
       const currentVal = select.value;
-      const groupsMap = {};
+      const modelsAll = Object.keys(tarifsData || {});
 
-      Object.keys(tarifsData).forEach((model) => {
+      if (!modelsAll.length) {
+        select.innerHTML = '<option value="" selected disabled>Chargement des modèles depuis Firebase...</option>';
+        return;
+      }
+
+      const groupsMap = {};
+      modelsAll.forEach((model) => {
         const group = getModelGroup(model);
         if (!groupsMap[group]) groupsMap[group] = [];
         groupsMap[group].push(model);
@@ -762,6 +793,73 @@
         select.value = currentVal;
       }
     }
+
+    // Barre de recherche réactive
+    const searchInput = document.getElementById('model-search');
+    const searchResults = document.getElementById('model-search-results');
+    const searchClear = document.getElementById('model-search-clear');
+
+    function normalizeText(str) {
+      return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    }
+
+    function renderSearchResults() {
+      const q = normalizeText(searchInput.value);
+      searchClear.classList.toggle('hidden', !q);
+
+      if (!q) {
+        searchResults.classList.add('hidden');
+        searchResults.innerHTML = '';
+        return;
+      }
+
+      const terms = q.split(/\s+/);
+      const matches = sortModelsList(Object.keys(tarifsData || {})).filter((model) => {
+        const hay = normalizeText(model);
+        return terms.every((t) => hay.includes(t));
+      });
+
+      if (!matches.length) {
+        searchResults.innerHTML = '<div class="px-3 py-2.5 text-xs text-zinc-400">Aucun modèle trouvé.</div>';
+        searchResults.classList.remove('hidden');
+        return;
+      }
+
+      searchResults.innerHTML = matches.slice(0, 12).map((model) => `
+        <button type="button" data-pick-model="${model.replace(/"/g, '&quot;')}"
+          class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm text-zinc-200 transition hover:bg-rose-500/15 hover:text-white">
+          <span class="font-medium">${model}</span>
+          <span class="text-[11px] text-zinc-500">${getModelGroup(model)}</span>
+        </button>
+      `).join('');
+      searchResults.classList.remove('hidden');
+
+      searchResults.querySelectorAll('[data-pick-model]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const picked = btn.getAttribute('data-pick-model');
+          const select = document.getElementById('model-select');
+          select.value = picked;
+          searchInput.value = picked;
+          searchClear.classList.remove('hidden');
+          searchResults.classList.add('hidden');
+          renderTarifs();
+        });
+      });
+    }
+
+    searchInput.addEventListener('input', renderSearchResults);
+    searchInput.addEventListener('focus', () => { if (searchInput.value.trim()) renderSearchResults(); });
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchClear.classList.add('hidden');
+      searchResults.classList.add('hidden');
+      searchInput.focus();
+    });
+    document.addEventListener('click', (e) => {
+      if (!searchResults.contains(e.target) && e.target !== searchInput) {
+        searchResults.classList.add('hidden');
+      }
+    });
 
     function sanitizePromo(raw = {}) {
       const percent = Math.min(90, Math.max(1, Number(raw.percent) || 10));
@@ -864,14 +962,44 @@
       );
     }
 
-    async function loadTarifs() {
-      try {
-        const snapshot = await get(ref(db, 'tarifs'));
-        if (snapshot.exists()) tarifsData = snapshot.val();
-      } catch (e) {}
-      renderModelSelect();
-      renderTarifs();
-      if (currentUser) renderAdminTable();
+    function watchTarifsRealtime() {
+      onValue(
+        ref(db, 'tarifs'),
+        (snapshot) => {
+          tarifsData = snapshot.exists() ? snapshot.val() : {};
+          renderModelSelect();
+          renderTarifs();
+          if (currentUser) {
+            renderAdminTable();
+            renderAdminStocksTable();
+          }
+        },
+        () => {
+          tarifsData = {};
+          renderModelSelect();
+          renderTarifs();
+        }
+      );
+    }
+
+    function watchStocksRealtime() {
+      onValue(
+        ref(db, 'stocks'),
+        (snapshot) => {
+          stocksData = snapshot.exists() ? snapshot.val() : {};
+          renderTarifs();
+          if (currentUser) renderAdminStocksTable();
+        },
+        () => {
+          stocksData = {};
+          renderTarifs();
+        }
+      );
+    }
+
+    function getStockStatus(model, key) {
+      const val = stocksData?.[model]?.[key];
+      return STOCK_META[val] ? val : 'in_stock';
     }
 
     function parseEuroPrice(raw) {
@@ -892,8 +1020,12 @@
     function renderTarifs() {
       const model = document.getElementById('model-select').value;
       const grid = document.getElementById('tarifs-grid');
+      if (!Object.keys(tarifsData || {}).length) {
+        grid.innerHTML = '<div class="col-span-full rounded-2xl border border-dashed border-zinc-700 bg-zinc-900/40 p-10 text-center text-zinc-400">Tarifs synchronisés en direct avec Firebase.</div>';
+        return;
+      }
       if (!model) {
-        grid.innerHTML = '<div class="col-span-full rounded-2xl border border-dashed border-zinc-700 bg-zinc-900/40 p-10 text-center text-zinc-400">Sélectionnez votre modèle d’iPhone dans la liste ci-dessus pour afficher nos tarifs.</div>';
+        grid.innerHTML = '<div class="col-span-full rounded-2xl border border-dashed border-zinc-700 bg-zinc-900/40 p-10 text-center text-zinc-400">Recherchez ou sélectionnez votre modèle dans la liste ci-dessus pour afficher nos tarifs.</div>';
         return;
       }
 
@@ -905,6 +1037,8 @@
         const rawValue = prix[cat.key] || 'Sur devis';
         const numericPrice = parseEuroPrice(rawValue);
         const canDiscount = promoActive && numericPrice !== null;
+        const stockKey = getStockStatus(model, cat.key);
+        const stockMeta = STOCK_META[stockKey];
 
         let priceHtml = `<p class="mt-5 text-3xl font-extrabold text-white">${rawValue}</p>`;
         let priceForMsg = rawValue;
@@ -922,18 +1056,28 @@
           priceForMsg = `${discountedFormatted} au lieu de ${baseFormatted}`;
         }
 
+        const stockBadgeHtml = `
+          <div class="mt-3 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${stockMeta.badge}">
+            <span class="h-2 w-2 rounded-full ${stockMeta.dot}"></span>
+            ${stockMeta.label}
+          </div>
+        `;
+
         const badgeHtml = cat.freeGlass
-          ? `<div class="mt-3 inline-flex items-center gap-1.5 rounded-full border border-rose-500/30 bg-rose-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-rose-200">🎁 Verre trempé offert</div>`
+          ? `<div class="mt-2 inline-flex items-center gap-1.5 rounded-full border border-rose-500/30 bg-rose-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-rose-200">🎁 Verre trempé offert</div>`
           : '';
 
         const promoSuffix = promoActive ? ` avec le code ${promoData.code} (-${percent}%)` : '';
-        const msg = encodeURIComponent(`Bonjour DrPhone, je souhaite un rendez-vous pour : ${model} — ${cat.label} (${priceForMsg})${promoSuffix}.`);
+        const msg = encodeURIComponent(`Bonjour DrPhone, je souhaite un rendez-vous pour : ${model} — ${cat.label} (${priceForMsg}, statut : ${stockMeta.label})${promoSuffix}.`);
         return `
           <div class="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-900/80 p-6 transition hover:border-rose-500/60">
             <div>
               <h3 class="text-lg font-bold text-white">${cat.label}</h3>
               <p class="mt-1 text-sm text-zinc-400">${cat.desc}</p>
-              ${badgeHtml}
+              <div class="flex flex-wrap gap-1.5">
+                ${stockBadgeHtml}
+                ${badgeHtml}
+              </div>
               ${priceHtml}
             </div>
             <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank" rel="noopener" class="mt-6 block w-full rounded-xl border border-rose-500/30 bg-rose-600/15 py-2.5 text-center text-sm font-semibold text-rose-300 transition hover:bg-gradient-to-r hover:from-rose-600 hover:to-red-600 hover:text-white">Réserver sur WhatsApp</a>
@@ -1017,7 +1161,11 @@
       if (window.innerWidth >= 768 && isMobileMenuOpen) setMobileMenuState(false);
     });
 
-    document.getElementById('model-select').addEventListener('change', renderTarifs);
+    document.getElementById('model-select').addEventListener('change', (e) => {
+      searchInput.value = e.target.value || '';
+      searchClear.classList.toggle('hidden', !searchInput.value);
+      renderTarifs();
+    });
 
     ['promo-active', 'promo-percent', 'promo-code', 'promo-color', 'promo-label'].forEach((id) => {
       document.getElementById(id)?.addEventListener('input', renderPromoLivePreview);
@@ -1104,6 +1252,7 @@
       if (e.key === 'Escape') {
         if (!compareModal.classList.contains('hidden')) closeCompareModal();
         if (isMobileMenuOpen) setMobileMenuState(false);
+        searchResults.classList.add('hidden');
       }
     });
 
@@ -1118,6 +1267,7 @@
         syncMaintenanceAdminInputs();
         syncPromoAdminInputs();
         renderAdminTable();
+        renderAdminStocksTable();
       } else {
         panelView.classList.add('hidden');
         loginView.classList.remove('hidden'); loginView.classList.add('flex');
@@ -1171,21 +1321,66 @@
       showAdminView();
     });
 
+    function renderAdminStocksTable() {
+      const tbody = document.getElementById('admin-stocks-tbody');
+      if (!tbody) return;
+      const sortedModels = sortModelsList(Object.keys(tarifsData || {}));
+      if (!sortedModels.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-4 text-center text-zinc-400">Aucun modèle dans Firebase.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = sortedModels.map(model => {
+        const mStock = stocksData[model] || {};
+        return `
+          <tr>
+            <td class="px-3 py-2 font-medium text-white whitespace-nowrap">${model}</td>
+            ${categories.map(c => {
+              const cur = STOCK_META[mStock[c.key]] ? mStock[c.key] : 'in_stock';
+              return `
+                <td class="px-3 py-2">
+                  <select data-stock-model="${model.replace(/"/g, '&quot;')}" data-stock-key="${c.key}"
+                    class="admin-stock-select rounded-lg border border-zinc-700 bg-zinc-900 px-2 py-1 text-xs text-zinc-100 outline-none focus:border-rose-500">
+                    <option value="in_stock" ${cur === 'in_stock' ? 'selected' : ''}>🟢 En stock</option>
+                    <option value="low_stock" ${cur === 'low_stock' ? 'selected' : ''}>🟠 Commande</option>
+                    <option value="out_of_stock" ${cur === 'out_of_stock' ? 'selected' : ''}>🔴 Rupture</option>
+                  </select>
+                </td>
+              `;
+            }).join('')}
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('.admin-stock-select').forEach(sel => {
+        sel.addEventListener('change', (e) => {
+          const m = e.target.getAttribute('data-stock-model');
+          const k = e.target.getAttribute('data-stock-key');
+          if (!stocksData[m]) stocksData[m] = {};
+          stocksData[m][k] = e.target.value;
+        });
+      });
+    }
+
     function renderAdminTable() {
       const tbody = document.getElementById('admin-tbody');
-      const sortedModels = sortModelsList(Object.keys(tarifsData));
+      const sortedModels = sortModelsList(Object.keys(tarifsData || {}));
+      if (!sortedModels.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-6 text-center text-zinc-400">Aucun modèle dans Firebase. Ajoutez-en un ci-dessus.</td></tr>';
+        return;
+      }
       tbody.innerHTML = sortedModels.map(model => {
-        const p = tarifsData[model];
+        const p = tarifsData[model] || {};
         return `
           <tr>
             <td class="px-4 py-2.5 font-medium text-white whitespace-nowrap">${model}</td>
             ${categories.map(c => `
               <td class="px-4 py-2.5">
-                <input type="text" data-model="${model}" data-key="${c.key}" value="${p[c.key] || ''}" class="admin-price-input w-28 rounded-lg border border-zinc-700 bg-zinc-950 px-2.5 py-1.5 text-sm text-zinc-100 outline-none focus:border-rose-500" />
+                <input type="text" data-model="${model.replace(/"/g, '&quot;')}" data-key="${c.key}" value="${p[c.key] || ''}" class="admin-price-input w-28 rounded-lg border border-zinc-700 bg-zinc-950 px-2.5 py-1.5 text-sm text-zinc-100 outline-none focus:border-rose-500" />
               </td>
             `).join('')}
             <td class="px-4 py-2.5 text-right">
-              <button type="button" data-delete-model="${model}" class="admin-delete-model rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1.5 text-xs font-semibold text-red-400 transition hover:bg-red-500 hover:text-white">
+              <button type="button" data-delete-model="${model.replace(/"/g, '&quot;')}" class="admin-delete-model rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1.5 text-xs font-semibold text-red-400 transition hover:bg-red-500 hover:text-white">
                 Supprimer
               </button>
             </td>
@@ -1207,7 +1402,9 @@
           const m = e.currentTarget.getAttribute('data-delete-model');
           if (!confirm(`Supprimer le modèle « ${m} » ?\nPensez à enregistrer sur Firebase pour valider.`)) return;
           delete tarifsData[m];
+          delete stocksData[m];
           renderAdminTable();
+          renderAdminStocksTable();
           renderModelSelect();
           renderTarifs();
           setAdminStatus(`🗑️ Modèle « ${m} » retiré. Cliquez sur Enregistrer (Firebase) pour sauvegarder.`, true);
@@ -1221,6 +1418,20 @@
       el.className = `mt-4 rounded-xl border px-4 py-3 text-sm ${ok ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300' : 'border-red-500/40 bg-red-500/10 text-red-300'}`;
       el.classList.remove('hidden');
     }
+
+    async function saveStocksToFirebase() {
+      if (!currentUser) return showAdminView();
+      try {
+        await set(ref(db, 'stocks'), stocksData);
+        renderTarifs();
+        setAdminStatus('✅ Voyants de stock enregistrés sur Firebase !', true);
+      } catch (e) {
+        setAdminStatus('❌ Erreur Firebase (stocks) : ' + e.message, false);
+      }
+    }
+
+    document.getElementById('admin-save-stocks')?.addEventListener('click', saveStocksToFirebase);
+    document.getElementById('admin-save-stocks-inline')?.addEventListener('click', saveStocksToFirebase);
 
     document.getElementById('admin-save-maint').addEventListener('click', async () => {
       if (!currentUser) return showAdminView();
@@ -1294,15 +1505,23 @@
         vitreArriere: 'SUR DEVIS',
         petitePiece: 'SUR DEVIS'
       };
+      stocksData[name] = {
+        ecranStandard: 'in_stock',
+        ecranPremium: 'in_stock',
+        batterie: 'in_stock',
+        vitreArriere: 'low_stock',
+        petitePiece: 'low_stock'
+      };
       input.value = '';
       renderAdminTable();
+      renderAdminStocksTable();
       renderModelSelect();
       setAdminStatus(`✅ « ${name} » ajouté ! Remplissez les prix puis cliquez sur Enregistrer (Firebase).`, true);
     });
 
     document.getElementById('admin-download-json').addEventListener('click', () => {
       if (!currentUser) return showAdminView();
-      const blob = new Blob([JSON.stringify(tarifsData, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ tarifs: tarifsData, stocks: stocksData }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url; a.download = 'tarifs.json'; a.click();
@@ -1318,7 +1537,8 @@
     renderModelSelect();
     renderAvis();
     renderFaq();
-    loadTarifs();
+    watchTarifsRealtime();
+    watchStocksRealtime();
     watchPromoRealtime();
     watchMaintenanceRealtime();
     checkHash();
