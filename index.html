@@ -130,7 +130,6 @@
           <span class="text-white">Dr<span class="text-rose-500">Phone</span></span>
         </a>
 
-        <!-- Navigation Desktop (inchangée) -->
         <nav class="hidden items-center gap-6 text-sm font-medium text-zinc-300 md:flex">
           <a href="#tarifs" class="transition hover:text-white">Tarifs</a>
           <a href="#avis" class="transition hover:text-white">Avis</a>
@@ -139,7 +138,6 @@
           <a href="#contact" class="rounded-xl bg-gradient-to-r from-rose-600 to-red-600 px-4 py-2 font-semibold text-white shadow-lg shadow-rose-900/40 transition hover:opacity-95">Prendre RDV</a>
         </nav>
 
-        <!-- Bouton burger mobile animé -->
         <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false"
           class="relative flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900/80 text-zinc-200 transition hover:border-rose-500/50 hover:text-white active:scale-95 md:hidden">
           <span class="sr-only">Menu</span>
@@ -151,48 +149,24 @@
         </button>
       </div>
 
-      <!-- Menu Mobile réactif -->
       <div id="mobile-menu"
         class="md:hidden absolute left-0 right-0 top-full origin-top overflow-hidden px-4 transition-all duration-300 ease-out opacity-0 -translate-y-2 pointer-events-none">
         <div class="mt-2 mb-3 rounded-2xl border border-zinc-800/90 bg-zinc-900/95 p-3 shadow-2xl shadow-black/60 backdrop-blur-xl">
           <div class="flex flex-col gap-1.5">
             <a href="#tarifs" class="mobile-link flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-zinc-200 transition hover:bg-zinc-800/80 hover:text-white active:scale-[0.98]">
-              <span class="flex items-center gap-3">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-500/10 text-rose-400">
-                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                </span>
-                Tarifs
-              </span>
+              <span>Tarifs</span>
               <svg class="h-4 w-4 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             </a>
-
             <a href="#avis" class="mobile-link flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-zinc-200 transition hover:bg-zinc-800/80 hover:text-white active:scale-[0.98]">
-              <span class="flex items-center gap-3">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-500/10 text-rose-400">
-                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
-                </span>
-                Avis clients
-              </span>
+              <span>Avis clients</span>
               <svg class="h-4 w-4 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             </a>
-
             <a href="#faq" class="mobile-link flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-zinc-200 transition hover:bg-zinc-800/80 hover:text-white active:scale-[0.98]">
-              <span class="flex items-center gap-3">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-500/10 text-rose-400">
-                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                </span>
-                FAQ
-              </span>
+              <span>FAQ</span>
               <svg class="h-4 w-4 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             </a>
-
             <a href="#contact" class="mobile-link flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-zinc-200 transition hover:bg-zinc-800/80 hover:text-white active:scale-[0.98]">
-              <span class="flex items-center gap-3">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-500/10 text-rose-400">
-                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                </span>
-                Contact
-              </span>
+              <span>Contact</span>
               <svg class="h-4 w-4 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             </a>
           </div>
@@ -237,7 +211,6 @@
         </div>
 
         <div class="mx-auto mt-8 max-w-md space-y-3">
-          <!-- Barre de recherche réactive -->
           <div class="relative">
             <label for="model-search" class="mb-2 block text-sm font-medium text-zinc-300">Recherche rapide</label>
             <div class="relative">
@@ -257,7 +230,6 @@
               class="hidden absolute left-0 right-0 top-full z-30 mt-1.5 max-h-64 overflow-y-auto rounded-xl border border-zinc-700 bg-zinc-900/98 p-1.5 shadow-2xl shadow-black/70 backdrop-blur-xl"></div>
           </div>
 
-          <!-- Menu déroulant synchronisé -->
           <div>
             <label for="model-select" class="mb-2 block text-sm font-medium text-zinc-300">Ou choisir dans la liste</label>
             <select id="model-select" class="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-sm font-medium text-white outline-none transition focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20"></select>
@@ -322,7 +294,6 @@
           </div>
 
           <form id="contact-form" class="space-y-4 rounded-2xl border border-zinc-800 bg-zinc-900/80 p-6 lg:col-span-3">
-            <!-- Honeypot anti-spam Web3Forms -->
             <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
 
             <div class="grid gap-4 sm:grid-cols-2">
@@ -360,7 +331,6 @@
       <p>© 2026 DrPhone — Réparation de smartphones à Nice et alentours • drphone.nice@gmail.com</p>
     </footer>
 
-    <!-- Bouton WhatsApp flottant sombre assorti au logo + point vert en ligne -->
     <a id="floating-whatsapp"
        href="https://wa.me/33767912601?text=Bonjour%20DrPhone%2C%20je%20souhaite%20un%20renseignement%20pour%20une%20r%C3%A9paration."
        target="_blank" rel="noopener" aria-label="Contacter sur WhatsApp"
@@ -482,6 +452,7 @@
         </div>
       </div>
 
+      <!-- Bandeau promo -->
       <div class="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -528,6 +499,42 @@
         </div>
       </div>
 
+      <!-- CALCULATEUR ADMIN : COÛT PIÈCE + MAIN-D'ŒUVRE FIXE MODIFIABLE -->
+      <div class="mt-6 rounded-2xl border border-rose-500/30 bg-zinc-900/80 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-white">Calculateur de prix (Pièce + Main-d'œuvre)</h2>
+            <p class="text-xs text-zinc-400">La main-d'œuvre est pré-remplie selon tes règles fixes (30 € écran std ≤ 15, 40 € > 15, 50 € premium, 40 € batterie, 40 €/60 € vitre, 100 € petite pièce), mais reste modifiable.</p>
+          </div>
+          <button id="calc-add-row" type="button" class="rounded-xl border border-zinc-700 bg-zinc-800 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-zinc-700">
+            + Ajouter une ligne
+          </button>
+        </div>
+
+        <div class="mt-4 overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-950/70">
+          <table class="w-full min-w-[780px] text-left text-xs">
+            <thead class="border-b border-zinc-800 bg-zinc-900 uppercase text-zinc-400">
+              <tr>
+                <th class="px-3 py-2.5">Modèle</th>
+                <th class="px-3 py-2.5">Intervention</th>
+                <th class="px-3 py-2.5">Pièce (€)</th>
+                <th class="px-3 py-2.5">Main-d'œuvre (€)</th>
+                <th class="px-3 py-2.5">Total client</th>
+                <th class="px-3 py-2.5 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="calc-tbody" class="divide-y divide-zinc-800/70"></tbody>
+          </table>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <button id="calc-apply-btn" type="button" class="rounded-xl bg-gradient-to-r from-rose-600 to-red-600 px-4 py-2 text-sm font-semibold text-white transition hover:opacity-95">
+            Appliquer aux tarifs
+          </button>
+          <span id="calc-status" class="text-xs text-emerald-400"></span>
+        </div>
+      </div>
+
       <!-- Ajouter un nouveau modèle -->
       <div class="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5">
         <h2 class="text-base font-bold text-white">Ajouter un modèle</h2>
@@ -567,7 +574,8 @@
           </table>
         </div>
       </div>
-      
+
+      <!-- Tableau des tarifs -->
       <div id="admin-table-wrapper" class="mt-6 overflow-x-auto rounded-2xl border border-zinc-800 bg-zinc-900/70">
         <table class="w-full min-w-[720px] text-left text-sm">
           <thead class="border-b border-zinc-800 bg-zinc-900 text-xs uppercase text-zinc-400">
@@ -632,7 +640,6 @@
       progress: 75
     };
 
-    // Source unique Firebase : plus de tarifs en dur dans le HTML
     let tarifsData = {};
     let stocksData = {};
 
@@ -643,6 +650,186 @@
       { key: 'vitreArriere', label: 'Vitre arrière', desc: 'Remise à neuf de la face arrière de votre appareil.' },
       { key: 'petitePiece', label: 'Autre panne / Petite pièce', desc: 'Connecteur de charge, haut-parleur, vibreur, micro, etc.' }
     ];
+
+    const CALC_OPTIONS = [
+      { id: 'ecranStandard', label: 'Écran Standard', targetKey: 'ecranStandard' },
+      { id: 'ecranPremium', label: 'Écran Premium', targetKey: 'ecranPremium' },
+      { id: 'batterie', label: 'Batterie', targetKey: 'batterie' },
+      { id: 'vitreArriere_14plus', label: 'Vitre arrière (≥ iPhone 14)', targetKey: 'vitreArriere' },
+      { id: 'vitreArriere_avant14', label: 'Vitre arrière (< iPhone 14)', targetKey: 'vitreArriere' },
+      { id: 'petitePiece', label: 'Châssis / Petite pièce', targetKey: 'petitePiece' }
+    ];
+
+    const CALC_STORAGE_KEY = 'drphone_calc_rows_v1';
+    let calcRows = JSON.parse(localStorage.getItem(CALC_STORAGE_KEY) || 'null') || [
+      { model: '', calcType: 'ecranStandard', partCost: 0, labor: 30 }
+    ];
+
+    function getDefaultLaborForCalc(model, calcType) {
+      const m = String(model || '');
+      const numMatch = m.match(/iphone\s+(\d+)/i);
+      const iphoneNum = numMatch ? Number(numMatch[1]) : null;
+
+      if (calcType === 'ecranStandard') return iphoneNum !== null && iphoneNum > 15 ? 40 : 30;
+      if (calcType === 'ecranPremium') return 50;
+      if (calcType === 'batterie') return 40;
+      if (calcType === 'vitreArriere_14plus') return 40;
+      if (calcType === 'vitreArriere_avant14') return 60;
+      if (calcType === 'petitePiece') return 100;
+      return 0;
+    }
+
+    function saveCalcLocal() {
+      localStorage.setItem(CALC_STORAGE_KEY, JSON.stringify(calcRows));
+    }
+
+    function formatEuro(amount) {
+      const rounded = Math.round(amount * 100) / 100;
+      const hasDecimals = Math.abs(rounded % 1) > 0;
+      return `${rounded.toFixed(hasDecimals ? 2 : 0).replace('.', ',')} €`;
+    }
+
+    function renderCalcTable() {
+      const tbody = document.getElementById('calc-tbody');
+      if (!tbody) return;
+      const models = sortModelsList(Object.keys(tarifsData || {}));
+
+      tbody.innerHTML = calcRows.map((row, idx) => {
+        const modelOptions = ['<option value="">-- Modèle --</option>']
+          .concat(models.map(m => `<option value="${m.replace(/"/g, '&quot;')}" ${m === row.model ? 'selected' : ''}>${m}</option>`))
+          .join('');
+
+        const typeOptions = CALC_OPTIONS.map(o =>
+          `<option value="${o.id}" ${o.id === row.calcType ? 'selected' : ''}>${o.label}</option>`
+        ).join('');
+
+        const total = (Number(row.partCost) || 0) + (Number(row.labor) || 0);
+
+        return `
+          <tr>
+            <td class="px-3 py-2">
+              <select data-calc-model="${idx}" class="w-44 rounded-lg border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-xs text-white outline-none focus:border-rose-500">
+                ${modelOptions}
+              </select>
+            </td>
+            <td class="px-3 py-2">
+              <select data-calc-type="${idx}" class="w-52 rounded-lg border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-xs text-white outline-none focus:border-rose-500">
+                ${typeOptions}
+              </select>
+            </td>
+            <td class="px-3 py-2">
+              <input type="number" step="0.01" min="0" data-calc-part="${idx}" value="${row.partCost ?? 0}"
+                class="w-24 rounded-lg border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-xs text-white outline-none focus:border-rose-500" />
+            </td>
+            <td class="px-3 py-2">
+              <input type="number" step="0.01" min="0" data-calc-labor="${idx}" value="${row.labor ?? 0}"
+                class="w-24 rounded-lg border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-xs text-rose-300 outline-none focus:border-rose-500" />
+            </td>
+            <td class="px-3 py-2 font-bold text-emerald-400 whitespace-nowrap" data-calc-total="${idx}">${formatEuro(total)}</td>
+            <td class="px-3 py-2 text-right">
+              <button type="button" data-calc-del="${idx}" class="rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-xs font-semibold text-red-400 hover:bg-red-500 hover:text-white">
+                Suppr
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('[data-calc-model]').forEach(sel => {
+        sel.addEventListener('change', (e) => {
+          const idx = Number(e.target.getAttribute('data-calc-model'));
+          calcRows[idx].model = e.target.value;
+          const nextLabor = getDefaultLaborForCalc(calcRows[idx].model, calcRows[idx].calcType);
+          calcRows[idx].labor = nextLabor;
+          saveCalcLocal();
+          renderCalcTable();
+        });
+      });
+
+      tbody.querySelectorAll('[data-calc-type]').forEach(sel => {
+        sel.addEventListener('change', (e) => {
+          const idx = Number(e.target.getAttribute('data-calc-type'));
+          calcRows[idx].calcType = e.target.value;
+          const nextLabor = getDefaultLaborForCalc(calcRows[idx].model, calcRows[idx].calcType);
+          calcRows[idx].labor = nextLabor;
+          saveCalcLocal();
+          renderCalcTable();
+        });
+      });
+
+      const updateRowTotal = (idx) => {
+        const total = (Number(calcRows[idx].partCost) || 0) + (Number(calcRows[idx].labor) || 0);
+        const cell = tbody.querySelector(`[data-calc-total="${idx}"]`);
+        if (cell) cell.textContent = formatEuro(total);
+        saveCalcLocal();
+      };
+
+      tbody.querySelectorAll('[data-calc-part]').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          const idx = Number(e.target.getAttribute('data-calc-part'));
+          calcRows[idx].partCost = parseFloat(e.target.value) || 0;
+          updateRowTotal(idx);
+        });
+      });
+
+      tbody.querySelectorAll('[data-calc-labor]').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          const idx = Number(e.target.getAttribute('data-calc-labor'));
+          calcRows[idx].labor = parseFloat(e.target.value) || 0;
+          updateRowTotal(idx);
+        });
+      });
+
+      tbody.querySelectorAll('[data-calc-del]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const idx = Number(e.currentTarget.getAttribute('data-calc-del'));
+          calcRows.splice(idx, 1);
+          if (!calcRows.length) calcRows.push({ model: '', calcType: 'ecranStandard', partCost: 0, labor: 30 });
+          saveCalcLocal();
+          renderCalcTable();
+        });
+      });
+    }
+
+    document.getElementById('calc-add-row')?.addEventListener('click', () => {
+      const firstModel = sortModelsList(Object.keys(tarifsData || {}))[0] || '';
+      calcRows.push({
+        model: firstModel,
+        calcType: 'ecranStandard',
+        partCost: 0,
+        labor: getDefaultLaborForCalc(firstModel, 'ecranStandard')
+      });
+      saveCalcLocal();
+      renderCalcTable();
+    });
+
+    document.getElementById('calc-apply-btn')?.addEventListener('click', () => {
+      let appliedCount = 0;
+      calcRows.forEach(row => {
+        if (!row.model || !tarifsData[row.model]) return;
+        const opt = CALC_OPTIONS.find(o => o.id === row.calcType);
+        if (!opt) return;
+        const total = (Number(row.partCost) || 0) + (Number(row.labor) || 0);
+        tarifsData[row.model][opt.targetKey] = formatEuro(total);
+        appliedCount++;
+      });
+
+      renderAdminTable();
+      renderTarifs();
+
+      const calcStatus = document.getElementById('calc-status');
+      if (calcStatus) {
+        calcStatus.textContent = appliedCount
+          ? `${appliedCount} tarif(s) mis à jour. Clique sur "Enregistrer (Firebase)" pour publier.`
+          : 'Sélectionne un modèle existant avant d’appliquer.';
+      }
+      setAdminStatus(
+        appliedCount
+          ? `🧮 ${appliedCount} tarif(s) appliqué(s) au tableau. Pense à cliquer sur Enregistrer (Firebase).`
+          : '⚠️ Aucun modèle sélectionné dans le calculateur.',
+        Boolean(appliedCount)
+      );
+    });
 
     const avisData = [
       { texte: '« Écran remplacé proprement et rapidement. DrPhone est sérieux, transparent sur les prix et de bon conseil. Je recommande ! »', auteur: 'Lucas M. — Nice' },
@@ -794,7 +981,6 @@
       }
     }
 
-    // Barre de recherche réactive
     const searchInput = document.getElementById('model-search');
     const searchResults = document.getElementById('model-search-results');
     const searchClear = document.getElementById('model-search-clear');
@@ -972,6 +1158,7 @@
           if (currentUser) {
             renderAdminTable();
             renderAdminStocksTable();
+            renderCalcTable();
           }
         },
         () => {
@@ -1009,12 +1196,6 @@
       if (!match) return null;
       const num = Number(match[1].replace(',', '.'));
       return Number.isFinite(num) && num > 0 ? num : null;
-    }
-
-    function formatEuro(amount) {
-      const rounded = Math.round(amount * 100) / 100;
-      const hasDecimals = Math.abs(rounded % 1) > 0;
-      return `${rounded.toFixed(hasDecimals ? 2 : 0).replace('.', ',')} €`;
     }
 
     function renderTarifs() {
@@ -1266,6 +1447,7 @@
         panelView.classList.remove('hidden');
         syncMaintenanceAdminInputs();
         syncPromoAdminInputs();
+        renderCalcTable();
         renderAdminTable();
         renderAdminStocksTable();
       } else {
@@ -1405,6 +1587,7 @@
           delete stocksData[m];
           renderAdminTable();
           renderAdminStocksTable();
+          renderCalcTable();
           renderModelSelect();
           renderTarifs();
           setAdminStatus(`🗑️ Modèle « ${m} » retiré. Cliquez sur Enregistrer (Firebase) pour sauvegarder.`, true);
@@ -1515,6 +1698,7 @@
       input.value = '';
       renderAdminTable();
       renderAdminStocksTable();
+      renderCalcTable();
       renderModelSelect();
       setAdminStatus(`✅ « ${name} » ajouté ! Remplissez les prix puis cliquez sur Enregistrer (Firebase).`, true);
     });
