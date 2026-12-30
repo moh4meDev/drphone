@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Réparation iPhone à Nice — Écran, Batterie, Vitre arrière | DrPhone</title>
-  <meta name="description" content="DrPhone : réparation d'iPhone rapide, soignée et garantie à Nice et alentours (Saint-Laurent-du-Var, Cagnes-sur-Mer). Écran Standard ou Premium, batterie, vitre arrière. Intervention sur rendez-vous." />
+  <meta name="description" content="DrPhone : réparation d'iPhone rapide, soignée et garantie à Nice et alentours (Saint-Laurent-du-Var, Cagnes-sur-Mer). Écran Standard, Premium, Origine Reconditionné ou Origine, batterie, vitre arrière. Intervention sur rendez-vous." />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="DrPhone" />
 
@@ -234,14 +234,17 @@
             <label for="model-select" class="mb-2 block text-sm font-medium text-zinc-300">Ou choisir dans la liste</label>
             <select id="model-select" class="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-sm font-medium text-white outline-none transition focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20"></select>
           </div>
+
+          <!-- Raccourcis modèles populaires + bouton Réinitialiser -->
+          <div id="quick-filters-bar" class="flex flex-wrap items-center justify-center gap-2 pt-1"></div>
         </div>
 
-        <div class="mt-4 text-center">
+        <div class="mt-5 text-center">
           <button id="open-screen-compare" type="button" class="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-1.5 text-xs font-medium text-rose-300 transition hover:border-rose-400 hover:bg-rose-500/20 hover:text-white">
             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>
-            Quelle différence entre Écran Standard et Premium ?
+            Comparer les qualités d’écrans (Standard, Premium, Origine…)
           </button>
         </div>
 
@@ -255,7 +258,22 @@
           <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Avis clients</h2>
           <p class="mt-3 text-zinc-400">Ce que pensent nos clients de Nice et des alentours.</p>
         </div>
-        <div id="avis-container" class="mt-12 grid gap-6 md:grid-cols-3"></div>
+
+        <!-- Carrousel d'avis (3 cartes max sur un même palier) -->
+        <div class="relative mt-12">
+          <div id="avis-controls" class="mb-4 hidden items-center justify-end gap-2">
+            <button id="avis-prev" type="button" aria-label="Avis précédents"
+              class="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-200 transition hover:border-rose-500/60 hover:text-white disabled:opacity-40">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button id="avis-next" type="button" aria-label="Avis suivants"
+              class="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-200 transition hover:border-rose-500/60 hover:text-white disabled:opacity-40">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+          <div id="avis-container" class="grid gap-6 md:grid-cols-3"></div>
+          <div id="avis-dots" class="mt-6 flex items-center justify-center gap-2"></div>
+        </div>
       </div>
     </section>
 
@@ -345,33 +363,79 @@
     </a>
   </div>
 
-  <!-- ==================== MODALE COMPARATEUR ÉCRAN ==================== -->
+  <!-- ==================== MODALE COMPARATEUR ÉCRAN (4 QUALITÉS) ==================== -->
   <div id="screen-compare-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-zinc-950/85 p-4 backdrop-blur-sm">
-    <div class="relative w-full max-w-2xl rounded-2xl border border-zinc-700 bg-zinc-900 p-6 shadow-2xl sm:p-8">
+    <div class="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-zinc-700 bg-zinc-900 p-6 shadow-2xl sm:p-8">
       <button id="close-screen-compare" type="button" aria-label="Fermer" class="absolute right-4 top-4 rounded-lg p-1.5 text-zinc-400 transition hover:bg-zinc-800 hover:text-white">
         <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
         </svg>
       </button>
 
-      <h3 class="text-xl font-bold text-white sm:text-2xl">Écran Standard vs Écran Premium</h3>
-      <p class="mt-1 text-sm text-zinc-400">Comparez nos deux gammes pour choisir celle qui correspond le mieux à votre usage et à votre budget.</p>
+      <h3 class="text-xl font-bold text-white sm:text-2xl">Comparer nos qualités d’écrans</h3>
+      <p class="mt-1 text-sm text-zinc-400">Choisissez la gamme qui correspond le mieux à votre budget et à vos exigences de rendu.</p>
 
       <div class="mt-6 overflow-x-auto rounded-xl border border-zinc-800">
-        <table class="w-full min-w-[480px] text-left text-sm">
+        <table class="w-full min-w-[700px] text-left text-sm">
           <thead class="bg-zinc-950/80 text-xs uppercase tracking-wider text-zinc-400">
             <tr>
               <th class="px-4 py-3">Critère</th>
-              <th class="px-4 py-3 text-zinc-200">Standard (Incell / LCD)</th>
-              <th class="px-4 py-3 text-rose-400">Premium (Soft OLED)</th>
+              <th class="px-4 py-3 text-zinc-200">Standard<br><span class="text-[11px] font-normal normal-case text-zinc-400">(Incell / LCD)</span></th>
+              <th class="px-4 py-3 text-rose-400">Premium<br><span class="text-[11px] font-normal normal-case text-rose-300/80">(Soft OLED)</span></th>
+              <th class="px-4 py-3 text-amber-300">Origine Reconditionné<br><span class="text-[11px] font-normal normal-case text-amber-200/80">(Dalle origine + vitre neuve)</span></th>
+              <th class="px-4 py-3 text-emerald-400">Origine<br><span class="text-[11px] font-normal normal-case text-emerald-300/80">(100% Apple)</span></th>
             </tr>
           </thead>
           <tbody class="divide-y divide-zinc-800 text-zinc-300">
-            <tr><td class="px-4 py-3 font-medium text-white">Couleurs & Noirs</td><td class="px-4 py-3">Bon rendu, noirs légèrement grisés</td><td class="px-4 py-3">Noirs profonds et contraste proche origine</td></tr>
-            <tr><td class="px-4 py-3 font-medium text-white">Luminosité</td><td class="px-4 py-3">Correcte en intérieur</td><td class="px-4 py-3">Excellente, même en plein soleil</td></tr>
-            <tr><td class="px-4 py-3 font-medium text-white">Épaisseur & Tactile</td><td class="px-4 py-3">Légèrement plus épais, tactile fluide</td><td class="px-4 py-3">Ultra-fin, réactivité identique à l’origine</td></tr>
-            <tr><td class="px-4 py-3 font-medium text-white">Consommation batterie</td><td class="px-4 py-3">Légèrement plus élevée</td><td class="px-4 py-3">Optimisée (identique à l’origine)</td></tr>
-            <tr><td class="px-4 py-3 font-medium text-white">Idéal pour…</td><td class="px-4 py-3">Budget maîtrisé / usage quotidien</td><td class="px-4 py-3">Confort optimal & durabilité maximale</td></tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-white">Couleurs &amp; Noirs</td>
+              <td class="px-4 py-3">Bon rendu, noirs légèrement grisés</td>
+              <td class="px-4 py-3">Noirs profonds, contraste proche origine</td>
+              <td class="px-4 py-3">Identiques à l’origine (dalle Apple)</td>
+              <td class="px-4 py-3">Identiques à l’origine (100% neuf)</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-white">Luminosité</td>
+              <td class="px-4 py-3">Correcte en intérieur</td>
+              <td class="px-4 py-3">Excellente, même en plein soleil</td>
+              <td class="px-4 py-3">Maximale (dalle d’origine)</td>
+              <td class="px-4 py-3">Maximale (calibrage usine)</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-white">Épaisseur &amp; Tactile</td>
+              <td class="px-4 py-3">Légèrement plus épais, tactile fluide</td>
+              <td class="px-4 py-3">Ultra-fin, réactivité très proche origine</td>
+              <td class="px-4 py-3">Identique à l’origine</td>
+              <td class="px-4 py-3">Identique à l’origine</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-white">Consommation batterie</td>
+              <td class="px-4 py-3">Légèrement plus élevée</td>
+              <td class="px-4 py-3">Optimisée</td>
+              <td class="px-4 py-3">Optimale (identique à l’origine)</td>
+              <td class="px-4 py-3">Optimale (identique à l’origine)</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-white">Solidité vitre</td>
+              <td class="px-4 py-3">Standard</td>
+              <td class="px-4 py-3">Bonne</td>
+              <td class="px-4 py-3">Très bonne (vitre remplacée)</td>
+              <td class="px-4 py-3">Maximale (verre d’origine)</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-white">Garantie indicative</td>
+              <td class="px-4 py-3">15 jours (défaut pièce)</td>
+              <td class="px-4 py-3">2 mois (hors casse)</td>
+              <td class="px-4 py-3">2 mois (hors casse)</td>
+              <td class="px-4 py-3">2 mois (hors casse)</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-white">Idéal pour…</td>
+              <td class="px-4 py-3">Budget maîtrisé / usage quotidien</td>
+              <td class="px-4 py-3">Bon compromis qualité / prix</td>
+              <td class="px-4 py-3">Rendu origine à prix plus doux</td>
+              <td class="px-4 py-3">Exigence maximale &amp; revente</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -408,8 +472,8 @@
     <div class="mx-auto max-w-6xl">
       <div class="flex flex-col justify-between gap-4 border-b border-zinc-800 pb-6 sm:flex-row sm:items-center">
         <div>
-          <h1 class="text-2xl font-bold text-white">Dr<span class="text-rose-500">Phone</span> — Administration des tarifs</h1>
-          <p class="mt-1 text-sm text-zinc-400">Modifiez vos prix et stocks puis cliquez sur <strong class="text-emerald-400">Enregistrer (Firebase)</strong>.</p>
+          <h1 class="text-2xl font-bold text-white">Dr<span class="text-rose-500">Phone</span> — Administration</h1>
+          <p class="mt-1 text-sm text-zinc-400">Pilotez vos tarifs, l’ordre d’affichage, les stocks et les avis clients.</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button id="admin-preview-site" type="button" class="rounded-xl border border-rose-500/40 bg-rose-500/15 px-4 py-2 text-sm font-semibold text-rose-200 transition hover:bg-rose-500/25">Aperçu site public</button>
@@ -499,12 +563,45 @@
         </div>
       </div>
 
+      <!-- ORDRE DES GROUPES & VISIBILITÉ -->
+      <div class="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-white">Ordre des groupes / marques &amp; visibilité client</h2>
+            <p class="text-xs text-zinc-400">Choisissez l’ordre d’affichage des familles (ex. iPhone, puis Samsung, puis Honor) et masquez si besoin un groupe côté client sans le supprimer.</p>
+          </div>
+          <button id="admin-save-catalog-config" type="button" class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500">
+            Enregistrer l’organisation (Firebase)
+          </button>
+        </div>
+        <div id="admin-groups-order" class="mt-4 space-y-2"></div>
+      </div>
+
+      <!-- GESTION DES AVIS CLIENTS -->
+      <div class="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-white">Gestion des avis clients</h2>
+            <p class="text-xs text-zinc-400">Ajoutez, modifiez ou supprimez vos avis clients. Dès qu’il y a plus de 3 avis, le site affiche un carrousel horizontal (3 avis visibles par palier).</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="admin-add-avis" type="button" class="rounded-xl border border-zinc-700 bg-zinc-800 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-zinc-700">
+              + Ajouter un avis
+            </button>
+            <button id="admin-save-avis" type="button" class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500">
+              Enregistrer les avis (Firebase)
+            </button>
+          </div>
+        </div>
+        <div id="admin-avis-list" class="mt-4 space-y-3"></div>
+      </div>
+
       <!-- CALCULATEUR ADMIN : COÛT PIÈCE + MAIN-D'ŒUVRE FIXE MODIFIABLE -->
       <div class="mt-6 rounded-2xl border border-rose-500/30 bg-zinc-900/80 p-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-bold text-white">Calculateur de prix (Pièce + Main-d'œuvre)</h2>
-            <p class="text-xs text-zinc-400">La main-d'œuvre est pré-remplie selon tes règles fixes (30 € écran std ≤ 15, 40 € > 15, 50 € premium, 40 € batterie, 40 €/60 € vitre, 100 € petite pièce), mais reste modifiable.</p>
+            <p class="text-xs text-zinc-400">La main-d'œuvre est pré-remplie selon tes règles fixes (30 € écran std ≤ 15, 40 € > 15, 50 € premium / origine, 40 € batterie, 40 €/60 € vitre, 100 € petite pièce), mais reste modifiable.</p>
           </div>
           <button id="calc-add-row" type="button" class="rounded-xl border border-zinc-700 bg-zinc-800 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-zinc-700">
             + Ajouter une ligne
@@ -538,10 +635,12 @@
       <!-- Ajouter un nouveau modèle -->
       <div class="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5">
         <h2 class="text-base font-bold text-white">Ajouter un modèle</h2>
-        <p class="mt-0.5 text-xs text-zinc-400">Ajoutez un nouvel iPhone, Samsung, Honor, iPad, etc. Pensez à cliquer sur <strong class="text-emerald-400">Enregistrer (Firebase)</strong> ensuite.</p>
+        <p class="mt-0.5 text-xs text-zinc-400">Ajoutez un nouvel iPhone, Samsung, Honor, iPad, etc. Pensez à enregistrer ensuite.</p>
         <div class="mt-4 flex flex-col gap-3 sm:flex-row">
-          <input id="new-model-name" type="text" placeholder="Ex : Samsung Galaxy S24 ou Honor Magic 6"
+          <input id="new-model-name" type="text" placeholder="Ex : iPhone Duo, Samsung Galaxy S24 ou Honor Magic 6"
             class="flex-1 rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm text-white outline-none focus:border-rose-500" />
+          <input id="new-model-group" type="text" placeholder="Groupe (optionnel, ex: iPhone Duo / Samsung)"
+            class="sm:w-64 rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm text-white outline-none focus:border-rose-500" />
           <button id="admin-add-model" type="button"
             class="rounded-xl bg-gradient-to-r from-rose-600 to-red-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-95">
             + Ajouter le modèle
@@ -559,12 +658,14 @@
           <button id="admin-save-stocks-inline" type="button" class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500">Enregistrer les stocks (Firebase)</button>
         </div>
         <div class="mt-4 overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-950/60">
-          <table class="w-full min-w-[780px] text-left text-xs">
+          <table class="w-full min-w-[960px] text-left text-xs">
             <thead class="border-b border-zinc-800 bg-zinc-900 uppercase text-zinc-400">
               <tr>
                 <th class="px-3 py-2.5">Modèle</th>
                 <th class="px-3 py-2.5">Écran Std</th>
                 <th class="px-3 py-2.5">Écran Prem</th>
+                <th class="px-3 py-2.5">Orig. Recond.</th>
+                <th class="px-3 py-2.5">Origine</th>
                 <th class="px-3 py-2.5">Batterie</th>
                 <th class="px-3 py-2.5">Vitre arr.</th>
                 <th class="px-3 py-2.5">Petite pièce</th>
@@ -575,18 +676,22 @@
         </div>
       </div>
 
-      <!-- Tableau des tarifs -->
+      <!-- Tableau des tarifs + position / visibilité / groupe -->
       <div id="admin-table-wrapper" class="mt-6 overflow-x-auto rounded-2xl border border-zinc-800 bg-zinc-900/70">
-        <table class="w-full min-w-[720px] text-left text-sm">
+        <table class="w-full min-w-[1160px] text-left text-sm">
           <thead class="border-b border-zinc-800 bg-zinc-900 text-xs uppercase text-zinc-400">
             <tr>
-              <th class="px-4 py-3">Modèle</th>
-              <th class="px-4 py-3">Écran Standard</th>
-              <th class="px-4 py-3">Écran Premium</th>
-              <th class="px-4 py-3">Batterie</th>
-              <th class="px-4 py-3">Vitre arrière</th>
-              <th class="px-4 py-3">Autre panne / Petite pièce</th>
-              <th class="px-4 py-3 text-right">Action</th>
+              <th class="px-3 py-3">Ordre</th>
+              <th class="px-3 py-3">Visible</th>
+              <th class="px-3 py-3">Modèle &amp; Groupe</th>
+              <th class="px-3 py-3">Écran Std</th>
+              <th class="px-3 py-3">Écran Prem</th>
+              <th class="px-3 py-3">Orig. Recond.</th>
+              <th class="px-3 py-3">Origine</th>
+              <th class="px-3 py-3">Batterie</th>
+              <th class="px-3 py-3">Vitre arr.</th>
+              <th class="px-3 py-3">Petite pièce</th>
+              <th class="px-3 py-3 text-right">Action</th>
             </tr>
           </thead>
           <tbody id="admin-tbody" class="divide-y divide-zinc-800/70"></tbody>
@@ -633,7 +738,16 @@
       out_of_stock: { label: 'Rupture / Acompte', dot: 'bg-rose-400', badge: 'border-rose-500/35 bg-rose-500/10 text-rose-300' }
     };
 
-    let promoData = { active: false, percent: 10, code: 'NOEL27', color: 'rose', label: '🎄 Offre de Noël' };
+    const AVATAR_STYLES = {
+      rose: { label: 'Rose', bg: 'bg-rose-500/20 text-rose-300 border-rose-500/40' },
+      emerald: { label: 'Vert', bg: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' },
+      blue: { label: 'Bleu', bg: 'bg-blue-500/20 text-blue-300 border-blue-500/40' },
+      amber: { label: 'Ambre', bg: 'bg-amber-500/20 text-amber-300 border-amber-500/40' },
+      purple: { label: 'Violet', bg: 'bg-purple-500/20 text-purple-300 border-purple-500/40' },
+      zinc: { label: 'Gris', bg: 'bg-zinc-700/40 text-zinc-200 border-zinc-600' }
+    };
+
+    let promoData = { active: false, percent: 10, code: 'NOEL27', color: 'rose', label: 'Offre spéciale' };
     let maintenanceData = {
       active: false,
       message: 'Nous améliorons nos tarifs et nos services pour vous offrir une expérience encore plus rapide. Les réparations restent assurées sur rendez-vous.',
@@ -642,25 +756,44 @@
 
     let tarifsData = {};
     let stocksData = {};
+    let catalogConfig = {
+      groupOrder: [],
+      hiddenGroups: {},
+      modelGroup: {},
+      modelOrder: [],
+      hiddenModels: {}
+    };
+
+    const DEFAULT_AVIS = [
+      { id: 'avis_1', texte: '« Écran remplacé proprement et rapidement. DrPhone est sérieux, transparent sur les prix et de bon conseil. Je recommande ! »', auteur: 'Lucas M. — Nice', note: 5, avatar: 'rose' },
+      { id: 'avis_2', texte: '« Batterie changée sur mon téléphone, il tient à nouveau toute la journée. Pièce commandée vite et communication au top. »', auteur: 'Sarah B. — Saint-Laurent-du-Var', note: 5, avatar: 'emerald' },
+      { id: 'avis_3', texte: '« Travail très soigné sur une vitre arrière fissurée. Tarif annoncé dès le départ et respecté à l’euro près. »', auteur: 'Karim D. — Cagnes-sur-Mer', note: 5, avatar: 'blue' }
+    ];
+    let avisData = [...DEFAULT_AVIS];
+    let avisPage = 0;
 
     const categories = [
-      { key: 'ecranStandard', label: 'Écran Standard', desc: 'Bonne qualité d’affichage à prix maîtrisé.', freeGlass: true },
-      { key: 'ecranPremium', label: 'Écran Premium', desc: 'Rendu proche de l’origine (Soft OLED / haute qualité).', freeGlass: true },
-      { key: 'batterie', label: 'Batterie', desc: 'Remplacement par une batterie neuve haute capacité.', freeGlass: true },
-      { key: 'vitreArriere', label: 'Vitre arrière', desc: 'Remise à neuf de la face arrière de votre appareil.' },
-      { key: 'petitePiece', label: 'Autre panne / Petite pièce', desc: 'Connecteur de charge, haut-parleur, vibreur, micro, etc.' }
+      { key: 'ecranStandard', label: 'Écran Standard', desc: 'Bonne qualité d’affichage (Incell / LCD) à prix maîtrisé.', freeGlass: true, warranty: 'Garantie 15 jours' },
+      { key: 'ecranPremium', label: 'Écran Premium', desc: 'Rendu proche de l’origine (Soft OLED / haute qualité).', freeGlass: true, warranty: 'Garantie 2 mois' },
+      { key: 'ecranOrigineRecond', label: 'Écran Origine Reconditionné', desc: 'Dalle d’origine Apple avec vitre avant remplacée à neuf.', freeGlass: true, warranty: 'Garantie 2 mois' },
+      { key: 'ecranOrigine', label: 'Écran Origine', desc: 'Écran 100% d’origine Apple (rendu et calibrage usine).', freeGlass: true, warranty: 'Garantie 2 mois' },
+      { key: 'batterie', label: 'Batterie', desc: 'Remplacement par une batterie neuve haute capacité.', freeGlass: true, warranty: 'Garantie 15 jours' },
+      { key: 'vitreArriere', label: 'Vitre arrière', desc: 'Remise à neuf de la face arrière de votre appareil.', warranty: 'Garantie 2 mois' },
+      { key: 'petitePiece', label: 'Autre panne / Petite pièce', desc: 'Connecteur de charge, haut-parleur, vibreur, micro, etc.', warranty: 'Garantie 2 mois' }
     ];
 
     const CALC_OPTIONS = [
       { id: 'ecranStandard', label: 'Écran Standard', targetKey: 'ecranStandard' },
       { id: 'ecranPremium', label: 'Écran Premium', targetKey: 'ecranPremium' },
+      { id: 'ecranOrigineRecond', label: 'Écran Origine Reconditionné', targetKey: 'ecranOrigineRecond' },
+      { id: 'ecranOrigine', label: 'Écran Origine', targetKey: 'ecranOrigine' },
       { id: 'batterie', label: 'Batterie', targetKey: 'batterie' },
       { id: 'vitreArriere_14plus', label: 'Vitre arrière (≥ iPhone 14)', targetKey: 'vitreArriere' },
       { id: 'vitreArriere_avant14', label: 'Vitre arrière (< iPhone 14)', targetKey: 'vitreArriere' },
       { id: 'petitePiece', label: 'Châssis / Petite pièce', targetKey: 'petitePiece' }
     ];
 
-    const CALC_STORAGE_KEY = 'drphone_calc_rows_v1';
+    const CALC_STORAGE_KEY = 'drphone_calc_rows_v2';
     let calcRows = JSON.parse(localStorage.getItem(CALC_STORAGE_KEY) || 'null') || [
       { model: '', calcType: 'ecranStandard', partCost: 0, labor: 30 }
     ];
@@ -671,7 +804,7 @@
       const iphoneNum = numMatch ? Number(numMatch[1]) : null;
 
       if (calcType === 'ecranStandard') return iphoneNum !== null && iphoneNum > 15 ? 40 : 30;
-      if (calcType === 'ecranPremium') return 50;
+      if (calcType === 'ecranPremium' || calcType === 'ecranOrigineRecond' || calcType === 'ecranOrigine') return 50;
       if (calcType === 'batterie') return 40;
       if (calcType === 'vitreArriere_14plus') return 40;
       if (calcType === 'vitreArriere_avant14') return 60;
@@ -696,7 +829,7 @@
 
       tbody.innerHTML = calcRows.map((row, idx) => {
         const modelOptions = ['<option value="">-- Modèle --</option>']
-          .concat(models.map(m => `<option value="${m.replace(/"/g, '&quot;')}" ${m === row.model ? 'selected' : ''}>${m}</option>`))
+          .concat(models.map(m => `<option value="${escapeAttr(m)}" ${m === row.model ? 'selected' : ''}>${escapeHtml(m)}</option>`))
           .join('');
 
         const typeOptions = CALC_OPTIONS.map(o =>
@@ -713,7 +846,7 @@
               </select>
             </td>
             <td class="px-3 py-2">
-              <select data-calc-type="${idx}" class="w-52 rounded-lg border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-xs text-white outline-none focus:border-rose-500">
+              <select data-calc-type="${idx}" class="w-56 rounded-lg border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-xs text-white outline-none focus:border-rose-500">
                 ${typeOptions}
               </select>
             </td>
@@ -739,8 +872,7 @@
         sel.addEventListener('change', (e) => {
           const idx = Number(e.target.getAttribute('data-calc-model'));
           calcRows[idx].model = e.target.value;
-          const nextLabor = getDefaultLaborForCalc(calcRows[idx].model, calcRows[idx].calcType);
-          calcRows[idx].labor = nextLabor;
+          calcRows[idx].labor = getDefaultLaborForCalc(calcRows[idx].model, calcRows[idx].calcType);
           saveCalcLocal();
           renderCalcTable();
         });
@@ -750,8 +882,7 @@
         sel.addEventListener('change', (e) => {
           const idx = Number(e.target.getAttribute('data-calc-type'));
           calcRows[idx].calcType = e.target.value;
-          const nextLabor = getDefaultLaborForCalc(calcRows[idx].model, calcRows[idx].calcType);
-          calcRows[idx].labor = nextLabor;
+          calcRows[idx].labor = getDefaultLaborForCalc(calcRows[idx].model, calcRows[idx].calcType);
           saveCalcLocal();
           renderCalcTable();
         });
@@ -831,20 +962,25 @@
       );
     });
 
-    const avisData = [
-      { texte: '« Écran remplacé proprement et rapidement. DrPhone est sérieux, transparent sur les prix et de bon conseil. Je recommande ! »', auteur: 'Lucas M. — Nice' },
-      { texte: '« Batterie changée sur mon téléphone, il tient à nouveau toute la journée. Pièce commandée vite et communication au top. »', auteur: 'Sarah B. — Saint-Laurent-du-Var' },
-      { texte: '« Travail très soigné sur une vitre arrière fissurée. Tarif annoncé dès le départ et respecté à l’euro près. »', auteur: 'Karim D. — Cagnes-sur-Mer' }
-    ];
-
     const faqData = [
-      { q: 'Quelle est la durée de garantie sur les réparations ?', a: 'La garantie couvre les défauts de fabrication de la pièce et la main-d’œuvre (hors casse, choc, fissure ou oxydation) : 2 mois pour les pièces d’origine Apple et les pièces Premium, et 15 jours (2 semaines) pour les pièces Standard (LCD, batteries standard, etc.). Si un souci survient après la fin de la garantie, un geste commercial ou une remise pourra être envisagé au cas par cas.' },
+      { q: 'Quelle est la durée de garantie sur les réparations ?', a: 'La garantie couvre les défauts de fabrication de la pièce et la main-d’œuvre (hors casse, choc, fissure ou oxydation) : 2 mois pour les pièces d’origine Apple, Origine Reconditionné et Premium, et 15 jours (2 semaines) pour les pièces Standard (LCD, batteries standard, etc.). Si un souci survient après la fin de la garantie, un geste commercial ou une remise pourra être envisagé au cas par cas.' },
       { q: 'Le remplacement de la vitre arrière est-il conseillé sur tous les iPhone ?', a: 'Pour les modèles jusqu’à l’iPhone 14, le remplacement de la vitre arrière seule n’est pas toujours recommandé. Sur les appareils d’origine jamais démontés, la colle d’usine est très résistante et le retrait peut laisser de nombreux débris de verre. Dans ces cas, nous conseillons généralement le remplacement complet du châssis pour un résultat plus propre et durable.' },
       { q: 'Pourquoi demandez-vous un acompte avant la réparation ?', a: 'Je n’ai pas toutes les pièces en stock en permanence. Pour éviter les commandes annulées et commander exactement la bonne pièce pour votre modèle, un acompte est obligatoire avant toute commande.' },
       { q: 'Quel est le délai pour recevoir une pièce ?', a: 'Une fois l’acompte validé, la pièce est généralement reçue sous 24 à 72 heures ouvrées selon le fournisseur et le modèle. Nous fixons ensuite le rendez-vous pour l’intervention.' },
       { q: 'Où se déroulent les réparations ?', a: 'Les interventions se font uniquement sur rendez-vous à Nice et dans les alentours. Contactez-nous par formulaire, téléphone ou WhatsApp pour convenir d’un créneau.' },
       { q: 'Quels moyens de paiement acceptez-vous ?', a: 'Le règlement de l’acompte et du solde peut se faire en espèces ou par virement instantané / solution de paiement convenu ensemble lors de la prise de rendez-vous.' }
     ];
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/"/g, '&quot;');
+    }
 
     function sanitizeMaintenance(raw = {}) {
       const progress = Math.min(100, Math.max(0, Number(raw.progress) || 75));
@@ -903,14 +1039,15 @@
       );
     }
 
-    function getModelGroup(name) {
-      const n = name.trim();
+    function getDefaultModelGroup(name) {
+      const n = String(name || '').trim();
       const iphoneMatch = n.match(/^iPhone\s+(\d+|X)/i);
       if (iphoneMatch) {
         return iphoneMatch[1].toUpperCase() === 'X'
           ? 'Série iPhone X / XS / XR'
           : `Série iPhone ${iphoneMatch[1]}`;
       }
+      if (/^iphone/i.test(n)) return 'Autres iPhone';
       if (/^samsung/i.test(n)) return 'Samsung';
       if (/^honor/i.test(n)) return 'Honor';
       if (/^ipad/i.test(n)) return 'iPad';
@@ -918,9 +1055,16 @@
       return 'Autres modèles';
     }
 
-    function getGroupOrder(label) {
+    function getModelGroup(name) {
+      const custom = catalogConfig?.modelGroup?.[name];
+      if (custom && String(custom).trim()) return String(custom).trim();
+      return getDefaultModelGroup(name);
+    }
+
+    function getDefaultGroupOrder(label) {
       const m = label.match(/^Série iPhone (\d+)/);
       if (m) return 100 - Number(m[1]);
+      if (label === 'Autres iPhone') return 98;
       if (label === 'Série iPhone X / XS / XR') return 99;
       if (label === 'Samsung') return 200;
       if (label === 'Honor') return 201;
@@ -929,13 +1073,23 @@
       return 999;
     }
 
+    function getGroupOrder(label) {
+      const list = Array.isArray(catalogConfig?.groupOrder) ? catalogConfig.groupOrder : [];
+      const idx = list.indexOf(label);
+      if (idx !== -1) return idx;
+      return 1000 + getDefaultGroupOrder(label);
+    }
+
     function getModelOrder(name) {
-      const n = name.toLowerCase();
-      if (n.includes('pro max')) return 1;
-      if (n.includes('pro')) return 2;
-      if (n.includes('plus')) return 3;
-      if (n.includes('mini')) return 5;
-      return 4;
+      const list = Array.isArray(catalogConfig?.modelOrder) ? catalogConfig.modelOrder : [];
+      const idx = list.indexOf(name);
+      if (idx !== -1) return idx;
+      const n = String(name || '').toLowerCase();
+      if (n.includes('pro max')) return 10001;
+      if (n.includes('pro')) return 10002;
+      if (n.includes('plus')) return 10003;
+      if (n.includes('mini')) return 10005;
+      return 10004;
     }
 
     function sortModelsList(models) {
@@ -948,18 +1102,93 @@
       });
     }
 
+    function isModelVisibleToClient(model) {
+      const group = getModelGroup(model);
+      if (catalogConfig?.hiddenGroups?.[group]) return false;
+      if (catalogConfig?.hiddenModels?.[model]) return false;
+      return true;
+    }
+
+    function getPublicModels() {
+      return sortModelsList(Object.keys(tarifsData || {}).filter(isModelVisibleToClient));
+    }
+
+    function ensureCatalogOrderComplete() {
+      const allModels = Object.keys(tarifsData || {});
+      const allGroups = [...new Set(allModels.map(getModelGroup))];
+
+      const currentGroups = (Array.isArray(catalogConfig.groupOrder) ? catalogConfig.groupOrder : [])
+        .filter(g => allGroups.includes(g));
+      allGroups
+        .filter(g => !currentGroups.includes(g))
+        .sort((a, b) => getDefaultGroupOrder(a) - getDefaultGroupOrder(b))
+        .forEach(g => currentGroups.push(g));
+      catalogConfig.groupOrder = currentGroups;
+
+      const currentModels = (Array.isArray(catalogConfig.modelOrder) ? catalogConfig.modelOrder : [])
+        .filter(m => allModels.includes(m));
+      sortModelsList(allModels.filter(m => !currentModels.includes(m))).forEach(m => currentModels.push(m));
+      catalogConfig.modelOrder = currentModels;
+    }
+
+    function renderQuickFiltersBar() {
+      const bar = document.getElementById('quick-filters-bar');
+      if (!bar) return;
+      const publicModels = getPublicModels();
+      const popular = publicModels.slice(0, 4);
+
+      const resetBtn = `
+        <button id="reset-model-filters" type="button"
+          class="inline-flex items-center gap-1 rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-xs font-medium text-zinc-300 transition hover:border-rose-500/60 hover:text-white">
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5 19A9 9 0 0019 5"/></svg>
+          Réinitialiser
+        </button>
+      `;
+
+      const chips = popular.map(m => `
+        <button type="button" data-quick-model="${escapeAttr(m)}"
+          class="rounded-full border border-rose-500/25 bg-rose-500/10 px-3 py-1 text-xs font-medium text-rose-200 transition hover:border-rose-400 hover:bg-rose-500/20 hover:text-white">
+          ${escapeHtml(m)}
+        </button>
+      `).join('');
+
+      bar.innerHTML = chips + resetBtn;
+
+      bar.querySelectorAll('[data-quick-model]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const picked = btn.getAttribute('data-quick-model');
+          const select = document.getElementById('model-select');
+          select.value = picked;
+          searchInput.value = picked;
+          searchClear.classList.remove('hidden');
+          searchResults.classList.add('hidden');
+          renderTarifs();
+        });
+      });
+
+      document.getElementById('reset-model-filters')?.addEventListener('click', () => {
+        searchInput.value = '';
+        searchClear.classList.add('hidden');
+        searchResults.classList.add('hidden');
+        const select = document.getElementById('model-select');
+        select.value = '';
+        renderTarifs();
+      });
+    }
+
     function renderModelSelect() {
       const select = document.getElementById('model-select');
       const currentVal = select.value;
-      const modelsAll = Object.keys(tarifsData || {});
+      const publicModels = getPublicModels();
 
-      if (!modelsAll.length) {
+      if (!publicModels.length) {
         select.innerHTML = '<option value="" selected disabled>Chargement des modèles depuis Firebase...</option>';
+        renderQuickFiltersBar();
         return;
       }
 
       const groupsMap = {};
-      modelsAll.forEach((model) => {
+      publicModels.forEach((model) => {
         const group = getModelGroup(model);
         if (!groupsMap[group]) groupsMap[group] = [];
         groupsMap[group].push(model);
@@ -973,12 +1202,13 @@
         '<option value="" selected disabled>-- Choisissez votre modèle --</option>' +
         sortedGroups.map(([label, models]) => {
           const sortedModels = sortModelsList(models);
-          return `<optgroup label="${label}">${sortedModels.map(m => `<option value="${m}">${m}</option>`).join('')}</optgroup>`;
+          return `<optgroup label="${escapeAttr(label)}">${sortedModels.map(m => `<option value="${escapeAttr(m)}">${escapeHtml(m)}</option>`).join('')}</optgroup>`;
         }).join('');
 
-      if (currentVal && tarifsData[currentVal]) {
+      if (currentVal && publicModels.includes(currentVal)) {
         select.value = currentVal;
       }
+      renderQuickFiltersBar();
     }
 
     const searchInput = document.getElementById('model-search');
@@ -1000,8 +1230,8 @@
       }
 
       const terms = q.split(/\s+/);
-      const matches = sortModelsList(Object.keys(tarifsData || {})).filter((model) => {
-        const hay = normalizeText(model);
+      const matches = getPublicModels().filter((model) => {
+        const hay = normalizeText(model + ' ' + getModelGroup(model));
         return terms.every((t) => hay.includes(t));
       });
 
@@ -1012,10 +1242,10 @@
       }
 
       searchResults.innerHTML = matches.slice(0, 12).map((model) => `
-        <button type="button" data-pick-model="${model.replace(/"/g, '&quot;')}"
+        <button type="button" data-pick-model="${escapeAttr(model)}"
           class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm text-zinc-200 transition hover:bg-rose-500/15 hover:text-white">
-          <span class="font-medium">${model}</span>
-          <span class="text-[11px] text-zinc-500">${getModelGroup(model)}</span>
+          <span class="font-medium">${escapeHtml(model)}</span>
+          <span class="text-[11px] text-zinc-500">${escapeHtml(getModelGroup(model))}</span>
         </button>
       `).join('');
       searchResults.classList.remove('hidden');
@@ -1077,8 +1307,8 @@
       preview.innerHTML = `
         <div class="relative px-4 py-2.5 text-center text-xs font-medium text-white sm:text-sm ${themeClasses}">
           <div class="mx-auto flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-            <span>${draft.label} : <strong class="font-bold">-${draft.percent}% sur votre réparation</strong> avec le code</span>
-            <span class="inline-flex items-center rounded-md border border-white/40 bg-white/15 px-2 py-0.5 font-mono text-xs font-bold tracking-wider text-white">${draft.code}</span>
+            <span>${escapeHtml(draft.label)} : <strong class="font-bold">-${draft.percent}% sur votre réparation</strong> avec le code</span>
+            <span class="inline-flex items-center rounded-md border border-white/40 bg-white/15 px-2 py-0.5 font-mono text-xs font-bold tracking-wider text-white">${escapeHtml(draft.code)}</span>
           </div>
         </div>
       `;
@@ -1108,8 +1338,8 @@
       banner.className = `relative border-b px-4 py-2.5 text-center text-xs font-medium text-white sm:text-sm ${themeClasses}`;
       banner.innerHTML = `
         <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-2 gap-y-1 pr-6">
-          <span>${promoData.label} : <strong class="font-bold">-${promoData.percent}% sur votre réparation</strong> avec le code</span>
-          <button id="copy-promo-code" type="button" title="Cliquer pour copier" class="inline-flex items-center gap-1 rounded-md border border-white/40 bg-white/15 px-2 py-0.5 font-mono text-xs font-bold tracking-wider text-white transition hover:bg-white/25">${promoData.code}</button>
+          <span>${escapeHtml(promoData.label)} : <strong class="font-bold">-${promoData.percent}% sur votre réparation</strong> avec le code</span>
+          <button id="copy-promo-code" type="button" title="Cliquer pour copier" class="inline-flex items-center gap-1 rounded-md border border-white/40 bg-white/15 px-2 py-0.5 font-mono text-xs font-bold tracking-wider text-white transition hover:bg-white/25">${escapeHtml(promoData.code)}</button>
           <span id="promo-copied" class="hidden rounded bg-emerald-600 px-1.5 py-0.5 text-[11px] font-semibold text-white">Copié !</span>
         </div>
         <button id="close-promo-banner" type="button" aria-label="Fermer le bandeau" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-white/80 transition hover:bg-white/15 hover:text-white">
@@ -1148,14 +1378,41 @@
       );
     }
 
+    function watchCatalogConfigRealtime() {
+      onValue(
+        ref(db, 'catalogConfig'),
+        (snapshot) => {
+          const val = snapshot.exists() ? snapshot.val() : {};
+          catalogConfig = {
+            groupOrder: Array.isArray(val.groupOrder) ? val.groupOrder : [],
+            hiddenGroups: val.hiddenGroups && typeof val.hiddenGroups === 'object' ? val.hiddenGroups : {},
+            modelGroup: val.modelGroup && typeof val.modelGroup === 'object' ? val.modelGroup : {},
+            modelOrder: Array.isArray(val.modelOrder) ? val.modelOrder : [],
+            hiddenModels: val.hiddenModels && typeof val.hiddenModels === 'object' ? val.hiddenModels : {}
+          };
+          ensureCatalogOrderComplete();
+          renderModelSelect();
+          renderTarifs();
+          if (currentUser) {
+            renderAdminGroupsOrder();
+            renderAdminTable();
+            renderAdminStocksTable();
+            renderCalcTable();
+          }
+        }
+      );
+    }
+
     function watchTarifsRealtime() {
       onValue(
         ref(db, 'tarifs'),
         (snapshot) => {
           tarifsData = snapshot.exists() ? snapshot.val() : {};
+          ensureCatalogOrderComplete();
           renderModelSelect();
           renderTarifs();
           if (currentUser) {
+            renderAdminGroupsOrder();
             renderAdminTable();
             renderAdminStocksTable();
             renderCalcTable();
@@ -1184,6 +1441,27 @@
       );
     }
 
+    function watchAvisRealtime() {
+      onValue(
+        ref(db, 'avis'),
+        (snapshot) => {
+          if (snapshot.exists()) {
+            const raw = snapshot.val();
+            avisData = Array.isArray(raw) ? raw.filter(Boolean) : Object.values(raw || {});
+          } else {
+            avisData = [...DEFAULT_AVIS];
+          }
+          avisPage = 0;
+          renderAvis();
+          if (currentUser) renderAdminAvisList();
+        },
+        () => {
+          avisData = [...DEFAULT_AVIS];
+          renderAvis();
+        }
+      );
+    }
+
     function getStockStatus(model, key) {
       const val = stocksData?.[model]?.[key];
       return STOCK_META[val] ? val : 'in_stock';
@@ -1201,7 +1479,7 @@
     function renderTarifs() {
       const model = document.getElementById('model-select').value;
       const grid = document.getElementById('tarifs-grid');
-      if (!Object.keys(tarifsData || {}).length) {
+      if (!getPublicModels().length) {
         grid.innerHTML = '<div class="col-span-full rounded-2xl border border-dashed border-zinc-700 bg-zinc-900/40 p-10 text-center text-zinc-400">Tarifs synchronisés en direct avec Firebase.</div>';
         return;
       }
@@ -1221,7 +1499,7 @@
         const stockKey = getStockStatus(model, cat.key);
         const stockMeta = STOCK_META[stockKey];
 
-        let priceHtml = `<p class="mt-5 text-3xl font-extrabold text-white">${rawValue}</p>`;
+        let priceHtml = `<p class="mt-5 text-3xl font-extrabold text-white">${escapeHtml(rawValue)}</p>`;
         let priceForMsg = rawValue;
 
         if (canDiscount) {
@@ -1238,44 +1516,150 @@
         }
 
         const stockBadgeHtml = `
-          <div class="mt-3 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${stockMeta.badge}">
+          <span class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${stockMeta.badge}">
             <span class="h-2 w-2 rounded-full ${stockMeta.dot}"></span>
             ${stockMeta.label}
-          </div>
+          </span>
         `;
 
-        const badgeHtml = cat.freeGlass
-          ? `<div class="mt-2 inline-flex items-center gap-1.5 rounded-full border border-rose-500/30 bg-rose-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-rose-200">🎁 Verre trempé offert</div>`
+        const freeGlassHtml = cat.freeGlass
+          ? `<span class="inline-flex items-center gap-1 rounded-full border border-rose-500/30 bg-rose-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-rose-200">🎁 Verre trempé offert</span>`
           : '';
 
-        const promoSuffix = promoActive ? ` avec le code ${promoData.code} (-${percent}%)` : '';
-        const msg = encodeURIComponent(`Bonjour DrPhone, je souhaite un rendez-vous pour : ${model} — ${cat.label} (${priceForMsg}, statut : ${stockMeta.label})${promoSuffix}.`);
+        const warrantyHtml = `<span class="inline-flex items-center rounded-full border border-zinc-700 bg-zinc-950/80 px-2.5 py-0.5 text-[11px] font-medium text-zinc-300">🛡️ ${cat.warranty}</span>`;
+        const depositNote = stockKey !== 'in_stock'
+          ? `<p class="mt-2 text-[11px] text-amber-300/90">ℹ️ Acompte requis avant la commande de la pièce (délai 24–72h).</p>`
+          : `<p class="mt-2 text-[11px] text-zinc-400">Intervention sur rendez-vous (Nice / Saint-Laurent-du-Var / Cagnes).</p>`;
+
+        const promoSuffix = promoActive ? ` | Code promo : ${promoData.code} (-${percent}%)` : '';
+        const plainDevis =
+          `Bonjour DrPhone, je souhaite un rendez-vous :\n` +
+          `• Modèle : ${model}\n` +
+          `• Intervention : ${cat.label}\n` +
+          `• Tarif affiché : ${priceForMsg}${promoSuffix}\n` +
+          `• Disponibilité : ${stockMeta.label}\n` +
+          `• Zone : Nice et alentours`;
+
+        const msg = encodeURIComponent(plainDevis);
         return `
           <div class="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-900/80 p-6 transition hover:border-rose-500/60">
             <div>
-              <h3 class="text-lg font-bold text-white">${cat.label}</h3>
-              <p class="mt-1 text-sm text-zinc-400">${cat.desc}</p>
-              <div class="flex flex-wrap gap-1.5">
+              <h3 class="text-lg font-bold text-white">${escapeHtml(cat.label)}</h3>
+              <p class="mt-1 text-sm text-zinc-400">${escapeHtml(cat.desc)}</p>
+              <div class="mt-3 flex flex-wrap gap-1.5">
                 ${stockBadgeHtml}
-                ${badgeHtml}
+                ${warrantyHtml}
+                ${freeGlassHtml}
               </div>
               ${priceHtml}
+              ${depositNote}
             </div>
-            <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank" rel="noopener" class="mt-6 block w-full rounded-xl border border-rose-500/30 bg-rose-600/15 py-2.5 text-center text-sm font-semibold text-rose-300 transition hover:bg-gradient-to-r hover:from-rose-600 hover:to-red-600 hover:text-white">Réserver sur WhatsApp</a>
+            <div class="mt-6 flex gap-2">
+              <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank" rel="noopener"
+                class="flex-1 rounded-xl border border-rose-500/30 bg-rose-600/15 py-2.5 text-center text-sm font-semibold text-rose-300 transition hover:bg-gradient-to-r hover:from-rose-600 hover:to-red-600 hover:text-white">
+                Réserver WhatsApp
+              </a>
+              <button type="button" data-copy-devis="${escapeAttr(plainDevis)}"
+                class="copy-devis-btn rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-xs font-semibold text-zinc-300 transition hover:border-rose-500/50 hover:text-white"
+                title="Copier le devis">
+                Copier
+              </button>
+            </div>
           </div>
         `;
       }).join('');
+
+      grid.querySelectorAll('.copy-devis-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const text = btn.getAttribute('data-copy-devis') || '';
+          const orig = btn.textContent;
+          try {
+            await navigator.clipboard.writeText(text);
+            btn.textContent = 'Copié !';
+            setTimeout(() => (btn.textContent = orig), 1800);
+          } catch (e) {}
+        });
+      });
+    }
+
+    function renderAvatarSvg(avatarKey) {
+      const style = AVATAR_STYLES[avatarKey] || AVATAR_STYLES.rose;
+      return `
+        <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border ${style.bg}">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+          </svg>
+        </span>
+      `;
     }
 
     function renderAvis() {
-      document.getElementById('avis-container').innerHTML = avisData.map(a => `
-        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-6">
-          <div class="mb-3 text-rose-400">★★★★★</div>
-          <p class="text-sm leading-relaxed text-zinc-300">${a.texte}</p>
-          <p class="mt-4 text-sm font-semibold text-white">${a.auteur}</p>
-        </div>
-      `).join('');
+      const container = document.getElementById('avis-container');
+      const controls = document.getElementById('avis-controls');
+      const dots = document.getElementById('avis-dots');
+      const prevBtn = document.getElementById('avis-prev');
+      const nextBtn = document.getElementById('avis-next');
+
+      if (!avisData.length) {
+        container.innerHTML = '<div class="col-span-full rounded-2xl border border-dashed border-zinc-700 bg-zinc-900/40 p-8 text-center text-sm text-zinc-400">Aucun avis client pour le moment.</div>';
+        controls.classList.add('hidden');
+        dots.innerHTML = '';
+        return;
+      }
+
+      const perPage = 3;
+      const totalPages = Math.ceil(avisData.length / perPage);
+      if (avisPage >= totalPages) avisPage = totalPages - 1;
+      if (avisPage < 0) avisPage = 0;
+
+      const slice = avisData.slice(avisPage * perPage, avisPage * perPage + perPage);
+
+      container.innerHTML = slice.map(a => {
+        const note = Math.min(5, Math.max(1, Number(a.note) || 5));
+        const stars = '★'.repeat(note) + '☆'.repeat(5 - note);
+        return `
+          <div class="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-900/80 p-6">
+            <div>
+              <div class="mb-3 text-rose-400 tracking-wide">${stars}</div>
+              <p class="text-sm leading-relaxed text-zinc-300">${escapeHtml(a.texte)}</p>
+            </div>
+            <div class="mt-5 flex items-center gap-3 border-t border-zinc-800/80 pt-4">
+              ${renderAvatarSvg(a.avatar)}
+              <p class="text-sm font-semibold text-white">${escapeHtml(a.auteur)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (totalPages > 1) {
+        controls.classList.remove('hidden');
+        controls.classList.add('flex');
+        prevBtn.disabled = avisPage === 0;
+        nextBtn.disabled = avisPage >= totalPages - 1;
+        dots.innerHTML = Array.from({ length: totalPages }).map((_, i) => `
+          <button type="button" data-avis-page="${i}" aria-label="Page ${i + 1}"
+            class="h-2.5 rounded-full transition-all ${i === avisPage ? 'w-6 bg-rose-500' : 'w-2.5 bg-zinc-700 hover:bg-zinc-500'}"></button>
+        `).join('');
+        dots.querySelectorAll('[data-avis-page]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            avisPage = Number(btn.getAttribute('data-avis-page'));
+            renderAvis();
+          });
+        });
+      } else {
+        controls.classList.add('hidden');
+        controls.classList.remove('flex');
+        dots.innerHTML = '';
+      }
     }
+
+    document.getElementById('avis-prev')?.addEventListener('click', () => {
+      if (avisPage > 0) { avisPage--; renderAvis(); }
+    });
+    document.getElementById('avis-next')?.addEventListener('click', () => {
+      const totalPages = Math.ceil(avisData.length / 3);
+      if (avisPage < totalPages - 1) { avisPage++; renderAvis(); }
+    });
 
     function renderFaq() {
       document.getElementById('faq-container').innerHTML = faqData.map((item, idx) => `
@@ -1445,8 +1829,11 @@
       if (currentUser) {
         loginView.classList.add('hidden'); loginView.classList.remove('flex');
         panelView.classList.remove('hidden');
+        ensureCatalogOrderComplete();
         syncMaintenanceAdminInputs();
         syncPromoAdminInputs();
+        renderAdminGroupsOrder();
+        renderAdminAvisList();
         renderCalcTable();
         renderAdminTable();
         renderAdminStocksTable();
@@ -1460,7 +1847,9 @@
       document.getElementById('admin-login').classList.add('hidden'); document.getElementById('admin-login').classList.remove('flex');
       document.getElementById('admin-panel').classList.add('hidden');
       renderPromoBanner();
+      renderModelSelect();
       renderTarifs();
+      renderAvis();
       applyMaintenanceUI();
     }
 
@@ -1503,12 +1892,181 @@
       showAdminView();
     });
 
+    // ---- ADMIN : ORDRE DES GROUPES ----
+    function renderAdminGroupsOrder() {
+      const container = document.getElementById('admin-groups-order');
+      if (!container) return;
+      ensureCatalogOrderComplete();
+      const groups = catalogConfig.groupOrder;
+      if (!groups.length) {
+        container.innerHTML = '<p class="text-xs text-zinc-400">Aucun groupe pour le moment.</p>';
+        return;
+      }
+
+      container.innerHTML = groups.map((g, idx) => {
+        const isHidden = Boolean(catalogConfig.hiddenGroups[g]);
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-800 bg-zinc-950/70 px-3 py-2 text-xs">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-zinc-500">#${idx + 1}</span>
+              <span class="font-semibold ${isHidden ? 'text-zinc-500 line-through' : 'text-white'}">${escapeHtml(g)}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="inline-flex cursor-pointer items-center gap-1.5 text-zinc-300">
+                <input type="checkbox" data-group-visible="${escapeAttr(g)}" ${isHidden ? '' : 'checked'} class="h-3.5 w-3.5 rounded border-zinc-600 bg-zinc-900 text-rose-500" />
+                <span>Visible</span>
+              </label>
+              <button type="button" data-group-up="${idx}" ${idx === 0 ? 'disabled' : ''} class="rounded-lg border border-zinc-700 bg-zinc-900 px-2 py-1 text-zinc-200 hover:bg-zinc-800 disabled:opacity-30">↑</button>
+              <button type="button" data-group-down="${idx}" ${idx === groups.length - 1 ? 'disabled' : ''} class="rounded-lg border border-zinc-700 bg-zinc-900 px-2 py-1 text-zinc-200 hover:bg-zinc-800 disabled:opacity-30">↓</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-group-visible]').forEach(chk => {
+        chk.addEventListener('change', (e) => {
+          const g = e.target.getAttribute('data-group-visible');
+          if (e.target.checked) delete catalogConfig.hiddenGroups[g];
+          else catalogConfig.hiddenGroups[g] = true;
+          renderAdminGroupsOrder();
+          renderModelSelect();
+          renderTarifs();
+        });
+      });
+
+      container.querySelectorAll('[data-group-up]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-group-up'));
+          if (idx <= 0) return;
+          const arr = catalogConfig.groupOrder;
+          [arr[idx - 1], arr[idx]] = [arr[idx], arr[idx - 1]];
+          renderAdminGroupsOrder();
+          renderAdminTable();
+          renderAdminStocksTable();
+          renderModelSelect();
+        });
+      });
+
+      container.querySelectorAll('[data-group-down]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-group-down'));
+          const arr = catalogConfig.groupOrder;
+          if (idx >= arr.length - 1) return;
+          [arr[idx], arr[idx + 1]] = [arr[idx + 1], arr[idx]];
+          renderAdminGroupsOrder();
+          renderAdminTable();
+          renderAdminStocksTable();
+          renderModelSelect();
+        });
+      });
+    }
+
+    // ---- ADMIN : AVIS CLIENTS ----
+    function renderAdminAvisList() {
+      const container = document.getElementById('admin-avis-list');
+      if (!container) return;
+      if (!avisData.length) {
+        container.innerHTML = '<p class="text-xs text-zinc-400">Aucun avis. Cliquez sur « + Ajouter un avis ».</p>';
+        return;
+      }
+
+      container.innerHTML = avisData.map((a, idx) => {
+        const avatarOptions = Object.entries(AVATAR_STYLES).map(([k, v]) =>
+          `<option value="${k}" ${a.avatar === k ? 'selected' : ''}>${v.label}</option>`
+        ).join('');
+
+        return `
+          <div class="rounded-xl border border-zinc-800 bg-zinc-950/70 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                ${renderAvatarSvg(a.avatar)}
+                <span class="text-xs font-semibold text-zinc-400">Avis #${idx + 1}</span>
+              </div>
+              <button type="button" data-avis-del="${idx}" class="rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-xs font-semibold text-red-400 hover:bg-red-500 hover:text-white">
+                Supprimer
+              </button>
+            </div>
+            <div class="mt-3 grid gap-3 sm:grid-cols-3">
+              <div>
+                <label class="mb-1 block text-[11px] text-zinc-400">Auteur &amp; ville</label>
+                <input type="text" data-avis-auteur="${idx}" value="${escapeAttr(a.auteur || '')}" placeholder="Ex : Lucas M. — Nice"
+                  class="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs text-white outline-none focus:border-rose-500" />
+              </div>
+              <div>
+                <label class="mb-1 block text-[11px] text-zinc-400">Note (1 à 5)</label>
+                <select data-avis-note="${idx}" class="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs text-white outline-none focus:border-rose-500">
+                  ${[5,4,3,2,1].map(n => `<option value="${n}" ${Number(a.note || 5) === n ? 'selected' : ''}>${n} étoile(s)</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="mb-1 block text-[11px] text-zinc-400">Couleur bonhomme</label>
+                <select data-avis-avatar="${idx}" class="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs text-white outline-none focus:border-rose-500">
+                  ${avatarOptions}
+                </select>
+              </div>
+            </div>
+            <div class="mt-3">
+              <label class="mb-1 block text-[11px] text-zinc-400">Texte de l’avis</label>
+              <textarea rows="2" data-avis-texte="${idx}" placeholder="« Très satisfait de la réparation... »"
+                class="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs text-white outline-none focus:border-rose-500">${escapeHtml(a.texte || '')}</textarea>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-avis-auteur]').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          avisData[Number(e.target.getAttribute('data-avis-auteur'))].auteur = e.target.value;
+          renderAvis();
+        });
+      });
+      container.querySelectorAll('[data-avis-note]').forEach(sel => {
+        sel.addEventListener('change', (e) => {
+          avisData[Number(e.target.getAttribute('data-avis-note'))].note = Number(e.target.value);
+          renderAvis();
+        });
+      });
+      container.querySelectorAll('[data-avis-avatar]').forEach(sel => {
+        sel.addEventListener('change', (e) => {
+          avisData[Number(e.target.getAttribute('data-avis-avatar'))].avatar = e.target.value;
+          renderAdminAvisList();
+          renderAvis();
+        });
+      });
+      container.querySelectorAll('[data-avis-texte]').forEach(ta => {
+        ta.addEventListener('input', (e) => {
+          avisData[Number(e.target.getAttribute('data-avis-texte'))].texte = e.target.value;
+          renderAvis();
+        });
+      });
+      container.querySelectorAll('[data-avis-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-avis-del'));
+          avisData.splice(idx, 1);
+          renderAdminAvisList();
+          renderAvis();
+        });
+      });
+    }
+
+    document.getElementById('admin-add-avis')?.addEventListener('click', () => {
+      avisData.unshift({
+        id: 'avis_' + Date.now(),
+        auteur: 'Nouveau client — Nice',
+        texte: '« Super service, rapide et propre ! »',
+        note: 5,
+        avatar: 'rose'
+      });
+      renderAdminAvisList();
+      renderAvis();
+    });
+
     function renderAdminStocksTable() {
       const tbody = document.getElementById('admin-stocks-tbody');
       if (!tbody) return;
       const sortedModels = sortModelsList(Object.keys(tarifsData || {}));
       if (!sortedModels.length) {
-        tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-4 text-center text-zinc-400">Aucun modèle dans Firebase.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="px-4 py-4 text-center text-zinc-400">Aucun modèle dans Firebase.</td></tr>';
         return;
       }
 
@@ -1516,15 +2074,15 @@
         const mStock = stocksData[model] || {};
         return `
           <tr>
-            <td class="px-3 py-2 font-medium text-white whitespace-nowrap">${model}</td>
+            <td class="px-3 py-2 font-medium text-white whitespace-nowrap">${escapeHtml(model)}</td>
             ${categories.map(c => {
               const cur = STOCK_META[mStock[c.key]] ? mStock[c.key] : 'in_stock';
               return `
                 <td class="px-3 py-2">
-                  <select data-stock-model="${model.replace(/"/g, '&quot;')}" data-stock-key="${c.key}"
+                  <select data-stock-model="${escapeAttr(model)}" data-stock-key="${c.key}"
                     class="admin-stock-select rounded-lg border border-zinc-700 bg-zinc-900 px-2 py-1 text-xs text-zinc-100 outline-none focus:border-rose-500">
-                    <option value="in_stock" ${cur === 'in_stock' ? 'selected' : ''}>🟢 En stock</option>
-                    <option value="low_stock" ${cur === 'low_stock' ? 'selected' : ''}>🟠 Commande</option>
+                    <option value="in_stock" ${cur === 'in_stock' ? 'selected' : ''}>🟢 Stock</option>
+                    <option value="low_stock" ${cur === 'low_stock' ? 'selected' : ''}>🟠 Cmd</option>
                     <option value="out_of_stock" ${cur === 'out_of_stock' ? 'selected' : ''}>🔴 Rupture</option>
                   </select>
                 </td>
@@ -1546,31 +2104,52 @@
 
     function renderAdminTable() {
       const tbody = document.getElementById('admin-tbody');
+      ensureCatalogOrderComplete();
       const sortedModels = sortModelsList(Object.keys(tarifsData || {}));
       if (!sortedModels.length) {
-        tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-6 text-center text-zinc-400">Aucun modèle dans Firebase. Ajoutez-en un ci-dessus.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="11" class="px-4 py-6 text-center text-zinc-400">Aucun modèle dans Firebase. Ajoutez-en un ci-dessus.</td></tr>';
         return;
       }
-      tbody.innerHTML = sortedModels.map(model => {
+
+      tbody.innerHTML = sortedModels.map((model) => {
         const p = tarifsData[model] || {};
+        const group = getModelGroup(model);
+        const hidden = Boolean(catalogConfig.hiddenModels[model]);
+        const sameGroupModels = sortedModels.filter(m => getModelGroup(m) === group);
+        const posInGroup = sameGroupModels.indexOf(model);
+
         return `
-          <tr>
-            <td class="px-4 py-2.5 font-medium text-white whitespace-nowrap">${model}</td>
+          <tr class="${hidden ? 'opacity-60' : ''}">
+            <td class="px-3 py-2.5 whitespace-nowrap">
+              <div class="flex items-center gap-1">
+                <button type="button" data-move-model="${escapeAttr(model)}" data-dir="-1" ${posInGroup <= 0 ? 'disabled' : ''} class="rounded border border-zinc-700 bg-zinc-900 px-1.5 py-0.5 text-xs text-zinc-200 hover:bg-zinc-800 disabled:opacity-30">↑</button>
+                <button type="button" data-move-model="${escapeAttr(model)}" data-dir="1" ${posInGroup >= sameGroupModels.length - 1 ? 'disabled' : ''} class="rounded border border-zinc-700 bg-zinc-900 px-1.5 py-0.5 text-xs text-zinc-200 hover:bg-zinc-800 disabled:opacity-30">↓</button>
+              </div>
+            </td>
+            <td class="px-3 py-2.5 text-center">
+              <input type="checkbox" data-model-visible="${escapeAttr(model)}" ${hidden ? '' : 'checked'} class="h-4 w-4 rounded border-zinc-600 bg-zinc-950 text-rose-500" title="Visible côté client" />
+            </td>
+            <td class="px-3 py-2.5 whitespace-nowrap">
+              <div class="font-medium text-white">${escapeHtml(model)}</div>
+              <input type="text" data-model-group="${escapeAttr(model)}" value="${escapeAttr(group)}"
+                class="mt-1 w-40 rounded border border-zinc-700 bg-zinc-950 px-2 py-0.5 text-[11px] text-zinc-300 outline-none focus:border-rose-500" />
+            </td>
             ${categories.map(c => `
-              <td class="px-4 py-2.5">
-                <input type="text" data-model="${model.replace(/"/g, '&quot;')}" data-key="${c.key}" value="${p[c.key] || ''}" class="admin-price-input w-28 rounded-lg border border-zinc-700 bg-zinc-950 px-2.5 py-1.5 text-sm text-zinc-100 outline-none focus:border-rose-500" />
+              <td class="px-3 py-2.5">
+                <input type="text" data-model="${escapeAttr(model)}" data-key="${c.key}" value="${escapeAttr(p[c.key] || '')}"
+                  class="admin-price-input w-24 rounded-lg border border-zinc-700 bg-zinc-950 px-2 py-1.5 text-xs text-zinc-100 outline-none focus:border-rose-500" />
               </td>
             `).join('')}
-            <td class="px-4 py-2.5 text-right">
-              <button type="button" data-delete-model="${model.replace(/"/g, '&quot;')}" class="admin-delete-model rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1.5 text-xs font-semibold text-red-400 transition hover:bg-red-500 hover:text-white">
-                Supprimer
+            <td class="px-3 py-2.5 text-right">
+              <button type="button" data-delete-model="${escapeAttr(model)}" class="admin-delete-model rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1.5 text-xs font-semibold text-red-400 transition hover:bg-red-500 hover:text-white">
+                Suppr.
               </button>
             </td>
           </tr>
         `;
       }).join('');
 
-      document.querySelectorAll('.admin-price-input').forEach(input => {
+      tbody.querySelectorAll('.admin-price-input').forEach(input => {
         input.addEventListener('input', (e) => {
           const m = e.target.getAttribute('data-model');
           const k = e.target.getAttribute('data-key');
@@ -1579,12 +2158,65 @@
         });
       });
 
-      document.querySelectorAll('.admin-delete-model').forEach(btn => {
+      tbody.querySelectorAll('[data-model-visible]').forEach(chk => {
+        chk.addEventListener('change', (e) => {
+          const m = e.target.getAttribute('data-model-visible');
+          if (e.target.checked) delete catalogConfig.hiddenModels[m];
+          else catalogConfig.hiddenModels[m] = true;
+          renderAdminTable();
+          renderModelSelect();
+          renderTarifs();
+        });
+      });
+
+      tbody.querySelectorAll('[data-model-group]').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const m = e.target.getAttribute('data-model-group');
+          const val = e.target.value.trim();
+          if (val) catalogConfig.modelGroup[m] = val;
+          else delete catalogConfig.modelGroup[m];
+          ensureCatalogOrderComplete();
+          renderAdminGroupsOrder();
+          renderAdminTable();
+          renderAdminStocksTable();
+          renderModelSelect();
+        });
+      });
+
+      tbody.querySelectorAll('[data-move-model]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = btn.getAttribute('data-move-model');
+          const dir = Number(btn.getAttribute('data-dir'));
+          const group = getModelGroup(m);
+          const allSorted = sortModelsList(Object.keys(tarifsData || {}));
+          const sameGroup = allSorted.filter(x => getModelGroup(x) === group);
+          const idxInGroup = sameGroup.indexOf(m);
+          const targetIdx = idxInGroup + dir;
+          if (targetIdx < 0 || targetIdx >= sameGroup.length) return;
+          const other = sameGroup[targetIdx];
+
+          const orderArr = [...allSorted];
+          const a = orderArr.indexOf(m);
+          const b = orderArr.indexOf(other);
+          [orderArr[a], orderArr[b]] = [orderArr[b], orderArr[a]];
+          catalogConfig.modelOrder = orderArr;
+
+          renderAdminTable();
+          renderAdminStocksTable();
+          renderModelSelect();
+        });
+      });
+
+      tbody.querySelectorAll('.admin-delete-model').forEach(btn => {
         btn.addEventListener('click', (e) => {
           const m = e.currentTarget.getAttribute('data-delete-model');
           if (!confirm(`Supprimer le modèle « ${m} » ?\nPensez à enregistrer sur Firebase pour valider.`)) return;
           delete tarifsData[m];
           delete stocksData[m];
+          delete catalogConfig.hiddenModels[m];
+          delete catalogConfig.modelGroup[m];
+          catalogConfig.modelOrder = catalogConfig.modelOrder.filter(x => x !== m);
+          renderAdminGroupsOrder();
           renderAdminTable();
           renderAdminStocksTable();
           renderCalcTable();
@@ -1615,6 +2247,29 @@
 
     document.getElementById('admin-save-stocks')?.addEventListener('click', saveStocksToFirebase);
     document.getElementById('admin-save-stocks-inline')?.addEventListener('click', saveStocksToFirebase);
+
+    document.getElementById('admin-save-catalog-config')?.addEventListener('click', async () => {
+      if (!currentUser) return showAdminView();
+      try {
+        await set(ref(db, 'catalogConfig'), catalogConfig);
+        renderModelSelect();
+        renderTarifs();
+        setAdminStatus('✅ Organisation des groupes, ordre et visibilité enregistrés sur Firebase !', true);
+      } catch (e) {
+        setAdminStatus('❌ Erreur Firebase (organisation) : ' + e.message, false);
+      }
+    });
+
+    document.getElementById('admin-save-avis')?.addEventListener('click', async () => {
+      if (!currentUser) return showAdminView();
+      try {
+        await set(ref(db, 'avis'), avisData);
+        renderAvis();
+        setAdminStatus('✅ Avis clients enregistrés sur Firebase !', true);
+      } catch (e) {
+        setAdminStatus('❌ Erreur Firebase (avis) : ' + e.message, false);
+      }
+    });
 
     document.getElementById('admin-save-maint').addEventListener('click', async () => {
       if (!currentUser) return showAdminView();
@@ -1663,8 +2318,12 @@
     document.getElementById('admin-save-firebase').addEventListener('click', async () => {
       if (!currentUser) return showAdminView();
       try {
-        await set(ref(db, 'tarifs'), tarifsData);
-        setAdminStatus('✅ Tarifs enregistrés sur Firebase ! Tous vos clients voient les nouveaux prix en direct.', true);
+        await Promise.all([
+          set(ref(db, 'tarifs'), tarifsData),
+          set(ref(db, 'catalogConfig'), catalogConfig)
+        ]);
+        setAdminStatus('✅ Tarifs et organisation enregistrés sur Firebase !', true);
+        renderModelSelect();
         renderTarifs();
       } catch (e) {
         setAdminStatus('❌ Erreur Firebase : ' + e.message, false);
@@ -1674,7 +2333,9 @@
     document.getElementById('admin-add-model').addEventListener('click', () => {
       if (!currentUser) return showAdminView();
       const input = document.getElementById('new-model-name');
+      const groupInput = document.getElementById('new-model-group');
       const name = input.value.trim();
+      const customGroup = groupInput.value.trim();
       if (!name) return;
       if (tarifsData[name]) {
         setAdminStatus(`⚠️ Le modèle « ${name} » existe déjà.`, false);
@@ -1684,6 +2345,8 @@
       tarifsData[name] = {
         ecranStandard: 'SUR DEVIS',
         ecranPremium: 'SUR DEVIS',
+        ecranOrigineRecond: 'SUR DEVIS',
+        ecranOrigine: 'SUR DEVIS',
         batterie: 'SUR DEVIS',
         vitreArriere: 'SUR DEVIS',
         petitePiece: 'SUR DEVIS'
@@ -1691,11 +2354,19 @@
       stocksData[name] = {
         ecranStandard: 'in_stock',
         ecranPremium: 'in_stock',
+        ecranOrigineRecond: 'low_stock',
+        ecranOrigine: 'low_stock',
         batterie: 'in_stock',
         vitreArriere: 'low_stock',
         petitePiece: 'low_stock'
       };
+      if (customGroup) catalogConfig.modelGroup[name] = customGroup;
+      catalogConfig.modelOrder.unshift(name);
+
       input.value = '';
+      groupInput.value = '';
+      ensureCatalogOrderComplete();
+      renderAdminGroupsOrder();
       renderAdminTable();
       renderAdminStocksTable();
       renderCalcTable();
@@ -1705,12 +2376,12 @@
 
     document.getElementById('admin-download-json').addEventListener('click', () => {
       if (!currentUser) return showAdminView();
-      const blob = new Blob([JSON.stringify({ tarifs: tarifsData, stocks: stocksData }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ tarifs: tarifsData, stocks: stocksData, catalogConfig, avis: avisData }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = 'tarifs.json'; a.click();
+      a.href = url; a.download = 'drphone-backup.json'; a.click();
       URL.revokeObjectURL(url);
-      setAdminStatus('📥 Sauvegarde tarifs.json téléchargée.', true);
+      setAdminStatus('📥 Sauvegarde drphone-backup.json téléchargée.', true);
     });
 
     document.getElementById('admin-back-site').addEventListener('click', () => { window.location.hash = ''; showPublicSite(); });
@@ -1721,8 +2392,10 @@
     renderModelSelect();
     renderAvis();
     renderFaq();
+    watchCatalogConfigRealtime();
     watchTarifsRealtime();
     watchStocksRealtime();
+    watchAvisRealtime();
     watchPromoRealtime();
     watchMaintenanceRealtime();
     checkHash();
